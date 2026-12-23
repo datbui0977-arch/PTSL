@@ -1,0 +1,80 @@
+%% =====================================================================
+%%  BÀI TẬP LỚN PHÂN TÍCH SỐ LIỆU — DISCRIMINATION AND CLASSIFICATION
+%%  File chính: chỉ cấu hình theme + nhập (input) các chương.
+%%  Biên dịch: LuaLaTeX (VS Code + LaTeX Workshop, xem .vscode/settings.json)
+%%  Lưu ý: hust-setup.tex nạp gói minted -> cần cờ -shell-escape.
+%% =====================================================================
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usetheme[
+  color=blue,              % tông Xanh giống file mẫu
+  font=lato,               % Lato (giống file mẫu)
+  titlefont=avantgarde,    % TeX Gyre Adventor cho tiêu đề (giống file mẫu)
+  bar=thin,
+  titlepage=cover,
+  sectionpage=panel,       % trang phần có ảnh HUST ở đầu mỗi phần
+  numbering=fraction,
+  headerright=off,         % số trang nằm ở chân trang
+  footerlogo=mark,
+  footermeta=on,
+  footerauthor={Khoa Toán - Tin},
+  footertitle={Chương 11},
+  progressbar=off,         % đổi thành on để hiện thanh tên các phần (khi đã có nhiều chương)
+  framebg=on,              % họa tiết ô vuông góc phải dưới
+  logolayout=2,
+  logo2image=fami-shield.png,
+  dateaddress=off
+]{HUST}
+
+\input{hust-setup}
+
+%% ----------------------------------------------- Gói bổ sung cho các chương
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning, shapes.geometric, fit, backgrounds}
+\usepgfplotslibrary{fillbetween}
+
+%% ----------------------------------------------- Thông tin trang bìa
+\title[Phân tích số liệu]{Phân tích số liệu}
+\subtitle{Discrimination and Classification}
+\author{Nhóm ...}            % <-- sửa tên/số nhóm
+\institute{Đại học Bách khoa Hà Nội}
+\date{\today}
+
+\begin{document}
+
+%% Trang bìa
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+%% Mục lục toàn cục
+\begin{frame}[noprogressbar]{\husttoctitle}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+%% ======================= PHẦN 1: Phân loại hai tổng thể
+\input{chuong1/chuong1}   % Công việc 1
+\input{chuong2/chuong2}   % Công việc 2
+\input{chuong3/chuong3}   % Công việc 3
+
+%% ======================= PHẦN 2: Phân loại nhiều tổng thể & đánh giá hàm
+\input{chuong4/chuong4}   % Công việc 4
+\input{chuong5/chuong5}   % Công việc 5
+\input{chuong6/chuong6}   % Công việc 6
+
+%% ======================= PHẦN 3: Hồi quy Logistic & mô hình thực nghiệm
+\input{chuong7/chuong7}   % Công việc 7
+\input{chuong8/chuong8}   % Công việc 8
+\input{chuong9/chuong9}   % Công việc 9
+
+%% Slide cảm ơn
+\begin{hustdarkframe}
+  \centering
+  \vspace*{0.22\paperheight}
+  {\Huge\bfseries\color{white} CẢM ƠN THẦY CÔ\\[4pt] VÀ CÁC BẠN ĐÃ LẮNG NGHE!\par}
+  \vspace{1.5em}
+  {\large\color{white!85} Q \& A\par}
+\end{hustdarkframe}
+
+\end{document}

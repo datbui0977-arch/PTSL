@@ -1,0 +1,50 @@
+{
+  // Biên dịch bằng LuaLaTeX (LaTeX Workshop). Chạy 3 lần để mục lục,
+  // số trang dạng n/N và hình TikZ (remember picture) hiển thị đúng.
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "LuaLaTeX x3",
+      "tools": ["lualatex", "lualatex", "lualatex"]
+    },
+    {
+      "name": "latexmk (LuaLaTeX)",
+      "tools": ["latexmk-lua"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "lualatex",
+      "command": "lualatex",
+      "args": [
+        "-shell-escape",
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "latexmk-lua",
+      "command": "latexmk",
+      "args": [
+        "-lualatex",
+        "-shell-escape",
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "%DOC%"
+      ],
+      "env": {}
+    }
+  ],
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.rootFile.doNotPrompt": true,
+  "latex-workshop.latex.rootFile.useSubFile": false,
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.latex.clean.fileTypes": [
+    "*.aux", "*.log", "*.nav", "*.out", "*.snm", "*.toc", "*.vrb",
+    "*.synctex.gz", "*.fls", "*.fdb_latexmk"
+  ]
+}
