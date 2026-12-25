@@ -12,3 +12,462 @@
 %%  Hình ảnh của chương đặt trong thư mục chuong1/ và gọi bằng
 %%  \includegraphics{chuong1/ten_hinh.png}
 %% =====================================================================
+
+\section{11.1 Giới thiệu}
+\begin{frame}{11.1: Giới thiệu}
+  Phân biệt (\textit{discrimination}) và phân loại (\textit{classification}) là các kỹ thuật phân tích đa biến liên quan đến việc \textit{tách biệt} các tập đối tượng (hoặc quan sát) khác nhau và \textit{phân bổ} các đối tượng (quan sát) mới vào những nhóm đã được xác định trước. Các mục tiêu trực tiếp của phân biệt và phân loại tương ứng như sau:
+\vspace{0.2cm}
+  \begin{itemize}
+  \item \textbf{Mục tiêu 1:} Mô tả — đồ thị hoặc đại số — các đặc trưng khác biệt của các đối tượng thuộc nhiều tổng thể đã biết. Tìm các yếu tố phân biệt sao cho các tổng thể được tách ra xa nhau nhất có thể.
+  \item \textbf{Mục tiêu 2:} Sắp xếp các đối tượng (quan sát) vào hai hoặc nhiều lớp có gắn nhãn. Xây dựng quy tắc để phân bổ tối ưu các đối tượng mới vào các lớp đã gán nhãn.
+\end{itemize}
+\vspace{0.2cm}
+Tuy nhiên trong thực tế, mục tiêu 1 và mục tiêu 2 thường xuyên giao thoa nhau, và ranh giới giữa tách biệt và phân bổ trở nên mờ nhạt.
+\end{frame}
+
+
+\section{11.2 Phân loại hai tổng thể}
+\begin{frame}{a. Trực quan hóa quy tắc phân loại }{Thiết lập bài toán}
+  Giả sử một tổng thể được phân hoạch thành hai lớp là $\pi_1$ và $\pi_2$.
+\begin{itemize}
+    \item $X' = (X_1, X_2, X_3, \dots, X_p)$ là vector đo $p$ chiều xác định trên các đối tượng của tổng thể.
+    \item $f_1(x)$, $f_2(x)$ là hàm mật độ xác suất mô tả sự phân bố của $X$ trên $\pi_1$ và $\pi_2$.
+\end{itemize}
+
+\vspace{0.8em}
+Ví dụ: Người ta có thể chia nhóm người mua sắm thành hai nhóm:
+\begin{itemize}
+     \item $\pi_1$: Người mua sớm (purchasers of a new product)
+    \item $\pi_2$: Người mua chậm (laggards --- those ``slow'' to purchase)
+\end{itemize}
+
+Theo thuật ngữ của \textit{quan sát} và \textit{tổng thể}, ta muốn xác định một quan sát có dạng thuộc $\pi_1$ hay $\pi_2$.
+\[
+x' = [x_1(\text{học vấn}),\, x_2(\text{thu nhập}),\, x_3(\text{quy mô gia đình}),\, x_4(\text{số lần đổi thương hiệu})]
+\]
+\end{frame}
+
+
+\begin{frame}{a. Trực quan hóa quy tắc phân loại }{Thiết lập bài toán}
+ Các quy tắc phân bổ hoặc phân lớp thường được phát triển từ các mẫu ``học'' (learning samples).
+
+Về bản chất, tập hợp tất cả các kết quả mẫu có thể xảy ra được chia thành hai miền, $R_1$ và $R_2$:
+\begin{itemize}
+    \item Nếu quan sát mới $x$ rơi vào $R_1 \Rightarrow$ phân bổ vào $\pi_1$
+    \item Nếu $x$ rơi vào $R_2 \Rightarrow$ phân bổ vào $\pi_2$
+\end{itemize}
+\vspace{0.8em}
+$\rightarrow$ \textbf{Mục tiêu:} Tìm vùng phân cách tối ưu để giảm sai sót phân loại.
+\end{frame}
+
+
+\begin{frame}{a. Trực quan hóa quy tắc phân loại }{Khó khăn trong phân loại}
+ \begin{itemize}
+    \item Kiến thức không đầy đủ về hiệu suất tương lai.
+    
+    \textit{VD: Các chỉ số tài chính quan sát được 2 năm trước không thể dự đoán chắc chắn việc phá sản sau này của một công ty.}
+    \item Thông tin ``hoàn hảo'' đòi hỏi phá hủy đối tượng.
+    
+    \textit{VD: Tuổi thọ của pin máy tính chỉ xác định được khi dùng pin đến khi hỏng.}
+    \item Thông tin không có sẵn hoặc quá tốn kém.
+    
+    \textit{VD: Nhiều bệnh chỉ chẩn đoán chính xác qua phẫu thuật tốn kém. Ta muốn phân loại bệnh nhân từ các triệu chứng dễ quan sát để tránh phẫu thuật không cần thiết.}
+\end{itemize}
+\vspace{0.8em}
+$\rightarrow$ Có thể thấy rõ rằng các quy tắc phân loại thường không thể cung cấp một phương pháp gán (đối tượng) hoàn toàn không có sai số do có thể không có sự phân biệt rõ ràng giữa các đặc trưng đo được của các tổng thể, nghĩa là các nhóm có thể chồng lấn lên nhau.
+\end{frame}
+
+\begin{frame}{a. Trực quan hóa quy tắc phân loại }{Ví dụ 11.1}
+ Một nhà sản xuất máy cắt cỏ muốn xác định khách hàng tiềm năng cho chiến dịch bán hàng chuyên sâu. Phân loại các hộ gia đình thành:
+\begin{itemize}
+    \item $\pi_1$: Chủ sở hữu máy cắt cỏ
+    \item $\pi_2$: Không sở hữu máy cắt cỏ
+\end{itemize}
+\centering
+  % Thu nhỏ cỡ chữ và khoảng cách bảng
+  \scriptsize % hoặc \scriptsize nếu muốn to hơn chút
+  \setlength{\tabcolsep}{2pt} % Giảm khoảng cách ngang
+  \renewcommand{\arraystretch}{0.9} % Giảm khoảng cách dọc
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  \multicolumn{2}{|c|}{$\pi_1$: Chủ sở hữu (n1 = 12)} & \multicolumn{2}{c|}{$\pi_2$: Không sở hữu (n2 = 12)} \\
+  \hline
+  \(x_1\) (Thu nhập, \$1000) & \makecell{\(x_2\) (Diện tích lô, 1000\\ft\textsuperscript{2})} & \(x_1\) (Thu nhập, \$1000) & \makecell{\(x_2\) (Diện tích lô, 1000\\ft\textsuperscript{2})} \\
+  \hline
+  90.0  & 18.4 & 105.0 & 19.6 \\
+  115.5 & 16.8 & 82.8  & 20.8 \\
+  94.8  & 21.6 & 94.8  & 17.2 \\
+  91.5  & 20.8 & 73.2  & 20.4 \\
+  117.0 & 23.6 & 114.0 & 17.6 \\
+  140.1 & 19.2 & 79.2  & 17.6 \\
+  138.0 & 17.6 & 89.4  & 16.0 \\
+  112.8 & 22.4 & 96.0  & 18.4 \\
+  99.0  & 20.0 & 77.4  & 16.4 \\
+  123.0 & 20.8 & 63.0  & 18.8 \\
+  81.0  & 22.0 & 81.0  & 14.0 \\
+  111.0 & 20.0 & 93.0  & 14.8 \\
+  \hline
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{a. Trực quan hóa quy tắc phân loại}
+  \begin{columns}[c, totalwidth=\textwidth]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \resizebox{\linewidth}{!}{%
+        \begin{tikzpicture}[>=Stealth]
+          % Trục tọa độ có gốc 0, x1, x2
+          \draw[->] (0, 0) -- (9.8, 0) node[right] {$x_1$};
+          \draw[->] (0, 0) -- (0, 6.8) node[above] {$x_2$};
+          \node[below left=2pt] at (0, 0) {$0$};
+
+          % Ký hiệu ngắt trục gần gốc
+          \draw (-0.1, 0.35) -- (0.1, 0.5) -- (-0.1, 0.65);
+          \draw (0.35, -0.1) -- (0.5, 0.1) -- (0.65, -0.1);
+
+          % Vạch chia và số trục x1: X = (x1 - 54) / 10
+          \foreach \x/\lbl in {0.6/60, 3.6/90, 6.6/120, 9.6/150} {
+            \draw (\x, 0) -- (\x, 0.15) node[below=4pt] {\small $\lbl$};
+          }
+
+          % Vạch chia và số trục x2: Y = (x2 - 4) / 3.2
+          \foreach \y/\lbl in {1.25/8, 3.75/16, 6.25/24} {
+            \draw (0, \y) -- (0.15, \y) node[left=4pt] {\small $\lbl$};
+          }
+
+          % Đường phân chia tuyến tính (R1 / R2)
+          \draw[very thick] (1.1, 6.6) -- (7.6, 1.4);
+
+          % Điểm pi_1: Chủ sở hữu (hình tròn rỗng)
+          \foreach \px/\py in {
+            3.60/4.50, 6.15/4.00, 4.08/5.50, 3.75/5.25, 6.30/6.13, 8.61/4.75,
+            8.40/4.25, 5.88/5.75, 4.50/5.00, 6.90/5.25, 2.70/5.63, 5.70/5.00
+          } {
+            \draw[thick, fill=white] (\px, \py) circle (2.6pt);
+          }
+
+          % Điểm pi_2: Không sở hữu (hình tròn đặc)
+          \foreach \px/\py in {
+            5.10/4.88, 2.88/5.25, 4.08/4.13, 1.92/5.13, 6.00/4.25, 2.52/4.25,
+            3.54/3.75, 4.20/4.50, 2.34/3.88, 0.90/4.63, 2.70/3.13, 3.90/3.38
+          } {
+            \fill (\px, \py) circle (2.6pt);
+          }
+        \end{tikzpicture}%
+      }
+    \end{column}
+
+    \begin{column}{0.42\textwidth}
+      \textbf{Nhận xét:}
+      Chủ sở hữu ($\pi_1$) có xu hướng:
+      \begin{itemize}
+        \item Thu nhập cao hơn --- biến phân biệt rõ nhất
+        \item Diện tích lô đất lớn hơn
+      \end{itemize}
+      Tuy vậy, hai nhóm vẫn có sự chồng lấn $\rightarrow$ phân loại không hoàn toàn tách biệt.
+
+      \vspace{0.8em}
+      \textbf{Mục tiêu:} Tìm vùng $R_1$, $R_2$ sao cho xác suất phân loại sai nhỏ nhất.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+
+\begin{frame}{a. Trực quan hóa quy tắc phân loại }
+ Một quy tắc phân lớp tốt sẽ giúp cho xác suất của việc phân lớp sai sẽ rất nhỏ. Ngoài các đặc điểm quan sát, ta có thể bổ sung thêm một số đặc điểm mà quy tắc phân lớp tối ưu nên có:
+ \vspace{0.5cm}
+\begin{itemize}
+  \item \textbf{Xác suất tiên nghiệm:} Nếu một lớp lớn hơn lớp kia tương đối nhiều, thì rất có thể đối tượng mới thuộc về lớp lớn. Ngược lại, nếu muốn phân bổ một đối tượng mới vào lớp nhỏ thì phải có dữ liệu thật sự mạnh.
+  \item \textbf{Chi phí phân loại sai:} Giả sử rằng việc phân loại một đối tượng vào $\pi_2$ trong khi thuộc $\pi_1$ đại diện cho một lỗi nghiêm trọng hơn so với việc phân loại đối tượng vào $\pi_1$ trong khi thuộc $\pi_2$. Khi đó ta cần thận trọng khi đưa ra quyết định gán.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{a. Trực quan hóa quy tắc phân loại}
+  \begin{columns}[c, totalwidth=\textwidth]
+    \begin{column}{0.62\textwidth}
+      \centering
+      \resizebox{\linewidth}{!}{%
+        \begin{tikzpicture}[>=Stealth]
+          % Vùng R1 (gạch chéo, KHÔNG vẽ viền ngoài)
+          \begin{scope}
+            \clip
+              (-3.2, 1.3)
+              .. controls (-1.8, 0.8) and (-0.4, 1.3) .. (0.6, 1.5)
+              .. controls (1.6, 1.7) and (2.2, 1.0) .. (1.8, 0.3)
+              .. controls (1.5, -0.2) and (1.5, -1.0) .. (2.0, -1.8)
+              .. controls (3.2, -2.2) and (4.2, -1.2) .. (5.2, -1.6)
+              .. controls (5.3, 1.4) and (4.2, 2.4) .. (2.5, 2.6)
+              .. controls (0.5, 2.8) and (-1.8, 2.5) .. (-3.2, 1.3) -- cycle;
+            \fill[pattern=north east lines, pattern color=black!75] (-4,-3) rectangle (6,3.5);
+          \end{scope}
+
+          % Chỉ vẽ đường biên phân cách giữa R1 và R2
+          \draw[thick]
+            (-3.2, 1.3)
+            .. controls (-1.8, 0.8) and (-0.4, 1.3) .. (0.6, 1.5)
+            .. controls (1.6, 1.7) and (2.2, 1.0) .. (1.8, 0.3)
+            .. controls (1.5, -0.2) and (1.5, -1.0) .. (2.0, -1.8)
+            .. controls (3.2, -2.2) and (4.2, -1.2) .. (5.2, -1.6);
+
+          % Trục tọa độ
+          \draw[->] (-4.0, 0) -- (5.8, 0) node[right] {$x_1$};
+          \draw[->] (0, -2.2) -- (0, 3.2) node[above] {$x_2$};
+
+          % Nhãn
+          \node[anchor=west] at (-4.3, 2.3) {$\Omega = R_1 \cup R_2$};
+          \node[fill=white, inner sep=1pt] at (3.2, 1.3) {$R_1$};
+          \node at (-1.3, 0.45) {$R_2$};
+        \end{tikzpicture}%
+      }
+
+      \vspace{0.2em}
+      {\footnotesize Vùng phân loại $R_1$ và $R_2$ cho hai tổng thể.}
+    \end{column}
+
+    \begin{column}{0.36\textwidth}
+      Gọi $\Omega$ là không gian mẫu. Vì mỗi đối tượng phải thuộc đúng một trong hai tổng thể, ta chia vùng:
+
+      \vspace{0.5em}
+      $\Omega = R_1 \cup R_2,\; R_1 \cap R_2 = \emptyset$.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+\begin{frame}{a. Trực quan hóa quy tắc phân loại }
+ Xác suất có điều kiện $P(2 \mid 1)$ của việc phân loại một đối tượng là $\pi_2$ trong khi thực tế nó thuộc $\pi_1$ là:
+\begin{equation*}
+  P(2 \mid 1) = P(x \in R_2 \mid \pi_1) = \int_{R_2 = \Omega - R_1} f_1(x)\, dx \tag{11-1}
+\end{equation*}
+
+Tương tự, xác suất có điều kiện $P(1 \mid 2)$ của việc phân loại một đối tượng là $\pi_1$ trong khi nó thực sự thuộc $\pi_2$ là:
+\begin{equation*}
+  P(1 \mid 2) = P(x \in R_1 \mid \pi_2) = \int_{R_1} f_2(x)\, dx \tag{11-2}
+\end{equation*}
+\end{frame}
+
+\begin{frame}{a. Trực quan hóa quy tắc phân loại}{Xác suất phân loại tổng thể}
+  \begin{columns}[c, totalwidth=\textwidth]
+    \begin{column}{0.46\textwidth}
+      \centering
+      \resizebox{\linewidth}{!}{%
+        \begin{tikzpicture}[>=Stealth]
+          % Đường cong f1(x)
+          \def\fone{(-5.2,0) .. controls (-4.6,0.1) and (-4.2,1.5) .. (-3.6,1.75)
+            .. controls (-2.8,1.8) and (-1.6,1.2) .. (2.4,0.05)}
+          % Đường cong f2(x)
+          \def\ftwo{(-2.2,0.02) .. controls (-0.8,0.15) and (-0.2,1.0) .. (0.4,1.55)
+            .. controls (1.2,1.6) and (2.6,1.6) .. (3.2,1.5)
+            .. controls (3.6,0.9) and (4.0,0.1) .. (5.0,0.02)}
+
+          % Tô vùng P(1|2)
+          \begin{scope}
+            \clip (-5.8,0) rectangle (0,2.2);
+            \fill[pattern=north east lines, pattern color=black!75]
+              (-2.2,0) -- \ftwo -- (5.0,0) -- cycle;
+          \end{scope}
+
+          % Tô vùng P(2|1)
+          \begin{scope}
+            \clip (0,0) rectangle (5.8,2.2);
+            \fill[pattern=dots, pattern color=black!70]
+              (-5.2,0) -- \fone -- (2.4,0) -- cycle;
+          \end{scope}
+
+          % Hai đường cong và vạch cắt
+          \draw[thick] \fone;
+          \draw[thick] \ftwo;
+          \draw[thick] (0, -0.85) -- (0, 1.85);
+          \draw[->] (-6.0, 0) -- (6.0, 0) node[right] {$x$};
+
+          % Nhãn mật độ
+          \node[left] at (-4.5, 1.35) {$f_1(x)$};
+          \draw[->] (-4.5, 1.35) -- (-4.0, 1.25);
+
+          \node[right] at (3.9, 1.35) {$f_2(x)$};
+          \draw[->] (3.9, 1.35) -- (3.45, 1.22);
+
+          % Nhãn sai số
+          \node[align=center, anchor=south east] at (-0.2, 2.15)
+            {$P(1\mid 2) = \displaystyle\int_{R_1} f_2(x)\,dx$};
+          \draw[->] (-1.1, 2.1) -- (-0.35, 0.72);
+
+          \node[align=center, anchor=south west] at (0.3, 2.15)
+            {$P(2\mid 1) = \displaystyle\int_{R_2} f_1(x)\,dx$};
+          \draw[->] (1.4, 2.1) -- (0.65, 0.25);
+
+          % Phân vùng R1, R2 bên dưới
+          \draw[<->] (-5.2, -0.65) -- (0, -0.65);
+          \draw (-5.2, -0.85) -- (-5.2, -0.35);
+          \node[fill=white, inner sep=1pt] at (-2.6, -0.65) {$R_1$};
+          \node at (-2.6, -1.1) {Phân loại là $\pi_1$};
+
+          \draw[<->] (0, -0.65) -- (5.0, -0.65);
+          \draw (5.0, -0.85) -- (5.0, -0.35);
+          \node[fill=white, inner sep=1pt] at (2.5, -0.65) {$R_2$};
+          \node at (2.5, -1.1) {Phân loại là $\pi_2$};
+        \end{tikzpicture}%
+      }
+      \vspace{0.3em}
+      \hustcaption[Hình]{Xác suất phân loại sai với vùng phân loại giả định, \\trường hợp một chiều ($p = 1$)}\label{fig:demo}
+    \end{column}
+
+    \begin{column}{0.52\textwidth}
+      \small
+      Gọi $p_1$ là xác suất tiên nghiệm của $\pi_1$, $p_2$ là xác suất tiên nghiệm của $\pi_2$, ta được: $p_1 + p_2 = 1$.
+
+      \vspace{0.4em}
+      Giả sử $P(\pi_1)$ là xác suất mà quan sát đến từ lớp $\pi_1$ và $P(\pi_2)$ là xác suất mà quan sát đến từ lớp $\pi_2$. Xác suất tổng thể của việc phân loại đúng hoặc sai được suy ra như sau:
+      \vspace{-0.2em}
+      \begin{align*}
+        P(\text{phân loại đúng là } \pi_1) &= P(\mathbf{X} \in R_1 \mid \pi_1) P(\pi_1) = P(1 \mid 1) p_1 \\
+        P(\text{phân loại sai là } \pi_1)  &= P(\mathbf{X} \in R_1 \mid \pi_2) P(\pi_2) = P(1 \mid 2) p_2 \\
+        P(\text{phân loại đúng là } \pi_2) &= P(\mathbf{X} \in R_2 \mid \pi_2) P(\pi_2) = P(2 \mid 2) p_2 \\
+        P(\text{phân loại sai là } \pi_2)  &= P(\mathbf{X} \in R_2 \mid \pi_1) P(\pi_1) = P(2 \mid 1) p_1 \tag{11-3}
+      \end{align*}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+\begin{frame}{a. Trực quan hóa quy tắc phân loại }{Ma trận chi phí và ECM}
+Chi phí phân loại sai được định nghĩa qua \textbf{ma trận chi phí}:
+\begin{equation*}
+  \begin{array}{c|cc}
+    \text{Tổng thể thực} & \text{Phân vào } \pi_1 & \text{Phân vào } \pi_2 \\
+    \hline
+    \pi_1 & 0 & c(2 \mid 1) \\
+    \pi_2 & c(1 \mid 2) & 0
+  \end{array}
+  \tag{11-4}
+\end{equation*}
+Trong đó: 
+\begin{itemize}
+  \item Bằng 0 nếu phân loại đúng
+  \item $c(2 \mid 1)$: khi một quan sát thuộc $\pi_1$ bị phân loại nhầm thành $\pi_2$.
+  \item $c(1 \mid 2)$: khi một quan sát thuộc $\pi_2$ bị phân loại nhầm thành $\pi_1$.
+\end{itemize}
+\vspace{0.3cm}
+Chi phí kỳ vọng của phân loại sai được tính bằng cách nhân các phần tử ngoài đường chéo chính trong ma trận với xác suất xuất hiện của chúng:
+\begin{equation*}
+  \mathrm{ECM} = c(2 \mid 1)\, P(2 \mid 1)\, p_1 + c(1 \mid 2)\, P(1 \mid 2)\, p_2 \tag{11-5}
+\end{equation*}
+Một quy tắc phân loại hợp lý cần có giá trị ECM càng nhỏ, hoặc gần nhỏ nhất có thể. 
+\end{frame}
+
+\begin{frame}{b. Quy tắc phân loại}
+\textbf{Định lý:} (Kết quả 11.1) Các miền $R_1$ và $R_2$ làm tối thiểu hóa $\mathrm{ECM}$ được xác định bởi các giá trị $\mathbf{x}$ thỏa mãn các bất đẳng thức sau:
+\begin{align*}
+  R_1 &: \mathbf{x} \in \Omega : \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} \ge \frac{c(1 \mid 2)}{c(2 \mid 1)} \cdot \frac{p_2}{p_1},\tag{11-6} \\ 
+  R_2 &: \mathbf{x} \in \Omega : \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} < \frac{c(1 \mid 2)}{c(2 \mid 1)} \cdot \frac{p_2}{p_1}.
+\end{align*}
+\end{frame}
+
+\begin{frame}{b. Quy tắc phân loại}
+\textbf{Chứng minh}
+\vspace{0.3cm}
+
+Thay (11-1) và (11-2) vào (11-5):
+\begin{equation*}
+  \mathrm{ECM} = c(2 \mid 1)\, p_1 \int_{R_2} f_1(\mathbf{x})\, d\mathbf{x} + c(1 \mid 2)\, p_2 \int_{R_1} f_2(\mathbf{x})\, d\mathbf{x}
+\end{equation*}
+
+Vì $\int_{R_1} f_1 + \int_{R_2} f_1 = \int_{\Omega} f_1 = 1$, suy ra $\int_{R_2} f_1 = 1 - \int_{R_1} f_1$:
+\begin{equation*}
+  \mathrm{ECM} = c(2 \mid 1)\, p_1 + \int_{R_1} \Bigl[ c(1 \mid 2)\, p_2\, f_2(\mathbf{x}) - c(2 \mid 1)\, p_1\, f_1(\mathbf{x}) \Bigr]\, d\mathbf{x}
+\end{equation*}
+\end{frame}
+
+\begin{frame}{b. Quy tắc phân loại}
+$\mathrm{ECM}$ đạt giá trị nhỏ nhất khi $R_1$ gồm các $\mathbf{x}$ làm cho biểu thức trong tích phân nhỏ hơn hoặc bằng $0$:
+\begin{align*}
+  c(1 \mid 2)\, p_2\, f_2(\mathbf{x}) - c(2 \mid 1)\, p_1\, f_1(\mathbf{x}) &\le 0 \\
+  \Longleftrightarrow \quad \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} &\ge \frac{c(1 \mid 2)\, p_2}{c(2 \mid 1)\, p_1}
+\end{align*}
+
+\textbf{Kết luận:}
+\[
+  \begin{cases}
+    R_1 : \dfrac{f_1(\mathbf{x})}{f_2(\mathbf{x})} \ge \dfrac{c(1 \mid 2)\, p_2}{c(2 \mid 1)\, p_1}, \\[10pt]
+    R_2 : \dfrac{f_1(\mathbf{x})}{f_2(\mathbf{x})} < \dfrac{c(1 \mid 2)\, p_2}{c(2 \mid 1)\, p_1}.
+  \end{cases}
+\]
+\end{frame}
+
+\begin{frame}{b. Quy tắc phân loại}
+\textbf{Các trường hợp đặc biệt của miền ECM}
+\begin{enumerate}
+  \item $\dfrac{p_2}{p_1} = 1$:
+  \[
+    R_1 : \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} \ge \frac{c(1 \mid 2)}{c(2 \mid 1)}, \qquad
+    R_2 : \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} < \frac{c(1 \mid 2)}{c(2 \mid 1)}.
+  \]
+
+  \item $\dfrac{c(1 \mid 2)}{c(2 \mid 1)} = 1$:
+  \begin{equation*}
+    R_1 : \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} \ge \frac{p_2}{p_1}, \qquad
+    R_2 : \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} < \frac{p_2}{p_1}. \tag{11-7}
+  \end{equation*}
+
+  \item $\dfrac{p_2}{p_1} = \dfrac{c(1 \mid 2)}{c(2 \mid 1)} = 1$ hoặc $\dfrac{p_2}{p_1} = \dfrac{1}{\dfrac{c(1 \mid 2)}{c(2 \mid 1)}}$:
+  \[
+    R_1 : \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} \ge 1, \qquad
+    R_2 : \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} < 1.
+  \]
+\end{enumerate}
+\end{frame}
+
+
+% 4. Ví dụ chèn ảnh (đặt file trong thư mục assets/)
+\begin{frame}{b. Quy tắc phân loại}{Ví dụ}
+  \textbf{Ví dụ 11.2: Phân loại một đối tượng mới vào một trong hai tổng thể}
+\vspace{0.3cm}
+Giả sử có hai hàm mật độ $f_1(\mathbf{x})$ và $f_2(\mathbf{x})$ lần lượt tương ứng với các tổng thể $\pi_1$ và $\pi_2$. Giả sử $c(2 \mid 1) = 5$, $c(1 \mid 2) = 10$ và $20\%$ các đối tượng thuộc $\pi_2$.
+
+\textbf{Giải}
+\begin{itemize}
+  \item Từ giả thiết ta có: $p_1 = 0{,}8,\; p_2 = 0{,}2$.
+  \item Áp dụng công thức phân loại $\mathrm{ECM}$ tối thiểu:
+  \begin{align*}
+    R_1 &: \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} \ge \left(\frac{10}{5}\right)\left(\frac{0{,}2}{0{,}8}\right) = 0{,}5, \\
+    R_2 &: \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} < \left(\frac{10}{5}\right)\left(\frac{0{,}2}{0{,}8}\right) = 0{,}5.
+  \end{align*}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{b. Quy tắc phân loại}
+  \begin{itemize}
+  \item Giả sử hàm mật độ của đối tượng mới $\mathbf{x}_0$ có giá trị $f_1(\mathbf{x}_0) = 0{,}3$ và $f_2(\mathbf{x}_0) = 0{,}4$. Để phân lớp cho đối tượng $\mathbf{x}_0$, ta lập tỉ số:
+  \[
+    \frac{f_1(\mathbf{x}_0)}{f_2(\mathbf{x}_0)} = \frac{0{,}3}{0{,}4} = 0{,}75
+  \]
+  \item Vì
+  \[
+    \frac{f_1(\mathbf{x}_0)}{f_2(\mathbf{x}_0)} = 0{,}75 > \left(\frac{c(1 \mid 2)}{c(2 \mid 1)}\right)\left(\frac{p_2}{p_1}\right) = 0{,}5
+  \]
+  Ta thấy $\mathbf{x}_0 \in R_1$ nên đối tượng mới $\mathbf{x}_0$ được xếp vào $\pi_1$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{b. Quy tắc phân loại}{Tổng xác suất phân loại sai (TPM)}
+  \textbf{Tổng xác suất phân loại sai (TPM)}
+\begin{equation*}
+  \mathrm{TPM} = p_1 \int_{R_2} f_1(\mathbf{x})\, d\mathbf{x} + p_2 \int_{R_1} f_2(\mathbf{x})\, d\mathbf{x} \tag{11-8}
+\end{equation*}
+
+\textit{TPM cực tiểu tương đương với ECM cực tiểu khi chi phí bằng nhau.}
+
+\textbf{Định lý Bayes}
+\begin{align*}
+  P(\pi_1 \mid \mathbf{x}_0) &= \frac{p_1 f_1(\mathbf{x}_0)}{p_1 f_1(\mathbf{x}_0) + p_2 f_2(\mathbf{x}_0)}, \tag{11-9} \\
+  P(\pi_2 \mid \mathbf{x}_0) &= 1 - P(\pi_1 \mid \mathbf{x}_0) = \frac{p_2 f_2(\mathbf{x}_0)}{p_1 f_1(\mathbf{x}_0) + p_2 f_2(\mathbf{x}_0)}.
+\end{align*}
+
+Dựa vào tiêu chuẩn xác suất hậu nghiệm, ta xếp $\mathbf{x}_0$ vào tổng thể $\pi_1$ khi
+\[
+  P(\pi_1 \mid \mathbf{x}_0) > P(\pi_2 \mid \mathbf{x}_0).
+\]
+
+\textit{Quy tắc xác suất hậu nghiệm tương đương quy tắc TPM tối ưu (khi chi phí bằng nhau).}
+\end{frame}
