@@ -37,7 +37,7 @@
 %% ----------------------------------------------- Thông tin trang bìa
 \title[Phân tích số liệu]{Phân tích số liệu}
 \subtitle{Discrimination and Classification}
-\author{Nhóm ...}            % <-- sửa tên/số nhóm
+\author{Nhóm 7}
 \institute{Đại học Bách khoa Hà Nội}
 \date{\today}
 
@@ -46,6 +46,29 @@
 %% Trang bìa
 \begin{frame}[plain,noframenumbering]
   \titlepage
+\end{frame}
+
+%% Bảng phân công công việc: điền "Họ tên & MSSV" vào hai ô trống ở mỗi dòng,
+%% ví dụ:  1 & Nguyễn Văn A & 20231234 & Giới thiệu bài toán, ... \\
+\begin{frame}[noprogressbar]{Bảng phân công công việc}
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}m{0.22\textwidth}|>{\centering\arraybackslash}m{0.11\textwidth}|>{\raggedright\arraybackslash}X|}
+    \hline
+    \rowcolor{hustmain}
+    \textcolor{white}{\textbf{STT}} & \centering\textcolor{white}{\textbf{Họ tên}} & \textcolor{white}{\textbf{MSSV}} & \centering\arraybackslash\textcolor{white}{\textbf{Phần công việc}}\\
+    \hline
+    1 &  &  & Giới thiệu bài toán, vùng phân loại $R_1, R_2$, ma trận chi phí và quy tắc Bayes\\ \hline
+    2 &  &  & Phân loại hai tổng thể chuẩn (ma trận hiệp phương sai bằng nhau)\\ \hline
+    3 &  &  & Phương pháp Fisher cho hai tổng thể và các chỉ số tỉ lệ lỗi (OER, AER, APER)\\ \hline
+    4 &  &  & Phương pháp Holdout và mở rộng bài toán sang nhiều tổng thể\\ \hline
+    5 &  &  & Phân loại nhiều tổng thể chuẩn ($\Sigma_i$ bằng nhau và không bằng nhau)\\ \hline
+    6 &  &  & Phương pháp phân biệt Fisher cho nhiều tổng thể\\ \hline
+    7 &  &  & Cơ sở lý thuyết hồi quy Logistic, ước lượng MLE và các chỉ số đánh giá\\ \hline
+    8 &  &  & Giới thiệu bộ dữ liệu Titanic và quy trình tiền xử lý dữ liệu\\ \hline
+    9 &  &  & Huấn luyện hồi quy Logistic trên Python, đánh giá và phân tích biến\\ \hline
+  \end{tabularx}
 \end{frame}
 
 %% Mục lục toàn cục
@@ -64,7 +87,7 @@
 \input{chuong6/chuong6}   % Công việc 6
 
 %% ======================= PHẦN 3: Hồi quy Logistic & mô hình thực nghiệm
-\input{chuong7/chuong7}   % Công việc 7
+%\input{chuong7/chuong7}   % Công việc 7
 \input{chuong8/chuong8}   % Công việc 8
 \input{chuong9/chuong9}   % Công việc 9
 
