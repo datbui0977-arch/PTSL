@@ -1,14 +1,348 @@
-%% =====================================================================
-%%  CHƯƠNG 6 — Công việc 6: Phương pháp phân biệt Fisher cho nhiều tổng thể
-%%  (Để trống — thành viên phụ trách điền nội dung vào đây)
-%%
-%%  Gợi ý cấu trúc (bỏ dấu % để dùng):
-%% \section{Tên phần 6}
-%% \subsection{Tên mục}
-%% \begin{frame}{6.1. Tiêu đề slide}
-%%   Nội dung ...
-%% \end{frame}
-%%
-%%  Hình ảnh của chương đặt trong thư mục chuong6/ và gọi bằng
-%%  \includegraphics{chuong6/ten_hinh.png}
-%% =====================================================================
+
+\section{Phương pháp Fisher cho nhiều tổng thể}
+
+%% ---------------- Mở đầu
+\begin{frame}{Nội dung trình bày}
+  \begin{enumerate}
+    \item Bài toán và ý tưởng của Fisher
+    \item Xây dựng tiêu chuẩn và lời giải
+    \item Số hàm phân biệt, ví dụ tính tay
+    \item Phân loại quan sát mới
+    \item Liên hệ với lý thuyết phân phối chuẩn
+    \item Ứng dụng trên dữ liệu thực và kết luận
+  \end{enumerate}
+\end{frame}
+
+%% ---------------- 1. Bài toán
+\begin{frame}{Fisher cho nhiều tổng thể: Bài toán}
+  Có nhiều nhóm ($g$), nhiều biến ($p$) $\Rightarrow$ khó vẽ, khó quan sát.
+
+  \begin{block}{Ý tưởng}
+    Tìm một vài tổ hợp tuyến tính $y=\mathbf{a}'\mathbf{x}$ sao cho các nhóm \textbf{cách xa nhau nhất}
+    so với độ phân tán \textbf{trong nội bộ nhóm}.
+  \end{block}
+
+  \begin{itemize}
+    \item Giảm số chiều từ $p$ xuống còn 2--3 hàm phân biệt.
+    \item Vẽ được trung bình nhóm để thấy quan hệ, khả năng gom nhóm.
+    \item Vẽ biểu đồ phân tán để phát hiện ngoại lai.
+  \end{itemize}
+
+  Mục đích chính là \textbf{tách nhóm}, sau đó mới dùng để \textbf{phân loại}.
+\end{frame}
+
+%% ---------------- So sánh PCA
+\begin{frame}{Fisher khác PCA thế nào?}
+  \centering
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{|l|c|c|}
+    \hline
+     & \textbf{PCA} & \textbf{Fisher}\\ \hline
+    Dùng nhãn nhóm & Không & Có\\ \hline
+    Đại lượng cực đại & Phương sai chung & Giữa nhóm / trong nhóm\\ \hline
+    Mục đích & Nén dữ liệu & Tách nhóm, phân loại\\ \hline
+  \end{tabular}
+
+  \begin{alertblock}{Lưu ý}
+    Hướng có phương sai lớn nhất chưa chắc là hướng tách nhóm tốt nhất.
+  \end{alertblock}
+\end{frame}
+
+%% ---------------- 2. Giả thiết và tiêu chuẩn
+\begin{frame}{Giả thiết và tiêu chuẩn Fisher}
+  \textbf{Giả thiết:} không cần phân phối chuẩn, chỉ cần
+  $\boldsymbol{\Sigma}_1=\dots=\boldsymbol{\Sigma}_g=\boldsymbol{\Sigma}$ (hạng đầy đủ).
+
+  \[
+    \mathbf{B}_\mu=\sum_{i=1}^{g}(\boldsymbol{\mu}_i-\bar{\boldsymbol{\mu}})(\boldsymbol{\mu}_i-\bar{\boldsymbol{\mu}})',
+    \qquad \bar{\boldsymbol{\mu}}=\frac1g\sum_{i=1}^{g}\boldsymbol{\mu}_i
+  \]
+
+  \begin{block}{Cần cực đại}
+    \[
+      \frac{\mathbf{a}'\mathbf{B}_\mu\mathbf{a}}{\mathbf{a}'\boldsymbol{\Sigma}\mathbf{a}}
+      =\frac{\text{biến thiên giữa các nhóm}}{\text{biến thiên trong nhóm}}
+    \]
+  \end{block}
+
+  Với dữ liệu mẫu, thay bằng:
+  \[
+    \mathbf{B}=\sum_{i=1}^{g}(\bar{\mathbf{x}}_i-\bar{\mathbf{x}})(\bar{\mathbf{x}}_i-\bar{\mathbf{x}})',
+    \qquad \mathbf{W}=\sum_{i=1}^{g}(n_i-1)\mathbf{S}_i=(n-g)\,\mathbf{S}_{pooled}
+  \]
+\end{frame}
+
+%% ---------------- Xây dựng tỉ số
+\begin{frame}{Tỉ số (11-59) từ đâu ra?}
+  Xét $Y=\mathbf{a}'\mathbf{X}$. Với tổng thể $\pi_i$:
+  \[
+    \mu_{iY}=E(Y\mid\pi_i)=\mathbf{a}'\boldsymbol{\mu}_i,\qquad
+    \sigma_Y^2=\mathrm{Var}(Y)=\mathbf{a}'\boldsymbol{\Sigma}\mathbf{a}
+  \]
+  Trung bình chung: $\bar\mu_Y=\dfrac1g\sum_{i=1}^g\mu_{iY}=\mathbf{a}'\bar{\boldsymbol{\mu}}$. Do đó
+  \[
+    \frac{\sum_{i=1}^g(\mu_{iY}-\bar\mu_Y)^2}{\sigma_Y^2}
+    =\frac{\mathbf{a}'\left[\sum_{i=1}^g(\boldsymbol{\mu}_i-\bar{\boldsymbol{\mu}})(\boldsymbol{\mu}_i-\bar{\boldsymbol{\mu}})'\right]\mathbf{a}}{\mathbf{a}'\boldsymbol{\Sigma}\mathbf{a}}
+    =\frac{\mathbf{a}'\mathbf{B}_\mu\mathbf{a}}{\mathbf{a}'\boldsymbol{\Sigma}\mathbf{a}}
+  \]
+  Tỉ số càng lớn thì các trung bình nhóm càng xa nhau so với độ phân tán.
+\end{frame}
+
+%% ---------------- 3. Lời giải
+\begin{frame}{Lời giải: bài toán trị riêng}
+  Cực đại $\mathbf{a}'\mathbf{B}\mathbf{a}$ với ràng buộc $\mathbf{a}'\mathbf{W}\mathbf{a}=1$.
+  Nhân tử Lagrange cho:
+  \[
+    \mathbf{B}\mathbf{a}=\lambda\mathbf{W}\mathbf{a}
+    \quad\Longleftrightarrow\quad
+    \mathbf{W}^{-1}\mathbf{B}\,\mathbf{a}=\lambda\mathbf{a}
+  \]
+
+  \begin{itemize}
+    \item Giá trị của tỉ số đúng bằng $\lambda$.
+    \item $\hat\lambda_1$ lớn nhất $\Rightarrow$ hàm phân biệt thứ nhất $\hat y_1=\hat{\mathbf{a}}_1'\mathbf{x}$.
+    \item Trị riêng kế tiếp $\Rightarrow$ hàm thứ hai, không tương quan với hàm thứ nhất.
+  \end{itemize}
+
+  \begin{alertblock}{Chuẩn hóa}
+    \[
+      \hat{\mathbf{a}}_i'\,\mathbf{S}_{pooled}\,\hat{\mathbf{a}}_k=
+      \begin{cases}1, & i=k\\ 0, & i\neq k\end{cases}
+    \]
+  \end{alertblock}
+\end{frame}
+
+%% ---------------- Quy trình
+\begin{frame}{Quy trình tính}
+  \begin{enumerate}
+    \item Tính $\bar{\mathbf{x}}_i$, $\mathbf{S}_i$ từng nhóm và $\bar{\mathbf{x}}=\frac1g\sum\bar{\mathbf{x}}_i$.
+    \item Tính $\mathbf{B}$ và $\mathbf{W}$.
+    \item Giải $|\mathbf{W}^{-1}\mathbf{B}-\lambda\mathbf{I}|=0$.
+    \item Tìm vector riêng, chuẩn hóa $\hat{\mathbf{a}}'\mathbf{S}_{pooled}\hat{\mathbf{a}}=1$.
+    \item Tính điểm phân biệt $\hat y_j=\hat{\mathbf{a}}_j'\mathbf{x}$.
+    \item Gán $\mathbf{x}_0$ vào nhóm có trung bình gần nhất trong không gian mới.
+  \end{enumerate}
+  Vì $\mathbf{S}_{pooled}=\mathbf{W}/(n-g)$ chỉ khác $\mathbf{W}$ một hằng số nên dùng ma trận nào
+  cũng cho cùng \textbf{hướng} $\hat{\mathbf{a}}$.
+\end{frame}
+
+%% ---------------- 4. Số hàm phân biệt tối đa
+\begin{frame}{Có tối đa bao nhiêu hàm phân biệt?}
+  $g$ vector $\boldsymbol{\mu}_i-\bar{\boldsymbol{\mu}}$ có tổng bằng $\mathbf{0}$
+  $\Rightarrow$ chỉ căng được không gian tối đa $g-1$ chiều.
+
+  \begin{block}{Kết luận}
+    \[ s\le \min(g-1,\;p) \]
+  \end{block}
+
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|c|c|c|}
+    \hline
+    \textbf{Số biến} & \textbf{Số tổng thể} & \textbf{Số hàm tối đa}\\ \hline
+    $p$ bất kỳ & $g=2$ & 1\\ \hline
+    $p$ bất kỳ & $g=3$ & 2\\ \hline
+    $p=2$ & $g$ bất kỳ & 2\\ \hline
+  \end{tabular}
+
+  \medskip
+  Ví dụ: 3 nhóm thì luôn biểu diễn được trên mặt phẳng.
+\end{frame}
+
+%% ---------------- 5. Ví dụ 11.13
+\begin{frame}{Ví dụ 11.13: $g=3$, $p=2$}
+  \small
+  \[
+    \mathbf{X}_1=\begin{bmatrix}-2&5\\0&3\\-1&1\end{bmatrix},\;
+    \mathbf{X}_2=\begin{bmatrix}0&6\\2&4\\1&2\end{bmatrix},\;
+    \mathbf{X}_3=\begin{bmatrix}1&-2\\0&0\\-1&-4\end{bmatrix}
+  \]
+  \[
+    \bar{\mathbf{x}}_1=\begin{bmatrix}-1\\3\end{bmatrix},\;
+    \bar{\mathbf{x}}_2=\begin{bmatrix}1\\4\end{bmatrix},\;
+    \bar{\mathbf{x}}_3=\begin{bmatrix}0\\-2\end{bmatrix},\;
+    \bar{\mathbf{x}}=\begin{bmatrix}0\\5/3\end{bmatrix}
+  \]
+  \[
+    \mathbf{B}=\begin{bmatrix}2&1\\1&62/3\end{bmatrix},\;
+    \mathbf{W}=\begin{bmatrix}6&-2\\-2&24\end{bmatrix},\;
+    \mathbf{W}^{-1}\mathbf{B}=\begin{bmatrix}0.3571&0.4667\\0.0714&0.9000\end{bmatrix}
+  \]
+  \[
+    \lambda^2-1.2571\lambda+0.2881=0
+    \;\Rightarrow\; \hat\lambda_1=0.956,\quad \hat\lambda_2=0.301
+  \]
+  \begin{block}{Hai hàm phân biệt}
+    \[ \hat y_1=0.386x_1+0.495x_2,\qquad \hat y_2=0.938x_1-0.112x_2 \]
+  \end{block}
+  Hàm thứ nhất chiếm $0.956/1.257\approx 76\%$ độ tách.
+\end{frame}
+
+%% ---------------- Vector riêng
+\begin{frame}{Ví dụ 11.13: tìm vector riêng}
+  \small
+  $\mathbf{S}_{pooled}=\dfrac{\mathbf{W}}{9-3}=\begin{bmatrix}1&-1/3\\-1/3&4\end{bmatrix}$. Gọi $\mathbf{a}=(a_1,a_2)'$.
+  \begin{block}{Với $\hat\lambda_1=0.956$}
+    $(0.3571-0.956)a_1+0.4667a_2=0\Rightarrow a_2\approx1.283\,a_1$.\\
+    $\mathbf{a}'\mathbf{S}_{pooled}\mathbf{a}\approx6.72\,a_1^2=1\Rightarrow\hat{\mathbf{a}}_1=(0.386,\;0.495)'$
+  \end{block}
+  \begin{block}{Với $\hat\lambda_2=0.301$}
+    $(0.3571-0.3015)a_1+0.4667a_2=0\Rightarrow a_2\approx-0.119\,a_1$.\\
+    $\mathbf{a}'\mathbf{S}_{pooled}\mathbf{a}\approx1.14\,a_1^2=1\Rightarrow\hat{\mathbf{a}}_2=(0.938,\;-0.112)'$
+  \end{block}
+  Đổi dấu cả vector riêng cũng được, khoảng cách bình phương không đổi.
+\end{frame}
+
+%% ---------------- Quy tắc phân loại
+\begin{frame}{Quy tắc phân loại Fisher}
+  Đặt $Y_j=\mathbf{a}_j'\mathbf{X}$. Sau chuẩn hóa, $\mathbf{Y}$ có hiệp phương sai $\mathbf{I}$
+  nên dùng được \textbf{khoảng cách Euclid}.
+  \begin{block}{Quy tắc (11-67)}
+    Gán $\mathbf{x}$ vào $\pi_k$ nếu với mọi $i\neq k$:
+    \[
+      \sum_{j=1}^{r}\left[\hat{\mathbf{a}}_j'(\mathbf{x}-\bar{\mathbf{x}}_k)\right]^2
+      \le\sum_{j=1}^{r}\left[\hat{\mathbf{a}}_j'(\mathbf{x}-\bar{\mathbf{x}}_i)\right]^2,\qquad r\le s
+    \]
+  \end{block}
+  Nếu xác suất tiên nghiệm $p_k$ khác nhau, chọn $k$ làm cực tiểu
+  \[ \sum_{j=1}^{s}(\hat y_j-\bar y_{kj})^2-2\ln p_k \]
+\end{frame}
+
+%% ---------------- 6. Phân loại, Ví dụ 11.16
+\begin{frame}{Phân loại quan sát mới (Ví dụ 11.16)}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      Gán $\mathbf{x}_0$ vào nhóm $k$ có khoảng cách nhỏ nhất ($r\le s$):
+      \[
+        \sum_{j=1}^{r}(\hat y_j-\bar y_{kj})^2,
+        \qquad \bar y_{kj}=\hat{\mathbf{a}}_j'\bar{\mathbf{x}}_k
+      \]
+      Với $\mathbf{x}_0=(1,3)'$: $\hat y_1=1.87$, $\hat y_2=0.60$.
+
+      \medskip
+      \centering
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{|c|c|c|c|}
+        \hline
+        Nhóm $k$ & $\bar y_{k1}$ & $\bar y_{k2}$ & Khoảng cách$^2$\\ \hline
+        1 & $1.10$ & $-1.27$ & $4.09$\\ \hline
+        2 & $2.37$ & $0.49$ & $\mathbf{0.26}$\\ \hline
+        3 & $-0.99$ & $0.22$ & $8.32$\\ \hline
+      \end{tabular}
+
+      \medskip
+      $\Rightarrow$ Gán $\mathbf{x}_0$ vào $\pi_2$.
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=0.62\textheight,
+          xlabel={$\hat y_1$}, ylabel={$\hat y_2$}, grid=major,
+          legend style={font=\tiny, at={(0.5,1.02)}, anchor=south, legend columns=4}]
+          \addplot[only marks, mark=*, red]
+            coordinates {(1.70,-2.44) (1.49,-0.34) (0.11,-1.05)};
+          \addplot[only marks, mark=square*, blue]
+            coordinates {(2.97,-0.67) (2.75,1.43) (1.38,0.71)};
+          \addplot[only marks, mark=triangle*, green!50!black]
+            coordinates {(-0.60,1.16) (0,0) (-2.37,-0.49)};
+          \addplot[only marks, mark=star, mark size=4pt, thick, black]
+            coordinates {(1.87,0.60)};
+          \legend{$\pi_1$,$\pi_2$,$\pi_3$,$\mathbf{x}_0$}
+          \addplot[only marks, mark=x, mark size=4pt, thick, black, forget plot]
+            coordinates {(1.10,-1.27) (2.37,0.49) (-0.99,0.22)};
+        \end{axis}
+      \end{tikzpicture}
+
+      \centering\scriptsize Dấu $\times$: trung bình nhóm
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%% ---------------- Kết quả 11.6
+\begin{frame}{Liên hệ với điểm phân biệt tuyến tính}
+  \[ d_i(\mathbf{x})=\boldsymbol{\mu}_i'\boldsymbol{\Sigma}^{-1}\mathbf{x}-\tfrac12\boldsymbol{\mu}_i'\boldsymbol{\Sigma}^{-1}\boldsymbol{\mu}_i+\ln p_i \]
+  \begin{block}{Kết quả 11.6}
+    Với $\mathbf{a}_j=\boldsymbol{\Sigma}^{-1/2}\mathbf{e}_j$, trong đó $\mathbf{e}_j$ là vector riêng của
+    $\boldsymbol{\Sigma}^{-1/2}\mathbf{B}_\mu\boldsymbol{\Sigma}^{-1/2}$:
+    \begin{align*}
+      \sum_{j=1}^{p}\left[\mathbf{a}_j'(\mathbf{x}-\boldsymbol{\mu}_i)\right]^2
+      &=(\mathbf{x}-\boldsymbol{\mu}_i)'\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu}_i)\\
+      &=-2d_i(\mathbf{x})+\mathbf{x}'\boldsymbol{\Sigma}^{-1}\mathbf{x}+2\ln p_i
+    \end{align*}
+  \end{block}
+  Nếu $p_1=\dots=p_g$ và $r=s$: khoảng cách nhỏ nhất $\Leftrightarrow$ $d_i$ lớn nhất.
+\end{frame}
+
+%% ---------------- Chứng minh
+\begin{frame}{Vì sao chỉ cần $s$ hàm đầu?}
+  \begin{itemize}
+    \item $\mathbf{E}=[\mathbf{e}_1,\dots,\mathbf{e}_p]$ trực giao nên $\mathbf{E}\mathbf{E}'=\mathbf{I}$, suy ra
+    \[ (\mathbf{x}-\boldsymbol{\mu}_i)'\boldsymbol{\Sigma}^{-1/2}\mathbf{E}\mathbf{E}'\boldsymbol{\Sigma}^{-1/2}(\mathbf{x}-\boldsymbol{\mu}_i)=\sum_{j=1}^p\left[\mathbf{a}_j'(\mathbf{x}-\boldsymbol{\mu}_i)\right]^2 \]
+    \item Với $j>s$ (trị riêng 0): $\mathbf{a}_j$ vuông góc với mọi $\boldsymbol{\mu}_i-\bar{\boldsymbol{\mu}}$.
+    \item Do đó $\mathbf{a}_j'(\boldsymbol{\mu}_k-\boldsymbol{\mu}_i)=0$, tức $\mu_{kY_j}=\mu_{iY_j}$.
+  \end{itemize}
+  \begin{block}{Kết luận}
+    Các số hạng $j>s$ giống nhau ở mọi nhóm, không ảnh hưởng đến việc phân loại.
+  \end{block}
+\end{frame}
+
+%% ---------------- Độ tách
+\begin{frame}{Vì sao các hàm đầu quan trọng hơn?}
+  \[
+    \Delta_S^2=\sum_{i=1}^g(\boldsymbol{\mu}_i-\bar{\boldsymbol{\mu}})'\boldsymbol{\Sigma}^{-1}(\boldsymbol{\mu}_i-\bar{\boldsymbol{\mu}})
+    =\lambda_1+\lambda_2+\dots+\lambda_s
+  \]
+  \begin{itemize}
+    \item Hàm thứ $j$ đóng góp đúng $\lambda_j$ vào độ tách.
+    \item Nếu $\lambda_{r+1}+\dots+\lambda_s$ nhỏ thì bỏ các hàm sau mà mất rất ít thông tin.
+    \item Ví dụ 11.13: hàm 1 chiếm khoảng $76\%$, hàm 2 khoảng $24\%$.
+  \end{itemize}
+\end{frame}
+
+%% ---------------- Dầu thô
+\begin{frame}{Ví dụ 11.14: dữ liệu dầu thô}
+  \small
+  56 mẫu, 3 địa tầng ($38+11+7$), 5 biến: vanadi, $\sqrt{\text{sắt}}$, $\sqrt{\text{beri}}$,
+  $1/$hydrocacbon no, hydrocacbon thơm.
+  \begin{align*}
+    \hat y_1&=.312(x_1-6.180)-.710(x_2-5.081)+2.764(x_3-.511)\\
+    &\quad+11.809(x_4-.201)-.235(x_5-6.434)\\
+    \hat y_2&=.169(x_1-6.180)-.245(x_2-5.081)-2.046(x_3-.511)\\
+    &\quad-24.453(x_4-.201)-.378(x_5-6.434)
+  \end{align*}
+  \begin{alertblock}{Lưu ý về $\mathbf{B}$}
+    $\hat\lambda=4.354;\;0.559$ ứng với $\mathbf{B}$ có trọng số $n_i$. Theo đúng (11-60) thì được khoảng $0.313;\;0.050$.
+  \end{alertblock}
+\end{frame}
+
+%% ---------------- Thể thao
+\begin{frame}{Ví dụ 11.15: dữ liệu thể thao}
+  670 vận động viên Đại học Wisconsin, làm trắc nghiệm nhân cách MMPI.
+  \begin{itemize}
+    \item Hàm 1 ($34.4\%$): tương quan mạnh với thang Mf ($r=-0.78$), hiểu là chiều \textbf{sở thích}.
+    \item Hàm 2 ($18.3\%$): liên quan Sc, F, D ($r=0.66;\,0.54;\,0.50$), hiểu là \textbf{thích nghi tâm lý}.
+    \item Kiểm định trung bình có ý nghĩa ở mức $5\%$ nhưng các nhóm vẫn \textbf{tách không tốt}.
+  \end{itemize}
+  \begin{alertblock}{Bài học}
+    Có ý nghĩa thống kê (do mẫu lớn) không đồng nghĩa với phân loại tốt.
+  \end{alertblock}
+\end{frame}
+
+%% ---------------- 7. Ứng dụng và kết luận
+\begin{frame}{Đánh giá và kết luận}
+  \small
+  \textbf{Kiểm tra chất lượng} bằng tỉ lệ lỗi holdout:
+  \[
+    \hat E(\mathrm{AER})=\frac{\sum_{i=1}^{g} n_{iM}^{(H)}}{\sum_{i=1}^{g} n_i}
+  \]
+
+  \begin{block}{Kết luận}
+    \begin{itemize}
+      \item Fisher giảm chiều và tách nhóm mà không cần giả thiết chuẩn.
+      \item Nếu xác suất tiên nghiệm bằng nhau và $r=s$: trùng với quy tắc phân biệt tuyến tính (mục 11.5).
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+
+  
