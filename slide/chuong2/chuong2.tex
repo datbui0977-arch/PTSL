@@ -1,14 +1,361 @@
 %% =====================================================================
 %%  CHƯƠNG 2 — Công việc 2: Phân loại 2 tổng thể chuẩn (ma trận hiệp phương sai bằng nhau)
-%%  (Để trống — thành viên phụ trách điền nội dung vào đây)
-%%
-%%  Gợi ý cấu trúc (bỏ dấu % để dùng):
-%% \section{Tên phần 2}
-%% \subsection{Tên mục}
-%% \begin{frame}{2.1. Tiêu đề slide}
-%%   Nội dung ...
-%% \end{frame}
-%%
-%%  Hình ảnh của chương đặt trong thư mục chuong2/ và gọi bằng
-%%  \includegraphics{chuong2/ten_hinh.png}
+%%  Nguyễn Đức Hưng - 202418913
+%%  Các ký hiệu viết tắt chỉ có tác dụng trong chương này, không ảnh hưởng chương khác.
+%%  Mọi hình vẽ bằng TikZ, không cần file ảnh kèm theo.
 %% =====================================================================
+\long\gdef\KyHieuPhanHung{%
+\providecommand{\vx}{}\renewcommand{\vx}{\mathbf{x}}
+\providecommand{\vX}{}\renewcommand{\vX}{\mathbf{X}}
+\providecommand{\va}{}\renewcommand{\va}{\mathbf{a}}
+\providecommand{\hva}{}\renewcommand{\hva}{\hat{\mathbf{a}}}
+\providecommand{\vd}{}\renewcommand{\vd}{\mathbf{d}}
+\providecommand{\bmu}{}\renewcommand{\bmu}{\bm{\mu}}
+\providecommand{\bS}{}\renewcommand{\bS}{\bm{\Sigma}}
+\providecommand{\xbar}{}\renewcommand{\xbar}{\bar{\mathbf{x}}}
+\providecommand{\Sp}{}\renewcommand{\Sp}{\mathbf{S}_{p}}
+\providecommand{\T}{}\renewcommand{\T}{^{\prime}}
+\providecommand{\inv}{}\renewcommand{\inv}{^{-1}}
+\providecommand{\mat}{}\renewcommand{\mat}[1]{\begin{bmatrix}##1\end{bmatrix}}
+\providecommand{\chiphi}{}\renewcommand{\chiphi}{\left(\frac{c(1\mid2)}{c(2\mid1)}\right)\!\left(\frac{p_2}{p_1}\right)}
+\colorlet{nhomA}{hustnavy}\colorlet{nhomB}{hustcrimson}
+}
+
+\section{11.3 Phân loại hai tổng thể chuẩn}
+\begingroup
+\KyHieuPhanHung
+
+\begin{frame}{a. Trường hợp $\bS_1=\bS_2=\bS$}{Giả thiết}
+\begin{columns}[c]
+  \begin{column}{0.40\textwidth}
+    \centering
+\begin{tikzpicture}[scale=0.78,>=Stealth]
+        \draw[->,HUSTGray] (-0.9,0)--(5.0,0) node[below,black,font=\scriptsize]{$x_1$};
+        \draw[->,HUSTGray] (0,-1.1)--(0,4.2) node[left,black,font=\scriptsize]{$x_2$};
+        \foreach \s/\o in {1/0.10,0.6/0.16}{
+          \draw[nhomB,thick,fill=nhomB,fill opacity=\o,rotate around={45:(1,1)}] (1,1) ellipse ({2.078*\s} and {1.2*\s});
+          \draw[nhomA,thick,fill=nhomA,fill opacity=\o,rotate around={45:(3,2)}] (3,2) ellipse ({2.078*\s} and {1.2*\s});}
+        \fill[nhomB] (1,1) circle (2.2pt) node[left,font=\small]{$\bmu_2$};
+        \fill[nhomA] (3,2) circle (2.2pt) node[right,font=\small]{$\bmu_1$};
+      \end{tikzpicture}
+    \hustcaption[Hình][4]{Hai mật độ chuẩn có chung $\bS$}
+  \end{column}
+  \begin{column}{0.58\textwidth}
+    Giả sử mật độ của $\vX\T=[X_1,\dots,X_p]$ trên $\pi_1$ và $\pi_2$ là chuẩn $p$ chiều, với $i=1,2$:
+    \[
+      f_i(\vx)=\frac{1}{(2\pi)^{p/2}|\bS|^{1/2}}\,e^{-\frac12(\vx-\bmu_i)\T\bS\inv(\vx-\bmu_i)}
+      \tag{11-10}
+    \]
+    \begin{itemize}
+      \item Hai tổng thể có \textbf{chung} ma trận hiệp phương sai $\bS$, chỉ khác tâm $\bmu_1,\bmu_2$.
+      \item Tạm coi $\bmu_1,\bmu_2,\bS$ đã biết.
+    \end{itemize}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{a. Trường hợp $\bS_1=\bS_2=\bS$}{Miền phân loại}
+Thay (11-10) vào quy tắc ECM tối thiểu. Hằng số $(2\pi)^{p/2}|\bS|^{1/2}$ ở $f_1$ và $f_2$ giống nhau nên triệt tiêu:
+\begin{align*}
+  R_1:\ \exp\Big[-\tfrac12(\vx-\bmu_1)\T\bS\inv(\vx-\bmu_1)+\tfrac12(\vx-\bmu_2)\T\bS\inv(\vx-\bmu_2)\Big]&\ge\chiphi\\
+  R_2:\ \exp\Big[-\tfrac12(\vx-\bmu_1)\T\bS\inv(\vx-\bmu_1)+\tfrac12(\vx-\bmu_2)\T\bS\inv(\vx-\bmu_2)\Big]&<\chiphi
+  \tag{11-11}
+\end{align*}
+Đại lượng $d^2(\vx,\bmu_i)=(\vx-\bmu_i)\T\bS\inv(\vx-\bmu_i)$ là \textbf{khoảng cách Mahalanobis} bình phương đến tâm $\bmu_i$.
+
+$\rightarrow$ Lấy $\ln$ hai vế để đưa quy tắc về dạng đơn giản hơn.
+\end{frame}
+
+\begin{frame}{a. Trường hợp $\bS_1=\bS_2=\bS$}{Quy tắc phân loại}
+\textbf{Định lý:} Với hai mật độ chuẩn (11-10), quy tắc phân loại làm tối thiểu hóa ECM là: xếp $\vx_0$ vào $\pi_1$ nếu
+\[
+  (\bmu_1-\bmu_2)\T\bS\inv\vx_0-\tfrac12(\bmu_1-\bmu_2)\T\bS\inv(\bmu_1+\bmu_2)\ge\ln\left[\chiphi\right]
+  \tag{11-12}
+\]
+Ngược lại, xếp $\vx_0$ vào $\pi_2$.
+
+\medskip
+Đặt $\va=\bS\inv(\bmu_1-\bmu_2)$ và $m=\tfrac12\va\T(\bmu_1+\bmu_2)$, quy tắc trở thành
+\[
+  \va\T\vx_0-m\ge\ln\left[\chiphi\right]
+\]
+\begin{itemize}
+  \item $\va\T\vx_0$ là điểm số của $\vx_0$, chỉ chứa $\vx_0$ ở bậc nhất: \textbf{quy tắc tuyến tính}.
+  \item $m$ là điểm số của trung điểm hai tâm.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{a. Trường hợp $\bS_1=\bS_2=\bS$}{Chứng minh}
+\textbf{Chứng minh}
+
+Lấy $\ln$ hai vế của (11-11). Hàm $\ln$ đồng biến nên chiều bất đẳng thức giữ nguyên. Vế trái là:
+\[
+  \ln\frac{f_1(\vx)}{f_2(\vx)}=-\tfrac12(\vx-\bmu_1)\T\bS\inv(\vx-\bmu_1)+\tfrac12(\vx-\bmu_2)\T\bS\inv(\vx-\bmu_2)
+\]
+Khai triển từng dạng toàn phương, với $\vx\T\bS\inv\bmu_i=\bmu_i\T\bS\inv\vx$ do $\bS\inv$ đối xứng:
+\[
+  (\vx-\bmu_i)\T\bS\inv(\vx-\bmu_i)=\underbrace{\vx\T\bS\inv\vx}_{\text{giống nhau ở hai nhóm}}-\,2\bmu_i\T\bS\inv\vx+\bmu_i\T\bS\inv\bmu_i
+\]
+$\rightarrow$ Số hạng $\vx\T\bS\inv\vx$ \textbf{triệt tiêu} khi lấy hiệu, vế trái chỉ còn bậc nhất theo $\vx$.
+\end{frame}
+
+\begin{frame}{a. Trường hợp $\bS_1=\bS_2=\bS$}{Chứng minh}
+Phần hằng số còn lại được tách như hiệu hai bình phương:
+\[
+  \bmu_1\T\bS\inv\bmu_1-\bmu_2\T\bS\inv\bmu_2=(\bmu_1-\bmu_2)\T\bS\inv(\bmu_1+\bmu_2)
+\]
+Do đó:
+\[
+  \ln\frac{f_1(\vx)}{f_2(\vx)}=(\bmu_1-\bmu_2)\T\bS\inv\vx-\tfrac12(\bmu_1-\bmu_2)\T\bS\inv(\bmu_1+\bmu_2)
+  \tag{11-13}
+\]
+\textbf{Kết luận:}
+\[
+  \left\{\begin{aligned}
+    R_1&:\ \va\T\vx-m\ge\ln\left[\chiphi\right],\\
+    R_2&:\ \va\T\vx-m<\ln\left[\chiphi\right].
+  \end{aligned}\right.
+  \tag{11-14}
+\]
+\end{frame}
+
+\begin{frame}{a. Trường hợp $\bS_1=\bS_2=\bS$}{Ý nghĩa hình học}
+\begin{columns}[c]
+  \begin{column}{0.42\textwidth}
+    \centering
+\begin{tikzpicture}[scale=0.82,>=Stealth]
+        \draw[->,HUSTGray] (-0.9,0)--(5.0,0) node[below,black,font=\scriptsize]{$x_1$};
+        \draw[->,HUSTGray] (0,-1.2)--(0,3.8) node[left,black,font=\scriptsize]{$x_2$};
+        \draw[nhomB,thick,fill=nhomB,fill opacity=0.10,rotate around={45:(1,1)}] (1,1) ellipse (2.078 and 1.2);
+        \draw[nhomA,thick,fill=nhomA,fill opacity=0.10,rotate around={45:(3,2)}] (3,2) ellipse (2.078 and 1.2);
+        \draw[very thick,dashed] (2,-1.2)--(2,4.35);
+        \node[font=\scriptsize,anchor=east] at (1.95,4.15) {xếp vào $\pi_2$};
+        \node[font=\scriptsize,anchor=west] at (2.05,4.15) {xếp vào $\pi_1$};
+        \draw[dotted,thick] (2.5,0)--(1,1); \draw[dotted,thick] (2.5,0)--(3,2);
+        \fill[nhomB] (1,1) circle (2.2pt) node[left,font=\small]{$\bmu_2$};
+        \fill[nhomA] (3,2) circle (2.2pt) node[right,font=\small]{$\bmu_1$};
+        \fill (2.5,0) circle (2.6pt) node[below right,font=\small]{$\vx_0$};
+      \end{tikzpicture}
+    \hustcaption[Hình][5]{Biên phân loại là đường thẳng ($p=2$)}
+  \end{column}
+  \begin{column}{0.56\textwidth}
+    Khi chi phí và tiên nghiệm bằng nhau, từ (11-13):
+    \[ \va\T\vx_0-m=\tfrac12\big[d^2(\vx_0,\bmu_2)-d^2(\vx_0,\bmu_1)\big] \]
+    $\rightarrow$ Xếp $\vx_0$ về \textbf{tâm gần hơn} theo Mahalanobis.
+
+    \medskip
+    \textbf{Ví dụ:} $\bS=\mat{2&1\\1&2}$, $\bmu_1=\mat{3\\2}$, $\bmu_2=\mat{1\\1}$
+
+    \medskip
+    \centering
+    \begin{tabular}{c|cc}
+      \toprule
+      $\vx_0\T=[2{,}5;\ 0]$ & đến $\bmu_1$ & đến $\bmu_2$\\
+      \midrule
+      Euclid$^2$ & $4{,}25$ & $\mathbf{3{,}25}$\\
+      Mahalanobis$^2$ & $\mathbf{2{,}17}$ & $3{,}17$\\
+      \bottomrule
+    \end{tabular}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{b. Quy tắc phân loại mẫu}{Dữ liệu mẫu}
+Trong thực tế $\bmu_1,\bmu_2,\bS$ chưa biết nên phải ước lượng từ mẫu. Giả sử có $n_1$ quan sát từ $\pi_1$ và $n_2$ quan sát từ $\pi_2$, với $n_1+n_2-2\ge p$. Các ma trận dữ liệu:
+\[
+  \underset{(n_1\times p)}{\mathbf{X}_1}=\mat{\vx_{11}\T\\\vdots\\\vx_{1n_1}\T},\qquad
+  \underset{(n_2\times p)}{\mathbf{X}_2}=\mat{\vx_{21}\T\\\vdots\\\vx_{2n_2}\T}
+  \tag{11-15}
+\]
+Vector trung bình mẫu và ma trận hiệp phương sai mẫu của từng nhóm, với $i=1,2$:
+\[
+  \xbar_i=\frac{1}{n_i}\sum_{j=1}^{n_i}\vx_{ij},\qquad
+  \mathbf{S}_i=\frac{1}{n_i-1}\sum_{j=1}^{n_i}(\vx_{ij}-\xbar_i)(\vx_{ij}-\xbar_i)\T
+  \tag{11-16}
+\]
+\end{frame}
+
+\begin{frame}{b. Quy tắc phân loại mẫu}{Ma trận hiệp phương sai gộp}
+Vì hai tổng thể có chung $\bS$, ta gộp $\mathbf{S}_1$ và $\mathbf{S}_2$ thành một ước lượng:
+\[
+  \Sp=\frac{n_1-1}{(n_1-1)+(n_2-1)}\,\mathbf{S}_1+\frac{n_2-1}{(n_1-1)+(n_2-1)}\,\mathbf{S}_2
+  \tag{11-17}
+\]
+\begin{itemize}
+  \item $\Sp$ là trung bình có trọng số: nhóm nhiều quan sát hơn có trọng số lớn hơn.
+  \item $\Sp$ là ước lượng \textbf{không chệch} của $\bS$.
+  \item Gộp dùng dữ liệu của cả hai nhóm nên ổn định hơn từng $\mathbf{S}_i$ riêng lẻ.
+\end{itemize}
+$\rightarrow$ Thay $\bmu_1,\bmu_2,\bS$ trong (11-12) bằng $\xbar_1,\xbar_2,\Sp$, ta được quy tắc phân loại mẫu.
+\end{frame}
+
+\begin{frame}{b. Quy tắc phân loại mẫu}{Quy tắc ECM tối thiểu ước lượng}
+Xếp $\vx_0$ vào $\pi_1$ nếu
+\[
+  (\xbar_1-\xbar_2)\T\Sp\inv\vx_0-\tfrac12(\xbar_1-\xbar_2)\T\Sp\inv(\xbar_1+\xbar_2)\ge\ln\left[\chiphi\right]
+  \tag{11-18}
+\]
+Ngược lại, xếp $\vx_0$ vào $\pi_2$.
+
+\medskip
+\textbf{Trường hợp đặc biệt:} khi $\chiphi=1$, vế phải bằng $0$ và ta so sánh
+\begin{align*}
+  \hat y_0&=(\xbar_1-\xbar_2)\T\Sp\inv\vx_0=\hva\T\vx_0 \tag{11-19}\\
+  \hat m&=\tfrac12(\bar y_1+\bar y_2),\quad\text{với } \bar y_1=\hva\T\xbar_1,\ \bar y_2=\hva\T\xbar_2 \tag{11-20}
+\end{align*}
+$\rightarrow$ $\hat y_0\ge\hat m$: xếp $\vx_0$ vào $\pi_1$; \quad $\hat y_0<\hat m$: xếp $\vx_0$ vào $\pi_2$.
+\end{frame}
+
+\begin{frame}{b. Quy tắc phân loại mẫu}{Nhận xét}
+\begin{itemize}
+  \item Đã thay tham số bằng ước lượng nên quy tắc không còn chắc chắn làm ECM nhỏ nhất. Mẫu càng lớn thì càng gần tối ưu.
+  \item Nhân $\hva$ với một hằng số dương thì $\hat y_0$ và $\hat m$ cùng nhân lên, kết luận không đổi. Vì vậy chỉ \textbf{hướng} của $\hva$ là quan trọng.
+\end{itemize}
+\textbf{Chuẩn hóa} $\hva$ để dễ so sánh các hệ số:
+\begin{align*}
+  \hva^{*}&=\frac{\hva}{\sqrt{\hva\T\hva}}\quad\text{(độ dài bằng 1)} \tag{11-21}\\[3pt]
+  \hva^{*}&=\frac{\hva}{\hat a_1}\quad\text{(hệ số đầu bằng 1)} \tag{11-22}
+\end{align*}
+\end{frame}
+
+\begin{frame}{b. Quy tắc phân loại mẫu}{Ví dụ 11.3}
+\begin{columns}[c]
+  \begin{column}{0.47\textwidth}
+    \centering
+\begin{tikzpicture}[x=4.75cm,y=4.75cm,>=Stealth]
+        \draw[HUSTGray] (-0.62,-0.44) rectangle (0.38,0.44);
+        \foreach \tk/\lb in {-0.6/{-0{,}6},-0.4/{-0{,}4},-0.2/{-0{,}2},0/{0},0.2/{0{,}2}} \draw[HUSTGray] (\tk,-0.44)--(\tk,-0.425) node[below=2pt,black,font=\tiny]{$\lb$};
+        \foreach \tk/\lb in {-0.4/{-0{,}4},-0.2/{-0{,}2},0/{0},0.2/{0{,}2},0.4/{0{,}4}} \draw[HUSTGray] (-0.62,\tk)--(-0.605,\tk) node[left=3pt,black,font=\tiny]{$\lb$};
+        \node[font=\scriptsize,anchor=west] at (0.38,-0.44) {$x_1$};
+        \node[font=\scriptsize,anchor=south] at (-0.62,0.44) {$x_2$};
+        \begin{scope}
+          \clip (-0.62,-0.44) rectangle (0.38,0.44);
+          \foreach \ra/\rb/\o in {0.4585/0.1686/0.07,0.2205/0.0811/0.12}{
+            \draw[nhomA,thick,fill=nhomA,fill opacity=\o,rotate around={48.63:(-0.0065,-0.0390)}] (-0.0065,-0.0390) ellipse [x radius=\ra, y radius=\rb];
+            \draw[nhomB,thick,fill=nhomB,fill opacity=\o,rotate around={48.63:(-0.2483,0.0262)}] (-0.2483,0.0262) ellipse [x radius=\ra, y radius=\rb];}
+          \foreach \p in {{(0.009,0.110)},{(0.054,0.110)},{(0.099,0.118)},{(0.136,0.116)},{(0.215,0.095)},{(0.096,0.077)},{(0.042,0.059)},{(0.103,0.049)},{(0.149,0.060)},{(0.063,0.030)},{(0.117,0.019)},{(0.032,-0.011)},{(0.092,-0.012)},{(0.053,-0.042)},{(-0.129,-0.052)},{(-0.089,-0.061)},{(-0.064,-0.040)},{(-0.112,-0.093)},{(-0.027,-0.096)},{(0.007,-0.092)},{(0.037,-0.083)},{(0.063,-0.101)},{(-0.074,-0.136)},{(-0.026,-0.145)},{(-0.035,-0.200)},{(-0.157,-0.227)},{(-0.224,-0.281)},{(-0.190,-0.281)},{(-0.138,-0.281)}} \fill[nhomA] \p circle (1.1pt);
+          \foreach \p in {{(-0.249,0.277)},{(-0.189,0.250)},{(-0.249,0.153)},{(-0.176,0.175)},{(-0.061,0.166)},{(-0.010,0.142)},{(-0.036,0.123)},{(-0.028,0.078)},{(-0.339,0.091)},{(-0.263,0.075)},{(-0.216,0.021)},{(-0.485,0.018)},{(-0.350,-0.008)},{(-0.223,-0.012)},{(-0.203,-0.034)},{(-0.246,-0.047)},{(-0.263,-0.077)},{(-0.168,-0.087)},{(-0.432,-0.093)},{(-0.408,-0.124)},{(-0.334,-0.134)},{(-0.408,-0.249)},{(-0.383,-0.275)}} \draw[nhomB,line width=0.6pt,fill=white] \p circle (1.1pt);
+          \draw[very thick,dashed] (-0.4977,-0.4878)--(0.2150,0.4390);
+        \end{scope}
+        \node[nhomA,font=\large\bfseries,inner sep=0pt] at (-0.0065,-0.0390) {$\bm{\times}$}; \draw[nhomA] (0.02,-0.05)--(0.20,-0.20) node[below right=-2pt,font=\scriptsize]{$\xbar_1$};
+        \node[nhomB,font=\large\bfseries,inner sep=0pt] at (-0.2483,0.0262) {$\bm{\times}$}; \draw[nhomB] (-0.27,0.045)--(-0.45,0.20) node[above left=-2pt,font=\scriptsize]{$\xbar_2$};
+        \fill (-0.232,-0.066) rectangle (-0.188,-0.022); \draw (-0.21,-0.05)--(-0.52,-0.36) node[left,font=\scriptsize,inner sep=1pt]{$\vx_0$};
+      \end{tikzpicture}
+    \hustcaption[Hình][6]{Dữ liệu (vẽ gần đúng) và biên phân loại}
+  \end{column}
+  \begin{column}{0.51\textwidth}
+    Phát hiện người mang gen bệnh máu khó đông A:
+    \begin{itemize}
+      \item $\pi_1$: bình thường, $n_1=30$
+      \item $\pi_2$: mang gen bệnh, $n_2=22$
+    \end{itemize}
+    Hai biến đo:
+
+    $X_1=\log_{10}(\text{AHF activity})$
+
+    $X_2=\log_{10}(\text{AHF-like antigen})$
+    \[ \xbar_1=\mat{-0{,}0065\\-0{,}0390},\ \xbar_2=\mat{-0{,}2483\\\phantom{-}0{,}0262} \]
+    \[ \Sp\inv=\mat{131{,}158&-90{,}423\\-90{,}423&108{,}147} \]
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{b. Quy tắc phân loại mẫu}{Ví dụ 11.3}
+\textbf{Giải}
+
+Hệ số của hàm phân loại:
+\[
+  \hva=\Sp\inv(\xbar_1-\xbar_2)=\mat{131{,}158&-90{,}423\\-90{,}423&108{,}147}\mat{\phantom{-}0{,}2418\\-0{,}0652}=\mat{\phantom{-}37{,}61\\-28{,}92}
+\]
+\[ \Rightarrow\ \hat y=\hva\T\vx=37{,}61\,x_1-28{,}92\,x_2 \]
+Điểm trung bình của hai nhóm và điểm giữa:
+\begin{align*}
+  \bar y_1&=37{,}61(-0{,}0065)-28{,}92(-0{,}0390)=0{,}88\\
+  \bar y_2&=37{,}61(-0{,}2483)-28{,}92(0{,}0262)=-10{,}10\\
+  \hat m&=\tfrac12(0{,}88-10{,}10)=\mathbf{-4{,}61}
+\end{align*}
+\end{frame}
+
+\begin{frame}{b. Quy tắc phân loại mẫu}{Ví dụ 11.3}
+Một người mới có $x_1=-0{,}210$, $x_2=-0{,}044$:\quad $\hat y_0=37{,}61(-0{,}210)-28{,}92(-0{,}044)=\mathbf{-6{,}62}$
+\begin{itemize}
+  \item Chi phí và tiên nghiệm bằng nhau: $\hat y_0=-6{,}62<\hat m=-4{,}61$ $\Rightarrow$ xếp vào $\pi_2$.
+  \item Chi phí bằng nhau, $p_1=0{,}75$, $p_2=0{,}25$:
+  \[ \hat w=\hat y_0-\hat m=-2{,}01<\ln\frac{0{,}25}{0{,}75}=-1{,}10\ \Rightarrow\ \text{vẫn xếp vào }\pi_2 \]
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[x=0.36cm,y=1.15cm,>=Stealth]
+    \draw[nhomB,thick,fill=nhomB,fill opacity=0.10] plot[domain=-20:0.2,samples=80] (\x,{exp(-(\x+10.10)^2/21.96)});
+    \draw[nhomA,thick,fill=nhomA,fill opacity=0.10] plot[domain=-9.4:10.8,samples=80] (\x,{exp(-(\x-0.88)^2/21.96)});
+    \draw[->] (-20.5,0)--(11.6,0) node[right,font=\scriptsize]{$\hat y$};
+    \draw[dashed,thick] (-4.61,0)--(-4.61,1.12) node[above right=-1pt and -2pt,font=\scriptsize]{$\hat m=-4{,}61$};
+    \draw[dotted,very thick] (-5.71,0)--(-5.71,1.12) node[above left=-1pt and -2pt,font=\scriptsize]{ngưỡng khi $p_1=0{,}75$: $-5{,}71$};
+    \fill (-6.62,0) circle (2.2pt) node[below,font=\scriptsize]{$\hat y_0=-6{,}62$};
+    \node[nhomB,font=\scriptsize] at (-15.8,0.78) {$\pi_2$};
+    \node[nhomA,font=\scriptsize] at (6.6,0.78) {$\pi_1$};
+    \draw (-10.10,0.03)--(-10.10,-0.05) node[below,font=\scriptsize,nhomB]{$\bar y_2$};
+    \draw (0.88,0.03)--(0.88,-0.05) node[below,font=\scriptsize,nhomA]{$\bar y_1$};
+  \end{tikzpicture}
+\hustcaption[Hình][7]{Điểm số của hai nhóm và hai ngưỡng phân loại}
+\end{center}
+\end{frame}
+
+\begin{frame}{c. Trường hợp $\bS_1\ne\bS_2$}{Miền phân loại}
+Thay hai mật độ chuẩn có $\bS_1\ne\bS_2$ vào quy tắc ECM tối thiểu, lấy $\ln$ và rút gọn:
+\begin{align*}
+  R_1:\ -\tfrac12\vx\T(\bS_1\inv-\bS_2\inv)\vx+(\bmu_1\T\bS_1\inv-\bmu_2\T\bS_2\inv)\vx-k&\ge\ln\left[\chiphi\right]\\
+  R_2:\ -\tfrac12\vx\T(\bS_1\inv-\bS_2\inv)\vx+(\bmu_1\T\bS_1\inv-\bmu_2\T\bS_2\inv)\vx-k&<\ln\left[\chiphi\right]
+\end{align*}
+trong đó
+\[
+  k=\tfrac12\ln\frac{|\bS_1|}{|\bS_2|}+\tfrac12\big(\bmu_1\T\bS_1\inv\bmu_1-\bmu_2\T\bS_2\inv\bmu_2\big)
+  \tag{11-28}
+\]
+\begin{itemize}
+  \item Phần bậc hai không triệt tiêu $\rightarrow$ biên là \textbf{đường cong}.
+  \item Khi $\bS_1=\bS_2$: phần bậc hai bằng $0$, trở lại (11-14).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{c. Trường hợp $\bS_1\ne\bS_2$}{Quy tắc phân loại bậc hai}
+Xếp $\vx_0$ vào $\pi_1$ nếu
+\[
+  -\tfrac12\vx_0\T(\mathbf{S}_1\inv-\mathbf{S}_2\inv)\vx_0+(\xbar_1\T\mathbf{S}_1\inv-\xbar_2\T\mathbf{S}_2\inv)\vx_0-k\ge\ln\left[\chiphi\right]
+  \tag{11-29}
+\]
+Ngược lại, xếp $\vx_0$ vào $\pi_2$.
+\begin{columns}[c]
+  \begin{column}{0.40\textwidth}
+    \centering
+\begin{tikzpicture}[scale=0.50,>=Stealth]
+        \begin{scope}
+          \clip (-1.3,-1.1) rectangle (5.2,4.0);
+          \draw[nhomB,thick,fill=nhomB,fill opacity=0.10,rotate around={45:(1,1)}] (1,1) ellipse (2.04 and 1.18);
+          \draw[nhomA,thick,fill=nhomA,fill opacity=0.12,rotate around={-45:(3,2)}] (3,2) ellipse (1.02 and 0.59);
+          \draw[very thick,dashed] plot[smooth] coordinates {(5.20,1.93) (4.80,2.29) (4.37,2.64) (3.93,2.97) (3.46,3.28) (2.96,3.56) (2.41,3.79) (2.09,3.86) (1.73,3.85) (1.50,3.69) (1.40,3.41) (1.43,3.07) (1.62,2.50) (1.88,2.00) (2.17,1.53) (2.49,1.09) (2.83,0.66) (3.18,0.25) (3.56,-0.15) (3.94,-0.53) (4.34,-0.90) (4.76,-1.26)};
+        \end{scope}
+        \fill[nhomB] (1,1) circle (2.4pt) node[left,font=\scriptsize]{$\bmu_2$};
+        \fill[nhomA] (3,2) circle (2.4pt) node[above,font=\scriptsize,inner sep=1.5pt]{$\bmu_1$};
+      \end{tikzpicture}
+    \hustcaption[Hình][8]{Biên cong khi $\bS_1\ne\bS_2$ (minh họa)}
+  \end{column}
+  \begin{column}{0.58\textwidth}
+    \textbf{Nhận xét:}
+    \begin{itemize}
+      \item Phải ước lượng hai ma trận nên cần nhiều dữ liệu hơn.
+      \item Nhạy khi dữ liệu lệch chuẩn. Khi đó nên biến đổi dữ liệu, hoặc dùng quy tắc tuyến tính rồi kiểm tra xác suất phân loại sai.
+    \end{itemize}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Kết luận}
+\begin{itemize}
+  \item Hai tổng thể chuẩn chung $\bS$: số hạng $\vx\T\bS\inv\vx$ triệt tiêu, quy tắc tối ưu là \textbf{tuyến tính}.
+  \item Khi chi phí và tiên nghiệm bằng nhau: xếp về \textbf{tâm gần hơn} theo khoảng cách Mahalanobis. Chi phí và tiên nghiệm chỉ làm dịch ngưỡng.
+  \item Tính từ mẫu: $\hva=\Sp\inv(\xbar_1-\xbar_2)$, rồi so điểm $\hat y_0=\hva\T\vx_0$ với điểm giữa $\hat m$.
+  \item Khi $\bS_1\ne\bS_2$: quy tắc tối ưu là \textbf{bậc hai}.
+\end{itemize}
+\end{frame}
+
+\endgroup

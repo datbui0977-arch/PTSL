@@ -1,14 +1,286 @@
+% !TEX root = ../main.tex
 %% =====================================================================
 %%  CHƯƠNG 3 — Công việc 3: Phương pháp Fisher cho 2 tổng thể và các chỉ số tỉ lệ lỗi (OER, AER, APER)
-%%  (Để trống — thành viên phụ trách điền nội dung vào đây)
-%%
-%%  Gợi ý cấu trúc (bỏ dấu % để dùng):
-%% \section{Tên phần 3}
-%% \subsection{Tên mục}
-%% \begin{frame}{3.1. Tiêu đề slide}
-%%   Nội dung ...
-%% \end{frame}
-%%
-%%  Hình ảnh của chương đặt trong thư mục chuong3/ và gọi bằng
-%%  \includegraphics{chuong3/ten_hinh.png}
 %% =====================================================================
+
+\section{Phương pháp Fisher cho hai tổng thể và các chỉ số tỉ lệ lỗi (OER, AER, APER)}
+
+\subsection{3.1. Phương pháp Fisher cho hai tổng thể}
+
+\begin{frame}{3.1. Phương pháp Fisher cho hai tổng thể}
+Mục tiêu: biến đổi mỗi vector quan sát $x \in \mathbb{R}^p$ thành đại lượng vô hướng $y = \hat{a}'x$ sao cho hai mẫu từ $\pi_1, \pi_2$ tách nhau tối đa.
+
+\vspace{1em}
+Giả định và điều kiện:
+\begin{itemize}
+  \setlength{\itemsep}{0.5em}
+  \item Không giả định phân phối chuẩn.
+  \item Ngầm giả định $\Sigma_1 = \Sigma_2 = \Sigma$ (do sử dụng $S_{\text{pooled}}$).
+  \item $S_{\text{pooled}}^{-1}$ tồn tại.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{3.1. Phương pháp Fisher cho hai tổng thể}
+Thiết lập bài toán:
+\begin{itemize}
+  \setlength{\itemsep}{0.5em}
+  \item Chiếu hai mẫu lên trục $y = \hat{a}'x$ ($\hat{a} \ne 0$) ta có: $y_{1j} = \hat{a}'x_{1j}$ (trung bình $\bar{y}_1 = \hat{a}'\bar{x}_1$) và $y_{2j} = \hat{a}'x_{2j}$ (trung bình $\bar{y}_2 = \hat{a}'\bar{x}_2$).
+  \item Độ tách biệt giữa hai nhóm: $|\bar{y}_1 - \bar{y}_2| / s_y$ (với $s_y^2$ là ước lượng phương sai gộp của $y$).
+  \item Đặt $d = \bar{x}_1 - \bar{x}_2$. Cực đại hóa độ tách biệt theo $\hat{a} \ne 0$:
+  \[
+    \frac{(\bar{y}_1 - \bar{y}_2)^2}{s_y^2} = \frac{(\hat{a}'\bar{x}_1 - \hat{a}'\bar{x}_2)^2}{\hat{a}' S_{\text{pooled}} \hat{a}} = \frac{(\hat{a}'d)^2}{\hat{a}' S_{\text{pooled}} \hat{a}} \qquad (11\text{-}23)
+  \]
+  \item Trong đó phương sai mẫu gộp $s_y^2$ được tính bởi:
+  \[
+    s_y^2 = \frac{\sum_{j=1}^{n_1}(y_{1j} - \bar{y}_1)^2 + \sum_{j=1}^{n_2}(y_{2j} - \bar{y}_2)^2}{n_1 + n_2 - 2} = \hat{a}' S_{\text{pooled}} \hat{a} \qquad (11\text{-}24)
+  \]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{3.1. Phương pháp Fisher cho hai tổng thể}
+Kết quả 11.3:
+\begin{itemize}
+  \setlength{\itemsep}{0.8em}
+  \item Tổ hợp tuyến tính $\hat{y} = \hat{a}'x = (\bar{x}_1 - \bar{x}_2)' S_{\text{pooled}}^{-1} x$ cực đại hóa tỉ số (11-23) trên mọi vector hệ số $\hat{a} \ne 0$.
+  \item Giá trị cực đại của (11-23) là bình phương khoảng cách mẫu giữa hai trung bình:
+  \[
+    D^2 = (\bar{x}_1 - \bar{x}_2)' S_{\text{pooled}}^{-1} (\bar{x}_1 - \bar{x}_2)
+  \]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{3.1. Phương pháp Fisher cho hai tổng thể}
+Ví dụ 11.4 — Dữ liệu bệnh máu khó đông ở Ví dụ 11.3:
+
+\vspace{0.6em}
+\begin{itemize}
+  \setlength{\itemsep}{0.7em}
+  \item $d = \bar{x}_1 - \bar{x}_2 = \begin{bmatrix} 0.2418 \\ -0.0652 \end{bmatrix}$, $S_{\text{pooled}}^{-1} = \begin{bmatrix} 131.158 & -90.423 \\ -90.423 & 108.147 \end{bmatrix}$.
+  \item Hàm phân biệt tuyến tính Fisher: $\hat{y} = 37.61x_1 - 28.92x_2$.
+  \item Độ tách biệt cực đại:
+  \[
+    D^2 = \begin{bmatrix} 0.2418 & -0.0652 \end{bmatrix} \begin{bmatrix} 131.158 & -90.423 \\ -90.423 & 108.147 \end{bmatrix} \begin{bmatrix} 0.2418 \\ -0.0652 \end{bmatrix} = 10.98
+  \]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{3.1. Phương pháp Fisher cho hai tổng thể}
+Quy tắc phân bổ Fisher (11-25):
+\begin{itemize}
+  \setlength{\itemsep}{0.8em}
+  \item Trung điểm: $\hat{m} = \frac{1}{2}(\bar{y}_1 + \bar{y}_2) = \frac{1}{2}(\bar{x}_1 - \bar{x}_2)' S_{\text{pooled}}^{-1} (\bar{x}_1 + \bar{x}_2)$.
+  \item Gán $x_0$ vào $\pi_1$ nếu $\hat{y}_0 = (\bar{x}_1 - \bar{x}_2)' S_{\text{pooled}}^{-1} x_0 \ge \hat{m}$ (hay $\hat{y}_0 - \hat{m} \ge 0$).
+  \item Gán $x_0$ vào $\pi_2$ nếu $\hat{y}_0 < \hat{m}$ (hay $\hat{y}_0 - \hat{m} < 0$).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{3.1. Phương pháp Fisher cho hai tổng thể}
+\begin{center}
+  \includegraphics[height=0.72\textheight,width=0.92\textwidth,keepaspectratio]{chuong3/hinh_11_5.png}\\[4pt]
+  {\scriptsize Hình 11.5: Chiếu dữ liệu hai tổng thể lên trục $y = \hat{a}'x$ khi $p = 2$.}
+\end{center}
+\end{frame}
+
+\begin{frame}{3.1. Phương pháp Fisher cho hai tổng thể}
+Nhận xét:
+\begin{itemize}
+  \setlength{\itemsep}{0.7em}
+  \item Quy tắc ước lượng Minimum ECM (11-18): gán $x_0$ vào $\pi_1$ nếu
+  \begin{align*}
+    (\bar{x}_1 - \bar{x}_2)' S_{\text{pooled}}^{-1} x_0 &- \frac{1}{2}(\bar{x}_1 - \bar{x}_2)' S_{\text{pooled}}^{-1} (\bar{x}_1 + \bar{x}_2) \\
+    &\ge \ln\left[\left(\frac{c(1|2)}{c(2|1)}\right)\left(\frac{p_2}{p_1}\right)\right]
+  \end{align*}
+  ngược lại gán vào $\pi_2$. Khi $\pi_1, \pi_2$ chuẩn, $\Sigma_1 = \Sigma_2 = \Sigma$, và $\left(\frac{c(1|2)}{c(2|1)}\right)\left(\frac{p_2}{p_1}\right) = 1$, quy tắc Fisher (11-25) tương đương quy tắc (11-18).
+  \item Với hai tổng thể chuẩn cùng $\Sigma$, có thể dựa trên $D^2$ để kiểm định giả thuyết $H_0: \mu_1 = \mu_2$ (xem xét ý nghĩa của sự tách biệt).
+  \item Tách biệt có ý nghĩa thống kê không tự động suy ra phân loại tốt — cần đánh giá tỉ lệ lỗi.
+\end{itemize}
+\end{frame}
+
+\subsection{3.2. Các chỉ số đánh giá tỉ lệ lỗi (OER, AER, APER)}
+
+\begin{frame}{3.2. Các chỉ số đánh giá tỉ lệ lỗi (OER, AER, APER)}
+Tỉ lệ lỗi tối ưu — OER:
+\[
+  \text{OER} = p_1 \int_{R_2} f_1(x)\,dx + p_2 \int_{R_1} f_2(x)\,dx \qquad (11\text{-}30)
+\]
+
+\vspace{0.6em}
+trong đó $R_1$ và $R_2$ xác định theo trường hợp (11-7b) $R_1: \frac{f_1(x)}{f_2(x)} \ge \frac{p_2}{p_1}$, $R_2: \frac{f_1(x)}{f_2(x)} < \frac{p_2}{p_1}$.
+\end{frame}
+
+\begin{frame}{3.2. Các chỉ số đánh giá tỉ lệ lỗi (OER, AER, APER)}
+Ví dụ 11.5 — Tính OER khi $p_1 = p_2 = \frac{1}{2}$, $f_1(x)$ và $f_2(x)$ là mật độ chuẩn đa biến trong (11-10):
+
+\vspace{0.5em}
+\begin{itemize}
+  \setlength{\itemsep}{0.6em}
+  \item Quy tắc Minimum ECM và Minimum TPM trùng nhau khi $c(1|2) = c(2|1)$. Vì $p_1 = p_2 = \frac{1}{2}$ nên $\ln\!\left[\left(\frac{c(1|2)}{c(2|1)}\right)\left(\frac{p_2}{p_1}\right)\right] = 0$. Từ (11-12):
+  \begin{align*}
+    R_1&: (\mu_1 - \mu_2)'\Sigma^{-1}x - \frac{1}{2}(\mu_1 - \mu_2)'\Sigma^{-1}(\mu_1 + \mu_2) \ge 0 \\
+    R_2&: (\mu_1 - \mu_2)'\Sigma^{-1}x - \frac{1}{2}(\mu_1 - \mu_2)'\Sigma^{-1}(\mu_1 + \mu_2) < 0
+  \end{align*}
+  \item Viết theo $y = (\mu_1 - \mu_2)'\Sigma^{-1}x = a'x$:
+  \begin{align*}
+    R_1(y)&: y \ge \frac{1}{2}(\mu_1 - \mu_2)'\Sigma^{-1}(\mu_1 + \mu_2) \\
+    R_2(y)&: y < \frac{1}{2}(\mu_1 - \mu_2)'\Sigma^{-1}(\mu_1 + \mu_2)
+  \end{align*}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{3.2. Các chỉ số đánh giá tỉ lệ lỗi (OER, AER, APER)}
+\begin{itemize}
+  \item Do $Y$ là tổ hợp tuyến tính của các biến ngẫu nhiên chuẩn, hai hàm mật độ $f_1(y)$ và $f_2(y)$ là chuẩn đơn biến (Kết quả 4.2) với trung bình và phương sai:
+  \begin{align*}
+    \mu_{1Y} &= a'\mu_1 = (\mu_1 - \mu_2)'\Sigma^{-1}\mu_1 \\[4pt]
+    \mu_{2Y} &= a'\mu_2 = (\mu_1 - \mu_2)'\Sigma^{-1}\mu_2 \\[4pt]
+    \sigma_Y^2 &= a'\Sigma a = (\mu_1 - \mu_2)'\Sigma^{-1}(\mu_1 - \mu_2) = \Delta^2
+  \end{align*}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{3.2. Các chỉ số đánh giá tỉ lệ lỗi (OER, AER, APER)}
+\begin{itemize}
+  \item Ta có:
+  \[
+    \text{TPM} = \frac{1}{2}P(2|1) + \frac{1}{2}P(1|2)
+  \]
+  \begin{align*}
+    P(2|1) &= P\!\left[Y < \frac{1}{2}(\mu_1 - \mu_2)'\Sigma^{-1}(\mu_1 + \mu_2)\right] \\
+           &= P\!\left(\frac{Y - \mu_{1Y}}{\sigma_Y} < \frac{\frac{1}{2}(\mu_1 - \mu_2)'\Sigma^{-1}(\mu_1 + \mu_2) - (\mu_1 - \mu_2)'\Sigma^{-1}\mu_1}{\Delta}\right) \\
+           &= P\!\left(Z < \frac{-\frac{1}{2}\Delta^2}{\Delta}\right) = \Phi\!\left(\frac{-\Delta}{2}\right)
+  \end{align*}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{3.2. Các chỉ số đánh giá tỉ lệ lỗi (OER, AER, APER)}
+\begin{align*}
+  P(1|2) &= P\!\left[Y \ge \frac{1}{2}(\mu_1 - \mu_2)'\Sigma^{-1}(\mu_1 + \mu_2)\right] \\
+         &= P\!\left(Z \ge \frac{\Delta}{2}\right) = 1 - \Phi\!\left(\frac{\Delta}{2}\right) = \Phi\!\left(\frac{-\Delta}{2}\right)
+\end{align*}
+Với $\Phi(\cdot)$ là hàm phân phối tích lũy của biến ngẫu nhiên chuẩn tắc $Z \sim \mathcal{N}(0,1)$.
+
+\vspace{0.8em}
+\begin{itemize}
+  \item Suy ra:
+  \[
+    \text{OER} = \text{minimum TPM} = \frac{1}{2}\Phi\!\left(\frac{-\Delta}{2}\right) + \frac{1}{2}\Phi\!\left(\frac{-\Delta}{2}\right) = \Phi\!\left(\frac{-\Delta}{2}\right) \qquad (11\text{-}31)
+  \]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{3.2. Các chỉ số đánh giá tỉ lệ lỗi (OER, AER, APER)}
+\begin{center}
+  \includegraphics[height=0.48\textheight,width=0.82\textwidth,keepaspectratio]{chuong3/hinh_11_7.png}\\[4pt]
+  {\scriptsize Hình 11.7: Hai đường cong $f_2(y) = \mathcal{N}(\mu_{2Y}, \Delta^2)$, $f_1(y) = \mathcal{N}(\mu_{1Y}, \Delta^2)$, hai vùng $P(2|1)$, $P(1|2)$ và hai khoảng $\frac{\Delta^2}{2}$.}
+\end{center}
+
+\vspace{0.4em}
+\begin{itemize}
+  \item Ví dụ, nếu $\Delta^2 = (\mu_1 - \mu_2)'\Sigma^{-1}(\mu_1 - \mu_2) = 2.56$ thì $\Delta = \sqrt{2.56} = 1.6$ và:
+  \[
+    \text{Minimum TPM} = \Phi\!\left(\frac{-1.6}{2}\right) = \Phi(-0.8) = 0.2119
+  \]
+  (quy tắc phân loại tối ưu phân loại sai khoảng $21\%$ đối tượng).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{3.2. Các chỉ số đánh giá tỉ lệ lỗi (OER, AER, APER)}
+Tỉ lệ lỗi thực tế — AER:
+\[
+  \text{AER} = p_1 \int_{\hat{R}_2} f_1(x)\,dx + p_2 \int_{\hat{R}_1} f_2(x)\,dx \qquad (11\text{-}32)
+\]
+trong đó $\hat{R}_1, \hat{R}_2$ là các miền phân loại ước lượng từ hai mẫu kích thước $n_1, n_2$. Ví dụ, với hàm phân loại (11-18):
+\begin{align*}
+  \hat{R}_1&: (\bar{x}_1 - \bar{x}_2)' S_{\text{pooled}}^{-1} x - \frac{1}{2}(\bar{x}_1 - \bar{x}_2)' S_{\text{pooled}}^{-1} (\bar{x}_1 + \bar{x}_2) \\
+           &\qquad \ge \ln\!\left[\left(\frac{c(1|2)}{c(2|1)}\right)\left(\frac{p_2}{p_1}\right)\right] \\[4pt]
+  \hat{R}_2&: (\bar{x}_1 - \bar{x}_2)' S_{\text{pooled}}^{-1} x - \frac{1}{2}(\bar{x}_1 - \bar{x}_2)' S_{\text{pooled}}^{-1} (\bar{x}_1 + \bar{x}_2) \\
+           &\qquad < \ln\!\left[\left(\frac{c(1|2)}{c(2|1)}\right)\left(\frac{p_2}{p_1}\right)\right]
+\end{align*}
+\end{frame}
+
+\begin{frame}{3.2. Các chỉ số đánh giá tỉ lệ lỗi (OER, AER, APER)}
+Tỉ lệ lỗi biểu kiến — APER:
+\begin{itemize}
+  \setlength{\itemsep}{0.5em}
+  \item Định nghĩa: tỉ lệ các quan sát trong chính tập huấn luyện bị hàm phân loại mẫu phân loại sai (không phụ thuộc dạng phân phối tổng thể).
+  \item Ma trận nhầm lẫn (11-33):
+\end{itemize}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{l|cc|c}
+  \hline
+  Thực tế $\backslash$ Dự đoán & $\pi_1$ & $\pi_2$ & Tổng \\
+  \hline
+  $\pi_1$ & $n_{1C}$ & $n_{1M} = n_1 - n_{1C}$ & $n_1$ \\
+  $\pi_2$ & $n_{2M} = n_2 - n_{2C}$ & $n_{2C}$ & $n_2$ \\
+  \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.3em}
+trong đó $n_{1C}, n_{2C}$ là số quan sát phân loại đúng; $n_{1M}, n_{2M}$ là số quan sát phân loại sai.
+\[
+  \text{APER} = \frac{n_{1M} + n_{2M}}{n_1 + n_2} \qquad (11\text{-}34)
+\]
+\end{frame}
+
+\begin{frame}{3.2. Các chỉ số đánh giá tỉ lệ lỗi (OER, AER, APER)}
+Ví dụ 11.6 (dữ liệu máy cắt cỏ ở Ví dụ 11.1; $n_1 = 12$ sở hữu, $n_2 = 12$ không sở hữu; $x_1$: thu nhập, nghìn USD; $x_2$: diện tích lô đất, nghìn $\text{ft}^2$):
+
+\vspace{0.3em}
+\begin{center}
+  \includegraphics[height=0.62\textheight,width=0.88\textwidth,keepaspectratio]{chuong3/hinh_11_1.png}\\[4pt]
+  {\scriptsize Hình 11.1: Thu nhập và diện tích lô đất của $\pi_1, \pi_2$ với đường phân cách $R_1, R_2$.}
+\end{center}
+\end{frame}
+
+\begin{frame}{3.2. Các chỉ số đánh giá tỉ lệ lỗi (OER, AER, APER)}
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{l|cc|c}
+  \hline
+  Thực tế $\backslash$ Dự đoán & $\pi_1$ (Sở hữu) & $\pi_2$ (Không sở hữu) & Tổng \\
+  \hline
+  $\pi_1$ (Sở hữu) & $n_{1C} = 10$ & $n_{1M} = 2$ & $n_1 = 12$ \\
+  $\pi_2$ (Không sở hữu) & $n_{2M} = 2$ & $n_{2C} = 10$ & $n_2 = 12$ \\
+  \hline
+\end{tabular}
+\end{center}
+
+\vspace{1.2em}
+\[
+  \text{APER} = \frac{2 + 2}{12 + 12} \times 100\% = \frac{4}{24} \times 100\% \approx 16.7\%
+\]
+\end{frame}
+
+\begin{frame}{3.2. Các chỉ số đánh giá tỉ lệ lỗi (OER, AER, APER)}
+Tổng hợp các chỉ số đánh giá tỉ lệ lỗi:
+
+\vspace{0.3em}
+\centering
+{\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{l|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X}
+  \hline
+  Tiêu chí & OER & AER & APER \\
+  \hline
+  Công thức & $p_1 \int_{R_2} f_1(x)\,dx + p_2 \int_{R_1} f_2(x)\,dx$ & $p_1 \int_{\hat{R}_2} f_1(x)\,dx + p_2 \int_{\hat{R}_1} f_2(x)\,dx$ & $\frac{n_{1M} + n_{2M}}{n_1 + n_2}$ \\
+  Miền phân loại & Miền tối ưu $R_1, R_2$ theo (11-7b) & Miền mẫu $\hat{R}_1, \hat{R}_2$ (từ $n_1, n_2$ quan sát) & Miền mẫu $\hat{R}_1, \hat{R}_2$ (từ $n_1, n_2$ quan sát) \\
+  Đánh giá trên & Mật độ tổng thể $f_1(x), f_2(x)$ & Mật độ tổng thể $f_1(x), f_2(x)$ & Tập huấn luyện (không phụ thuộc dạng $f_1, f_2$) \\
+  Tính trực tiếp & Không (nếu không biết $f_1, f_2$) & Không (nếu không biết $f_1, f_2$) & Có (qua ma trận nhầm lẫn) \\
+  Ý nghĩa & Cận dưới lý thuyết (minimum TPM) & Xác suất phân loại sai của hàm phân loại mẫu trên mẫu tương lai ($\text{AER} \ge \text{OER}$) & Ước lượng đơn giản sai số của hàm phân loại mẫu \\
+  Hạn chế & Phụ thuộc $f_1(x), f_2(x)$ hiếm khi biết trong thực tế & Phụ thuộc $f_1(x), f_2(x)$ hiếm khi biết trong thực tế & Có xu hướng ước lượng thấp hơn AER (chỉ giảm sai lệch khi $n_1, n_2$ rất lớn) \\
+  \hline
+\end{tabularx}
+}
+
+\vspace{0.4em}
+{\footnotesize
+\begin{itemize}
+  \item Nguyên nhân APER ước lượng thấp: dùng cùng một dữ liệu để vừa xây dựng vừa đánh giá hàm phân loại.
+  \item Hướng tiếp theo: phương pháp Holdout của Lachenbruch (loại từng quan sát khỏi tập xây dựng hàm trước khi phân loại quan sát đó).
+\end{itemize}
+}
+\end{frame}
