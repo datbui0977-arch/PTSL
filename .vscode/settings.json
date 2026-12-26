@@ -1,0 +1,29 @@
+{
+  // Cấu hình nút biên dịch (LaTeX Workshop) khi mở thư mục ptsl.
+  // Dùng %DOCFILE% (chỉ tên file) thay cho %DOC% để tránh lỗi
+  // đường dẫn có dấu tiếng Việt. Chạy 3 lần để mục lục, số trang đúng.
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "LuaLaTeX x3",
+      "tools": ["lualatex", "lualatex", "lualatex"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "lualatex",
+      "command": "lualatex",
+      "args": [
+        "-shell-escape",
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "%DOCFILE%"
+      ],
+      "env": {}
+    }
+  ],
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.rootFile.doNotPrompt": true,
+  "latex-workshop.latex.rootFile.useSubFile": false,
+  "latex-workshop.view.pdf.viewer": "tab"
+}
