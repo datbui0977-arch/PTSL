@@ -12,3 +12,495 @@
 %%  Hình ảnh của chương đặt trong thư mục chuong8/ và gọi bằng
 %%  \includegraphics{chuong8/ten_hinh.png}
 %% =====================================================================
+% !TEX program = lualatex
+\documentclass[aspectratio=169,10pt]{beamer}
+
+%% Giao diện chuẩn nhận diện HUST - Khoa Toán - Tin (FaMI)
+\usetheme[
+  color=blue,
+  font=lato,
+  titlefont=avantgarde,
+  footerlogo=mark,
+  bar=thin,
+  titlepage=cover,
+  sectionpage=panel,
+  numbering=fraction,
+  progressbar=on,
+  dateaddress=on,
+  address={Hà Nội},
+  logolayout=2,
+  logo2image=fami-shield.png,
+  logo2vn={KHOA TOÁN - TIN},
+  logo2en={Faculty of Mathematics and Informatics},
+  logo2color=famiblue,
+  logo2layout=1,
+  headerlogo=fami-shield.png,
+  framebg=on,
+  footermeta=on
+]{HUST}
+
+\input{hust-setup}
+
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\graphicspath{{figures/}{prism-uploads/}{images/}{img/}{fig/}{./}}
+
+% ---------- Tiện ích ----------
+\newcommand{\tightmath}{\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+  \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}}
+
+% Tiêu đề cột của bảng: chữ đậm màu xanh HUST (dùng cho CẢ HAI cột để đồng nhất)
+\newcommand{\hdr}[1]{\textbf{\color{hustmain}#1}}
+
+% Hiển thị ảnh an toàn: thiếu ảnh thì hiện khung báo thay vì dừng biên dịch
+\newcommand{\figinc}[3]{\includegraphics[width=#1\linewidth,height=#2,keepaspectratio]{#3}}
+\newcommand{\fig}[3]{%
+  \IfFileExists{#3}{\figinc{#1}{#2}{#3}}{%
+  \IfFileExists{figures/#3}{\figinc{#1}{#2}{#3}}{%
+  \IfFileExists{prism-uploads/#3}{\figinc{#1}{#2}{#3}}{%
+  \IfFileExists{images/#3}{\figinc{#1}{#2}{#3}}{%
+  \IfFileExists{img/#3}{\figinc{#1}{#2}{#3}}{%
+  \IfFileExists{fig/#3}{\figinc{#1}{#2}{#3}}{%
+  \fbox{\parbox[c][#2][c]{0.88\linewidth}{\centering\scriptsize Không tìm thấy ảnh\\[0.3em]\texttt{\detokenize{#3}}}}}}}}}}}
+
+% ---------- Thông tin bài trình chiếu ----------
+\title[Xây dựng mô hình phân loại - Bank Marketing]{{\normalsize PHÂN TÍCH THỐNG KÊ ĐA BIẾN}\\[5pt] {\bfseries Xây dựng mô hình phân loại trên bộ dữ liệu Bank Marketing}}
+\subtitle{Ứng dụng hồi quy Logistic cho bài toán phân loại nhị phân mất cân bằng}
+% Giữ đúng như bìa trong bản PDF của bạn (nếu đã khai báo ở hust-setup thì dòng dưới chỉ ghi đè cùng giá trị)
+\author[Đặng Nhật Trọng]{Đặng Nhật Trọng}
+\institute{Khoa Toán - Tin,\\Đại học Bách khoa Hà Nội}
+% Muốn ghi cố định ngày trình bày thay cho ngày biên dịch (\today), bỏ dấu % ở dòng dưới và sửa ngày:
+% \date{26 tháng 12 năm 2026}
+
+
+\begin{document}
+
+%% ------------------------------------------------------------- Trang bìa
+\hustsetup{slogantext={}}
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+%% ------------------------------------------------------------- Mục lục (tương ứng slide 140)
+\begin{frame}[noprogressbar]{Nội dung chính}{Tổng quan các phần trong bài báo cáo}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\setlength{\itemsep}{6pt}
+        \item \textcolor{hustmain!45}{1. Giới thiệu}
+        \item \textcolor{hustmain!45}{2. Phân loại hai tổng thể}
+        \item \textcolor{hustmain!45}{3. Phân loại hai tổng thể đa biến có phân phối chuẩn}
+        \item \textcolor{hustmain!45}{4. Đánh giá hàm phân loại}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\setlength{\itemsep}{6pt}
+        \item \textcolor{hustmain!45}{5. Phân loại nhiều tổng thể}
+        \item \textcolor{hustmain!45}{6. Phương pháp Fisher và phân biệt trong phân loại nhiều tổng thể}
+        \item \textcolor{hustmain!45}{7. Hồi quy Logistic và phân loại}
+        \item \textbf{\textcolor{hustalert}{8. Xây dựng mô hình phân loại}}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%% ------------------------------------------------------------- Section 8
+% Đặt bộ đếm mục = 7 để huy hiệu trang chuyển mục hiện đúng số 8
+% (trước đây huy hiệu hiện "1" cạnh chữ "8." trong tiêu đề).
+\setcounter{section}{7}
+\section[Xây dựng mô hình]{Xây dựng mô hình phân loại}
+
+% ---- 141: Giới thiệu bộ dữ liệu ----
+\subsection{Giới thiệu \& Khám phá dữ liệu}
+\begin{frame}{Giới thiệu bộ dữ liệu}{Bank Marketing Dataset -- UCI Machine Learning Repository}
+  \begin{block}{Mô tả bài toán}
+    Bộ dữ liệu \texttt{bank-additional-full.csv} ghi nhận các cuộc gọi tiếp thị của ngân hàng tới từng khách hàng.
+  \end{block}
+
+  \vskip 0.4em
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{>{\bfseries\color{hustmain}}l X}
+    \toprule
+    \hdr{Thành phần} & \hdr{Giá trị} \\
+    \midrule
+    Số lượng mẫu & 41,188 \\
+    Số lượng cột ban đầu & 21 \\
+    Biến mục tiêu & \texttt{y} \\
+    Kiểu bài toán & Phân loại nhị phân \\
+    Mục tiêu & Dự đoán khách hàng đăng ký tiền gửi kỳ hạn \\
+    \bottomrule
+  \end{tabularx}
+
+  \vskip 0.6em
+  \begin{exampleblock}{Ý nghĩa biến mục tiêu}
+    \texttt{y = 0}: Không đăng ký \qquad\qquad \texttt{y = 1}: Đăng ký
+  \end{exampleblock}
+\end{frame}
+
+% ---- 142: Mô tả thuộc tính ----
+% Sửa: cột dạng m{} (canh giữa theo chiều dọc) để tên nhóm thẳng hàng với danh sách cột;
+%      thu gọn bảng/khối để khối "Nhận xét" không chạm logo chân trang.
+\begin{frame}{Mô tả các thuộc tính trong bộ dữ liệu}{Phân nhóm biến đầu vào và biến mục tiêu}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.0}
+  \begin{tabular}{>{\bfseries\color{hustmain}\raggedright\arraybackslash}m{3.3cm} >{\raggedright\arraybackslash}m{\dimexpr\textwidth-3.3cm-4\tabcolsep\relax}}
+    \toprule
+    \hdr{Nhóm thuộc tính} & \hdr{Các cột trong bộ dữ liệu} \\
+    \midrule
+    Thông tin khách hàng & \texttt{age, job, marital, education, default, housing, loan} \\[2pt]
+    Liên hệ hiện tại & \texttt{contact, month, day\_of\_week, duration, campaign} \\[2pt]
+    Chiến dịch trước & \texttt{pdays, previous, poutcome} \\[2pt]
+    Kinh tế vĩ mô & \texttt{emp.var.rate, cons.price.idx, cons.conf.idx, euribor3m, nr.employed} \\[2pt]
+    Biến mục tiêu & \texttt{y} (đăng ký hay không) \\
+    \bottomrule
+  \end{tabular}
+
+  \vskip 0.4em
+  \begin{block}{Nhận xét}
+    \small
+    \texttt{duration}: thời lượng cuộc gọi (giây); \texttt{pdays = 999}: chưa từng liên hệ. Bộ dữ liệu có cả biến số và biến phân loại nên cần tiền xử lý trước khi huấn luyện.
+  \end{block}
+\end{frame}
+
+% ---- 143: Kiểm tra phân phối biến mục tiêu ----
+\begin{frame}{Kiểm tra phân phối biến mục tiêu}{Mức độ mất cân bằng giữa hai lớp}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \small
+      \begin{tabular}{lrr}
+        \toprule
+        \hdr{Lớp} & \hdr{Số lượng} & \hdr{Tỷ lệ} \\
+        \midrule
+        0 -- Không đăng ký & 36,548 & 88.73\% \\
+        1 -- Đăng ký       &  4,640 & 11.27\% \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \fig{0.95}{3.5cm}{01_phan_phoi_y.png}
+    \end{column}
+  \end{columns}
+
+  \vskip 0.5em
+  \begin{alertblock}{Nhận xét}
+    \small
+    Trên dữ liệu gốc (41,188 mẫu), khách hàng không đăng ký chiếm 88.73\%, nhiều hơn rất nhiều so với 11.27\% đăng ký. Mức chênh lệch lớn nên cần chia dữ liệu có phân tầng và thử mô hình với \texttt{class\_weight="balanced"}.
+  \end{alertblock}
+\end{frame}
+
+% ---- 144: Kiểm tra dữ liệu thiếu ----
+\begin{frame}{Kiểm tra dữ liệu thiếu}{Kết quả rà soát giá trị \texttt{"unknown"}}
+  \begin{block}{Kết quả kiểm tra missing values}
+    Trên dữ liệu gốc (41,188 mẫu), chuỗi \texttt{"unknown"} đánh dấu dữ liệu thiếu; cột \texttt{default} thiếu nhiều nhất.
+  \end{block}
+
+  \vskip 0.4em
+  \centering
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    \hdr{Cột} & \hdr{Số giá trị thiếu} & \hdr{Tỷ lệ thiếu} \\
+    \midrule
+    \texttt{default}   & 8,597 & 20.87\% \\
+    \texttt{education} & 1,731 &  4.20\% \\
+    \texttt{housing}   &   990 &  2.40\% \\
+    \texttt{loan}      &   990 &  2.40\% \\
+    \bottomrule
+  \end{tabular}
+
+  \vskip 0.6em
+  \begin{exampleblock}{Cách xử lý}
+    \texttt{"unknown"} được chuyển thành giá trị thiếu (các cột còn lại thiếu dưới 1\%). Biến số điền bằng \textbf{median}, biến phân loại điền bằng giá trị xuất hiện nhiều nhất (\textbf{mode}).
+  \end{exampleblock}
+\end{frame}
+
+% ---- 145: Làm sạch và lựa chọn thuộc tính ----
+% Sửa: mô tả đầy đủ xử lý pdays = 999 (khớp code); bảng m{} + footnotesize để không chạm logo.
+\begin{frame}{Làm sạch và lựa chọn thuộc tính}{Loại bỏ trùng lặp, rò rỉ dữ liệu và mã hóa biến đặc biệt}
+  \begin{block}{Các bước làm sạch}
+    \small
+    Loại 12 dòng trùng lặp; bỏ cột \texttt{duration} (rò rỉ thông tin); với \texttt{pdays = 999} tạo cột \texttt{contacted\_before} và coi 999 là giá trị thiếu (điền median).
+  \end{block}
+
+  \vskip 0.3em
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.0}
+  \begin{tabular}{>{\bfseries\color{hustmain}\raggedright\arraybackslash}m{3.0cm} >{\raggedright\arraybackslash}m{\dimexpr\textwidth-3.0cm-4\tabcolsep\relax}}
+    \toprule
+    \hdr{Nhóm thuộc tính} & \hdr{Các cột sử dụng} \\
+    \midrule
+    Numeric (10) & \texttt{age, campaign, pdays, previous, emp.var.rate, cons.price.idx, cons.conf.idx, euribor3m, nr.employed, contacted\_before} \\[2pt]
+    Categorical (10) & \texttt{job, marital, education, default, housing, loan, contact, month, day\_of\_week, poutcome} \\[2pt]
+    Target & \texttt{y} \\
+    \bottomrule
+  \end{tabular}
+
+  \vskip 0.3em
+  \begin{exampleblock}{Nhận xét}
+    \small
+    Sau làm sạch còn \textbf{41,176 mẫu} (lớp 0: 36,537; lớp 1: 4,639) và \textbf{20 thuộc tính đầu vào}.
+  \end{exampleblock}
+\end{frame}
+
+% ---- 146: Phân tích một số thuộc tính với biến mục tiêu ----
+\begin{frame}{Phân tích một số thuộc tính với biến mục tiêu}{Khảo sát theo \texttt{job}, \texttt{month} và \texttt{poutcome}}
+  \begin{block}{Nhận xét chính}
+    Sinh viên (31.4\%) và người về hưu (25.3\%) đăng ký cao hơn hẳn; \texttt{poutcome = success} đạt 65.1\%. Các tháng 3, 9, 10, 12 tỷ lệ cao nhưng rất ít cuộc gọi, cần diễn giải thận trọng.
+  \end{block}
+
+  \vskip 0.5em
+  \begin{columns}[c]
+    \begin{column}{0.32\textwidth}\centering\fig{1}{3.6cm}{02_ty_le_theo_job.png}\end{column}
+    \begin{column}{0.32\textwidth}\centering\fig{1}{3.6cm}{02_ty_le_theo_month.png}\end{column}
+    \begin{column}{0.32\textwidth}\centering\fig{1}{3.6cm}{02_ty_le_theo_poutcome.png}\end{column}
+  \end{columns}
+\end{frame}
+
+% ---- 147: Ma trận tương quan (lý thuyết) ----
+\subsection{Phân tích tương quan \& Tiền xử lý}
+\begin{frame}{Ma trận tương quan -- Cơ sở lý thuyết}{Đánh giá mức độ liên hệ tuyến tính giữa các biến số}
+  \tightmath
+  \begin{block}{Hệ số tương quan Pearson}
+    Ma trận tương quan dùng để quan sát mức độ liên hệ tuyến tính giữa các biến. Hệ số tương quan Pearson giữa hai biến $X$ và $Y$ được tính bởi:
+    \[
+      r_{XY} = \frac{\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}
+      {\sqrt{\sum_{i=1}^{n}(x_i-\bar{x})^2}\,\sqrt{\sum_{i=1}^{n}(y_i-\bar{y})^2}}
+    \]
+  \end{block}
+\end{frame}
+
+% ---- 148: Ma trận tương quan (hình + nhận xét) ----
+% Thêm: nhận xét về đa cộng tuyến và giải thích ô nan.
+\begin{frame}{Ma trận tương quan}{Biểu đồ nhiệt giữa các biến số}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \fig{1}{5.8cm}{03_ma_tran_tuong_quan.png}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{block}{Nhận xét}
+        \footnotesize
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item Ba biến kinh tế vĩ mô tương quan rất mạnh với nhau (đa cộng tuyến): \texttt{emp.var.rate}--\texttt{euribor3m} $0.97$; \texttt{euribor3m}--\texttt{nr.employed} $0.95$; \texttt{emp.var.rate}--\texttt{nr.employed} $0.91$.
+          \item Tương quan tuyến tính với \texttt{y} rõ hơn cả: \texttt{nr.employed} ($-0.35$), \texttt{contacted\_before} ($0.32$), \texttt{euribor3m} ($-0.31$), \texttt{emp.var.rate} ($-0.30$).
+          \item Ô \texttt{nan}: \texttt{pdays} chỉ có giá trị khi \texttt{contacted\_before = 1}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- 150: Chia dữ liệu Train/Test (đặt TRƯỚC tiền xử lý, đúng thứ tự trong code) ----
+\begin{frame}{Chia dữ liệu Train/Test}{Chiến lược chia phân tầng tránh rò rỉ dữ liệu}
+  \begin{block}{Tỷ lệ chia dữ liệu}
+    Chia 80\% cho tập huấn luyện và 20\% cho tập kiểm thử, có phân tầng theo biến mục tiêu (\texttt{stratify=y}).
+  \end{block}
+
+  \vskip 0.5em
+  \centering
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    \hdr{Tập dữ liệu} & \hdr{Số mẫu} & \hdr{Tỷ lệ lớp 1} \\
+    \midrule
+    Train set & 32,940 & 11.27\% \\
+    Test set  &  8,236 & 11.27\% \\
+    \bottomrule
+  \end{tabular}
+
+  \vskip 0.6em
+  \begin{exampleblock}{Nhận xét}
+    Nhờ phân tầng, tỷ lệ lớp đăng ký ở hai tập giữ đúng bằng dữ liệu ban đầu. Việc chia được thực hiện trước khi fit pipeline để tránh rò rỉ thông tin từ tập test.
+  \end{exampleblock}
+\end{frame}
+
+% ---- 149: Tiền xử lý dữ liệu (đặt SAU khi đã chia train/test) ----
+\begin{frame}{Tiền xử lý dữ liệu}{Thiết kế Pipeline bằng \texttt{ColumnTransformer}}
+  \begin{block}{Pipeline tiền xử lý}
+    Dữ liệu được xử lý bằng \texttt{ColumnTransformer}, gồm hai hướng riêng cho biến số và biến phân loại:
+    \begin{itemize}\setlength{\itemsep}{4pt}
+      \item \textbf{Biến số:} thay giá trị thiếu bằng median, rồi chuẩn hóa $z = \dfrac{x-\mu}{\sigma}$.
+      \item \textbf{Biến phân loại:} thay giá trị thiếu bằng mode, rồi mã hóa One-Hot.
+    \end{itemize}
+  \end{block}
+
+  \vskip 0.5em
+  \begin{exampleblock}{Kết quả sau tiền xử lý}
+    Pipeline chỉ \texttt{fit} trên tập train (32,940 mẫu) rồi áp dụng cho tập test. Dữ liệu đầu vào có \textbf{57 đặc trưng}: 10 biến số đã chuẩn hóa và 47 cột sinh ra từ One-Hot Encoding.
+  \end{exampleblock}
+\end{frame}
+
+% ---- 151: Huấn luyện mô hình ----
+\subsection{Huấn luyện \& Đánh giá mô hình}
+\begin{frame}{Huấn luyện mô hình}{So sánh Logistic Regression mặc định và Balanced}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Mô hình sử dụng}
+        Logistic Regression phù hợp cho phân loại nhị phân và dễ giải thích qua hệ số. Do dữ liệu mất cân bằng, hai phiên bản được so sánh:
+        \begin{itemize}\setlength{\itemsep}{4pt}
+          \item Logistic Regression mặc định.
+          \item Logistic Regression với \texttt{class\_weight="balanced"}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Quy trình huấn luyện}
+        \begin{enumerate}\setlength{\itemsep}{4pt}
+          \item Tiền xử lý dữ liệu bằng pipeline.
+          \item Huấn luyện Logistic Regression trên tập train.
+          \item Dự đoán nhãn trên tập test.
+          \item Đánh giá bằng Accuracy, Precision, Recall, F1-score và AUC.
+        \end{enumerate}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+
+  % Thêm: tham số huấn luyện (hội đồng thường hỏi)
+  \vskip 0.5em
+  \begin{alertblock}{Tham số huấn luyện}
+    \small
+    \texttt{max\_iter=1000}; các tham số còn lại giữ mặc định của scikit-learn (regularization L2, \texttt{C = 1.0}). Chia train/test với \texttt{random\_state=42}.
+  \end{alertblock}
+\end{frame}
+
+% ---- 152: Kết quả đánh giá mô hình ----
+\begin{frame}{Kết quả đánh giá mô hình}{Trên tập test gồm 8,236 mẫu (928 khách hàng thực sự đăng ký)}
+  \centering
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    \hdr{Chỉ số đánh giá} & \hdr{Mặc định} & \hdr{Balanced} \\
+    \midrule
+    Accuracy  & 0.898859 & 0.830986 \\
+    Precision & 0.658863 & 0.360241 \\
+    Recall    & 0.212284 & 0.644397 \\
+    F1-score  & 0.321108 & 0.462133 \\
+    \rowcolor{hustmain!10}
+    \textbf{AUC} & \textbf{0.799734} & \textbf{0.799273} \\
+    \bottomrule
+  \end{tabular}
+
+  \vskip 0.8em
+  \begin{block}{Nhận xét}
+    Mô hình mặc định đạt Accuracy 89.89\% nhưng Recall chỉ 21.23\%. Mô hình \texttt{balanced} đạt Recall \textbf{64.44\%} và F1-score \textbf{46.21\%}, đổi lại Accuracy giảm còn 83.10\%.
+  \end{block}
+\end{frame}
+
+% ---- 153: Ma trận nhầm lẫn ----
+% Sửa: bỏ cụm "sai số loại I và loại II" (chưa được định nghĩa trong slide).
+\begin{frame}{Ma trận nhầm lẫn}{So sánh số khách hàng bị bỏ sót và bị dự đoán nhầm trên tập test}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{\color{hustmain}Logistic Regression mặc định}\\[0.4em]
+      \small
+      \begin{tabular}{lrr}
+        \toprule
+         & \textbf{Dự đoán 0} & \textbf{Dự đoán 1} \\
+        \midrule
+        \textbf{Thực tế 0} & 7,206 & 102 \\
+        \textbf{Thực tế 1} &   731 & 197 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{\color{hustalert}Logistic Regression balanced}\\[0.4em]
+      \small
+      \begin{tabular}{lrr}
+        \toprule
+         & \textbf{Dự đoán 0} & \textbf{Dự đoán 1} \\
+        \midrule
+        \textbf{Thực tế 0} & 6,246 & 1,062 \\
+        \textbf{Thực tế 1} &   330 &   598 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+
+  \vskip 1em
+  \begin{alertblock}{Nhận xét}
+    Mô hình mặc định bỏ sót 731 khách hàng đăng ký. Mô hình \texttt{balanced} bắt đúng 598 người, chỉ bỏ sót 330, nhưng có 1,062 trường hợp bị dự đoán nhầm là đăng ký.
+  \end{alertblock}
+\end{frame}
+
+% ---- 154: Đường cong ROC và AUC ----
+\begin{frame}{Đường cong ROC và AUC}{Khả năng phân biệt giữa hai lớp của mô hình}
+  \tightmath
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \fig{0.98}{6.0cm}{04_roc.png}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Kết quả}
+        Giá trị AUC của hai mô hình:
+        \[
+          \begin{gathered}
+            \mathrm{AUC}_{\text{mặc định}} = 0.799734 \\
+            \mathrm{AUC}_{\text{balanced}} = 0.799273
+          \end{gathered}
+        \]
+      \end{block}
+      \vskip 0.4em
+      \begin{exampleblock}{Nhận xét}
+        AUC khoảng 0.80 cho thấy mô hình phân biệt khá giữa hai lớp. Hai đường cong gần như trùng nhau.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- 155: Phân tích hệ số Logistic Regression (MỚI) ----
+\begin{frame}{Phân tích hệ số Logistic Regression}{Mô hình \texttt{balanced}: các đặc trưng ảnh hưởng mạnh}
+  \begin{columns}[T]
+    \begin{column}{0.42\textwidth}
+      \centering
+      \small
+      \renewcommand{\arraystretch}{1.0}
+      \begin{tabular}{lr}
+        \toprule
+        \hdr{Đặc trưng} & \hdr{Hệ số} \\
+        \midrule
+        \texttt{emp.var.rate}   & $-2.268460$ \\
+        \texttt{month\_mar}     &  $1.285907$ \\
+        \texttt{cons.price.idx} &  $1.129631$ \\
+        \texttt{month\_jun}     & $-0.813459$ \\
+        \texttt{month\_may}     & $-0.649871$ \\
+        \texttt{month\_nov}     & $-0.559361$ \\
+        \texttt{month\_aug}     &  $0.460589$ \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \begin{block}{Nhận xét}
+        \small
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item Hệ số âm lớn nhất: \texttt{emp.var.rate}; hệ số dương lớn nhất: tháng 3 và \texttt{cons.price.idx}.
+          \item Các biến kinh tế vĩ mô tương quan mạnh với nhau nên không diễn giải riêng lẻ (ví dụ \texttt{cons.price.idx} tương quan âm với \texttt{y} nhưng có hệ số dương).
+          \item Hệ số theo tháng vừa phản ánh bối cảnh kinh tế, vừa chịu ảnh hưởng của số cuộc gọi ít ở một số tháng.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+%% ------------------------------------------------------------- Ending Dark Slide
+\begin{hustdarkframe}
+  \centering
+  \vspace*{0.2\paperheight}
+  {\Huge\bfseries\color{white} CẢM ƠN QUÝ THẦY CÔ\\VÀ CÁC BẠN ĐÃ LẮNG NGHE!\par}
+  \vspace{1.5em}
+  {\large\color{white!85} Q \& A\par}
+\end{hustdarkframe}
+
+\end{document}
