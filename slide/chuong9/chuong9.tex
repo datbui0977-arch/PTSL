@@ -13,6 +13,7 @@
 %%  \includegraphics{chuong9/ten_hinh.png}
 %% =====================================================================
 \section{Huấn luyện hồi quy Logistic và đánh giá}
+\subsection{Kiểm tra kiến trúc MLE}
 \begin{frame}{9.1. Xử lý kỹ thuật để chạy MLE thuần}
   \begin{itemize}\setlength\itemsep{0.36em}\small
     \item \textbf{Đầu vào từ CV8 (tr. 6, 10/16):} \textbf{41,176} mẫu sau bỏ 12 trùng (loại \texttt{duration}); $\pi_1$ ($Y=1$): 4,639 (\textbf{11.27\%}); chia 80/20 có phân tầng (Train 32,940 $\mid$ Test 8,236).
@@ -98,6 +99,7 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
 \end{frame}
 
 % 7. 9.2 SO SÁNH & LỰA CHỌN MÔ HÌNH
+\subsection{Lựa chọn mô hình và quy trình huấn luyện}
 \begin{frame}{9.2. So sánh \& Lựa chọn giữa 2 mô hình (so với mốc CV8)}
   \begin{table}\centering\footnotesize
     \begin{tabular}{lccc}
@@ -148,7 +150,7 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
   \end{table}
   \centering\scriptsize *Biến số đã chuẩn hóa Z-score (theo $+1$ SD). Mức tham chiếu: \texttt{job=admin.}, \texttt{default=no}, \texttt{contact=cellular}, \texttt{month=may}, \texttt{poutcome=nonexistent}.
 \end{frame}
-
+\subsection{Đánh giá mô hình}
 % 9. 9.3 ĐÁNH GIÁ (1/2) — APER vs CV5
 \begin{frame}{9.3. Đánh giá mô hình (1/2): APER vs $\hat{E}(\text{AER})$ (5-fold CV)}
   \begin{table}\centering\footnotesize
@@ -221,7 +223,7 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
     \footnotesize Tương đồng sát với CV8: Mặc định bỏ sót \textbf{733/928 khách (79\%)} (CV8: 731); Balanced bắt đúng \textbf{600/928 khách (64.7\%)} (CV8: 598) nhưng tăng báo nhầm lên 1,104 FP.
   \end{block}
 \end{frame}
-
+\subsection{Hiệu chuẩn, mức độ ảnh hưởng các biến}
 % 12. 9.4 HIỆU CHUẨN & CHẨN ĐOÁN
 \begin{frame}{9.4. Độ hiệu chuẩn xác suất \& Chẩn đoán mô hình}
   \begin{columns}[c,onlytextwidth]
@@ -265,7 +267,7 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
 \end{frame}
 
 % 14. 9.4 GIẢI MÃ ĐẢO DẤU Ở CV8 TR. 16/16!
-\begin{frame}{9.4. Giải thích hiện tượng đảo dấu biến vĩ mô ở CV8 (tr. 16/16)}
+\begin{frame}{9.4. Giải thích hiện tượng đảo dấu biến vĩ mô}
   \centering
   \includegraphics[width=0.88\textwidth,height=0.45\textheight,keepaspectratio]{fig10_macro_sign_reversal.png}
   \vspace{0.2em}
@@ -284,7 +286,7 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
   \end{table}
   \footnotesize\color{hustred}Trả lời câu hỏi bỏ ngỏ ở CV8 (tr. 16/16): \texttt{cons.price.idx} đổi dấu sang dương ($+1.13$ ở CV8 / $+1.26$ ở M1) do VIF 31--64; sau khi loại \texttt{emp.var.rate} \& \texttt{euribor3m}, mọi hệ số đều đồng nhất dấu với $r$!
 \end{frame}
-
+\subsection{Đề xuất}
 % 15. ĐỀ XUẤT & TỔNG KẾT
 \begin{frame}{Đề xuất hành động \& Tổng kết Phần 9}
   \begin{columns}[T,onlytextwidth]
