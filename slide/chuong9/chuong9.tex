@@ -12,3 +12,310 @@
 %%  Hình ảnh của chương đặt trong thư mục chuong9/ và gọi bằng
 %%  \includegraphics{chuong9/ten_hinh.png}
 %% =====================================================================
+\begin{frame}{9.1. Xử lý kỹ thuật để chạy MLE thuần}
+  \begin{itemize}\setlength\itemsep{0.36em}\small
+    \item \textbf{Đầu vào từ CV8 (tr. 6, 10/16):} \textbf{41,176} mẫu sau bỏ 12 trùng (loại \texttt{duration}); $\pi_1$ ($Y=1$): 4,639 (\textbf{11.27\%}); chia 80/20 có phân tầng (Train 32,940 $\mid$ Test 8,236).
+    \item \textbf{3 điều chỉnh cần thiết so với pipeline 57 biến của CV8 (tr. 11/16):}
+      \begin{enumerate}\setlength\itemsep{0.25em}
+        \item \textbf{Sửa hạng $\mathbf{Z}$:} bỏ mức tham chiếu (\textit{dummy trap}) \& gộp \texttt{housing\_unknown} $\equiv$ \texttt{loan\_unknown} (trùng khít 990 dòng, SVD kiểm chứng $\Rightarrow$ $\text{rank}=52$).
+        \item \textbf{Biến \texttt{default} \& \texttt{pdays}:} giữ \texttt{default=unknown} (5.15\% $\ll$ 12.88\% ở \texttt{no}); gộp 3 dòng \texttt{yes} ($Y=0$, \textit{tách biệt hoàn toàn} -- Mục 8.3 tr. 122); giữ \texttt{contacted\_before} (63.8\% vs 9.3\%) thay vì gán giả median cho 96.3\% \texttt{pdays=999}.
+        \item \textbf{Đối chứng trực tiếp:} so sánh bộ sạch \textbf{33 biến} với kết quả nền \textbf{57 biến} của CV8.
+      \end{enumerate}
+  \end{itemize}
+  \vspace{0.25em}
+  \begin{table}\centering\footnotesize
+    \begin{tabular}{lcc}
+      \toprule
+      \textbf{Cấu hình CV8 (57 biến, L2 $C=1.0$)} & \textbf{Accuracy / Recall / $F_1$} & \textbf{Test ROC-AUC} \\
+      \midrule
+      CV8 Mặc định (tr. 13/16) & 89.89\% / 21.23\% / 32.11\% & 0.7997 \\
+      CV8 Balanced (tr. 13/16) & 83.10\% / 64.44\% / 46.21\% & 0.7993 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% 4. 9.1 VIF
+\begin{frame}{9.1. Kiểm tra đa cộng tuyến (VIF) \& Bộ biến sạch}
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.58\textheight,keepaspectratio]{fig2_vif_comparison.png}
+  \vspace{0.35em}
+  \begin{itemize}\small
+    \item CV8 đã chỉ ra 3 biến vĩ mô tương quan $0.91\text{--}0.97$ (tr. 9/16) $\Rightarrow$ Max VIF vọt lên \textbf{64.46} (\texttt{euribor3m}).
+    \item Loại \texttt{emp.var.rate}, \texttt{euribor3m} và các nhóm $p\ge0.05$ $\Rightarrow$ còn \textbf{33 đặc trưng}, Max VIF $= \mathbf{1.66}$.
+  \end{itemize}
+\end{frame}
+
+% 5. 9.2 QUY TRÌNH HUẤN LUYỆN (4 BƯỚC)
+\begin{frame}{9.2. Quy trình huấn luyện (4 bước)}
+  \vspace{0.6em}
+  \centering
+  \begin{tikzpicture}[
+    box/.style={draw=hustnavy, fill=hustgray, rounded corners=4pt, thick,
+      text width=2.95cm, minimum height=2.2cm, align=center, font=\footnotesize, inner sep=5pt},
+    arr/.style={->, >={Stealth[length=7pt,width=5pt]}, ultra thick, color=hustred}
+  ]
+    \node[box] (b1) at (0,0) {\textbf{\color{hustnavy}Bước 1}\\Kế thừa CV8,\\sửa hạng $\mathbf{Z}$, VIF\\\& chia 80/20};
+    \node[box] (b2) at (3.75,0) {\textbf{\color{hustnavy}Bước 2}\\Chuẩn hóa biến số\\\& One-Hot drop ref\\(fit trên Train)};
+    \node[box, draw=hustred, fill=hustred!5!white] (b3) at (7.5,0) {\textbf{\color{hustred}Bước 3}\\Huấn luyện 2 mô hình:\\\textbf{Mặc định} (MLE)\\\& \textbf{Balanced}};
+    \node[box] (b4) at (11.25,0) {\textbf{\color{hustnavy}Bước 4}\\Đánh giá (CV, ROC)\\$\to$ Ma trận nhầm lẫn\\\& Phân tích biến};
+    \draw[arr] (b1)--(b2); \draw[arr] (b2)--(b3); \draw[arr] (b3)--(b4);
+  \end{tikzpicture}
+  \vspace{0.9em}
+  \begin{block}{Hai mô hình trên bộ 33 biến sạch (nối tiếp Mục 8.8, tr. 137--138)}
+    \footnotesize
+    \begin{itemize}\setlength\itemsep{0.25em}
+      \item \textbf{Mô hình Mặc định (MLE):} \texttt{statsmodels.api.Logit} (không trọng số lớp; lấy SE, Wald $\chi^2$, LRT, KTC 95\%).
+      \item \textbf{Mô hình Balanced:} \texttt{LogisticRegression(class\_weight="balanced")} xử lý mất cân bằng 11.27\% lớp $\pi_1$.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% 6. 9.2 CODE PYTHON
+\begin{frame}[fragile]{9.2. Cài đặt Python (\texttt{statsmodels} \& \texttt{scikit-learn})}
+\begin{lstlisting}
+import statsmodels.api as sm
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split, StratifiedKFold, cross_val_predict
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import Pipeline
+
+# 1. Chia 80/20 co phan tang (dong bo CV8: random_state=42)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+
+# 2. Mo hinh Mac dinh (MLE thuan -> bang SE, Wald, LRT, KTC 95%)
+m_def = sm.Logit(y_tr, sm.add_constant(X_tr)).fit(method="newton")
+
+# 3. Mo hinh Balanced (gan trong so lop)
+m_bal = LogisticRegression(C=1.0, class_weight="balanced", max_iter=1000).fit(X_tr, y_tr)
+
+# 4. 5-fold Stratified CV uoc luong E_hat(AER) (chong leakage)
+skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X_raw, y, cv=skf, method="predict_proba")[:, 1]
+\end{lstlisting}
+\footnotesize \textit{Kiểm chứng Mục 8.3 (tr. 123):} IRLS/Newton--Raphson hội tụ sau \textbf{7 vòng lặp} (4--8 vòng); LR toàn cục $= 4,853.5$ ($p<0.0001$).
+\end{frame}
+
+% 7. 9.2 SO SÁNH & LỰA CHỌN MÔ HÌNH
+\begin{frame}{9.2. So sánh \& Lựa chọn giữa 2 mô hình (so với mốc CV8)}
+  \begin{table}\centering\footnotesize
+    \begin{tabular}{lccc}
+      \toprule
+      \textbf{Tiêu chí} & \textbf{CV8 (57 biến, L2)} & \textbf{Mặc định (MLE, 33)} & \textbf{Balanced (33)} \\
+      \midrule
+      Max VIF / Đảo dấu vĩ mô & 64.46 / Có & \textbf{1.66 / Không} & 1.66 / Không \\
+      Kiểm định LR toàn cục (11-76) & --- & \textbf{4,853.5 ($p<0.0001$)} & --- \\
+      Suy luận SE, Wald, KTC 95\% & Không có sẵn & \textbf{Đầy đủ} & Không có sẵn \\
+      \rowcolor{hustlight} Hiệu chuẩn (HL $\chi^2$) & --- & \textbf{15.6 (Chuẩn xác)} & 3,661.5 (Lệch) \\
+      Test ROC-AUC / PR-AUC & 0.7997 / --- & \textbf{0.7983 / 0.4533} & 0.8008 / 0.4469 \\
+      Tại $c=0.50$: Recall / $F_1$ & 64.4\% / 46.2\%* & 21.0\% / 31.7\% & \textbf{64.7\% / 45.6\%} \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \centering\scriptsize *Số của bản CV8 Balanced (tr. 13/16).
+  \vspace{0.4em}
+  \begin{block}{Kết luận lựa chọn mô hình}
+    \footnotesize
+    \begin{itemize}\setlength\itemsep{0.2em}
+      \item Chọn \textbf{Mặc định (MLE, 33 biến)} để \textbf{suy diễn thống kê, phân tích ảnh hưởng biến} và có $\hat{p}$ chuẩn xác (phù hợp quy tắc chi phí Bayes \textbf{Mục 2 / 8.4}).
+      \item Chọn \textbf{Balanced (33 biến)} khi ưu tiên \textbf{bắt tối đa khách tiềm năng} (Recall cao) ngay tại $c=0.50$.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% 8. 9.2 BẢNG ƯỚC LƯỢNG MLE
+\begin{frame}{9.2. Bảng ước lượng hệ số MLE (theo Mục 8.6 / SAS Panel 11.2)}
+  \begin{table}\centering\footnotesize
+    \begin{tabular}{lrrrrrc}
+      \toprule
+      \textbf{Tham số} & \textbf{$\hat{\beta}$} & \textbf{SE} & \textbf{Wald $\chi^2$} & \textbf{$\Pr>\chi^2$} & \textbf{$\text{Exp}(\hat{\beta})$} & \textbf{KTC 95\%} \\
+      \midrule
+      Intercept ($\hat{\beta}_0$) & -2.786 & 0.081 & 1178.0 & $<0.0001$ & 0.062 & [0.05; 0.07] \\
+\rowcolor{hustlight} \texttt{nr.employed} (+1 SD)* & -0.753 & 0.024 & 955.3 & $<0.0001$ & 0.471 & [0.45; 0.49] \\
+\texttt{cons.conf.idx} (+1 SD)* & +0.089 & 0.024 & 14.3 & 0.0002 & 1.093 & [1.04; 1.14] \\
+\rowcolor{hustlight} \texttt{cons.price.idx} (+1 SD)* & -0.025 & 0.024 & 1.0 & 0.3139 & 0.976 & [0.93; 1.02] \\
+\texttt{campaign} (+1 SD)* & -0.133 & 0.029 & 21.5 & $<0.0001$ & 0.875 & [0.83; 0.93] \\
+\texttt{contacted\_before} (+1 SD)* & +0.196 & 0.039 & 25.6 & $<0.0001$ & 1.217 & [1.13; 1.31] \\
+\texttt{poutcome = failure} & -0.523 & 0.063 & 68.0 & $<0.0001$ & 0.593 & [0.52; 0.67] \\
+\rowcolor{hustlight} \texttt{contact = telephone} & -0.490 & 0.067 & 53.2 & $<0.0001$ & 0.613 & [0.54; 0.70] \\
+\texttt{default = unk./yes} & -0.245 & 0.063 & 15.3 & $<0.0001$ & 0.783 & [0.69; 0.88] \\
+\rowcolor{hustlight} \texttt{month = mar} (vs \texttt{may}) & +1.493 & 0.115 & 168.7 & $<0.0001$ & 4.452 & [3.55; 5.58] \\
+\texttt{job = blue-collar} & -0.213 & 0.063 & 11.5 & 0.0007 & 0.809 & [0.72; 0.91] \\
+\texttt{job = retired} & +0.260 & 0.083 & 9.8 & 0.0017 & 1.297 & [1.10; 1.53] \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \centering\scriptsize *Biến số đã chuẩn hóa Z-score (theo $+1$ SD). Mức tham chiếu: \texttt{job=admin.}, \texttt{default=no}, \texttt{contact=cellular}, \texttt{month=may}, \texttt{poutcome=nonexistent}.
+\end{frame}
+
+% 9. 9.3 ĐÁNH GIÁ (1/2) — APER vs CV5
+\begin{frame}{9.3. Đánh giá mô hình (1/2): APER vs $\hat{E}(\text{AER})$ (5-fold CV)}
+  \begin{table}\centering\footnotesize
+    \begin{tabular}{lccccc}
+      \toprule
+      \textbf{Mô hình ($c=0.50$)} & \textbf{APER (11-34)} & \textbf{Lỗi Test} & \textbf{$\hat{E}(\text{AER})$ (11-57)} & \textbf{ROC-AUC} & \textbf{PR-AUC} \\
+      \midrule
+      \rowcolor{hustlight} Mặc định (MLE) & 9.93\% & 10.19\% & 9.98\% & 0.7983 & 0.4533 \\
+      Balanced & 17.58\% & 17.39\% & 17.89\% & 0.8008 & 0.4469 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \vspace{0.25em}
+  \centering
+  \includegraphics[width=0.72\textwidth,height=0.47\textheight,keepaspectratio]{fig_simple_aper_cv.png}
+  \vspace{0.15em}
+  \footnotesize Chênh lệch APER vs $\hat{E}(\text{AER})$ chỉ $\le 0.31\%$ $\Rightarrow$ \textbf{không bị overfitting} (khớp nhận xét \textbf{Mục 5.2, tr. 65}).
+\end{frame}
+
+% 10. 9.3 ĐÁNH GIÁ (2/2) — ROC & PR
+\begin{frame}{9.3. Đánh giá mô hình (2/2): Đường cong ROC \& Precision--Recall}
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.68\textheight,keepaspectratio]{fig_simple_roc_pr.png}
+  \vspace{0.3em}
+  \begin{itemize}\small
+    \item \textbf{ROC-AUC $\approx 0.80$:} khớp mốc CV8 ($0.7997 / 0.7993$), mức \textit{rất tốt} (thang Hosmer \& Lemeshow, \textbf{Mục 8.7 tr. 134}).
+    \item \textbf{PR-AUC $\approx 0.45$:} chỉ số CV8 chưa có --- đạt gấp \textbf{4 lần} ngẫu nhiên ($0.113$) trên dữ liệu mất cân bằng.
+  \end{itemize}
+\end{frame}
+
+% 11. 9.3 MA TRẬN NHẦM LẪN (BẢNG THƯỜNG, BỐ CỤC MỤC 8.5 TR. 128!)
+\begin{frame}{9.3. Ma trận nhầm lẫn trên tập Test ($n = 8{,}236$, $c = 0.50$)}
+  \vspace{0.25em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{\color{hustnavy}Mô hình Mặc định (MLE, 33 biến)}\\[0.45em]
+      \begin{tabular}{l|cc|c}
+        \toprule
+        & \textbf{$\pi_1$ ($\hat{Y}=1$)} & \textbf{$\pi_2$ ($\hat{Y}=0$)} & \textbf{Tổng} \\
+        \midrule
+        \textbf{$\pi_1$ ($Y=1$)} & 195 & 733 & 928 \\
+        \textbf{$\pi_2$ ($Y=0$)} & 106 & 7,202 & 7,308 \\
+        \bottomrule
+      \end{tabular}\\[0.65em]
+      \footnotesize
+      Accuracy $= \mathbf{89.81\%}$ \quad APER $= 10.19\%$\\[0.2em]
+      Recall (TPR) $= 21.0\%$ \quad Spec. (TNR) $= 98.5\%$\\[0.2em]
+      Precision $= 64.8\%$ \quad $F_1 = 31.7\%$
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{\color{hustred}Mô hình Balanced (33 biến)}\\[0.45em]
+      \begin{tabular}{l|cc|c}
+        \toprule
+        & \textbf{$\pi_1$ ($\hat{Y}=1$)} & \textbf{$\pi_2$ ($\hat{Y}=0$)} & \textbf{Tổng} \\
+        \midrule
+        \textbf{$\pi_1$ ($Y=1$)} & \textbf{600} & 328 & 928 \\
+        \textbf{$\pi_2$ ($Y=0$)} & 1,104 & 6,204 & 7,308 \\
+        \bottomrule
+      \end{tabular}\\[0.65em]
+      \footnotesize
+      Accuracy $= 82.61\%$ \quad APER $= 17.39\%$\\[0.2em]
+      Recall (TPR) $= \mathbf{64.7\%}$ \quad Spec. (TNR) $= 84.9\%$\\[0.2em]
+      Precision $= 35.2\%$ \quad $F_1 = \mathbf{45.6\%}$
+    \end{column}
+  \end{columns}
+  \vspace{0.75em}
+  \begin{block}{Nhận xét (bố cục Mục 8.5 tr. 128; so với CV8 tr. 14/16 đang xếp Thực tế 0 trước)}
+    \footnotesize Tương đồng sát với CV8: Mặc định bỏ sót \textbf{733/928 khách (79\%)} (CV8: 731); Balanced bắt đúng \textbf{600/928 khách (64.7\%)} (CV8: 598) nhưng tăng báo nhầm lên 1,104 FP.
+  \end{block}
+\end{frame}
+
+% 12. 9.4 HIỆU CHUẨN & CHẨN ĐOÁN
+\begin{frame}{9.4. Độ hiệu chuẩn xác suất \& Chẩn đoán mô hình}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{fig8_calibration_plot.png}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Hiệu chuẩn (Test, HL 10 nhóm --- Mục 8.8)}
+        \footnotesize\begin{itemize}
+          \item \textbf{Mặc định:} bám sát $y=x$ ($\chi^2 = 15.6, p=0.049$).
+          \item \textbf{Balanced:} phóng đại $\hat{p}$ ($\chi^2 = 3,661.5$) --- dự báo $0.87$ khi thực tế chỉ $0.50$.
+        \end{itemize}
+      \end{block}
+      \vspace{0.3em}
+      \begin{alertblock}{Phần dư \& điểm ảnh hưởng (Train)}
+        \footnotesize\begin{itemize}
+          \item $|r_{sj}| > 2.5$: 1,494 mẫu (4.54\%).
+          \item $\max \Delta\beta_j = \mathbf{0.0688}$ (0 điểm $>1$) $\Rightarrow$ mô hình ổn định.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 13. 9.4 FOREST PLOT ODDS RATIO
+\begin{frame}{9.4. Mức độ ảnh hưởng các biến --- Odds Ratio ($e^{\hat{\beta}}$, KTC 95\%)}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.65\textwidth}
+      \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{fig9_forest_odds_ratios.png}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{itemize}\footnotesize\setlength\itemsep{0.5em}
+        \item \textbf{\texttt{nr.employed} (+1 SD):} OR $=0.47$ (mạnh nhất).
+        \item \textbf{Tháng \texttt{mar/jun/dec/jul}:} OR $2.37\text{--}4.45$ so với \texttt{may}.
+        \item \textbf{\texttt{telephone}:} giảm 39\% odds so với di động.
+        \item \textbf{\texttt{failure} / \texttt{campaign}:} giảm 41\% / 12.5\%.
+        \item \textbf{\texttt{retired} / \texttt{student}:} dễ đăng ký hơn.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 14. 9.4 GIẢI MÃ ĐẢO DẤU Ở CV8 TR. 16/16!
+\begin{frame}{9.4. Giải thích hiện tượng đảo dấu biến vĩ mô ở CV8 (tr. 16/16)}
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.45\textheight,keepaspectratio]{fig10_macro_sign_reversal.png}
+  \vspace{0.2em}
+  \begin{table}\centering\scriptsize
+    \begin{tabular}{lcccccc}
+      \toprule
+      \textbf{Biến vĩ mô} & \textbf{Corr $r$} & \textbf{VIF (M1)} & \textbf{$\hat{\beta}_{\text{std}}$ (M1)} & \textbf{VIF (M2)} & \textbf{$\hat{\beta}_{\text{std}}$ (M2)} & \textbf{$p$ (M2)} \\
+      \midrule
+      \texttt{emp.var.rate} & -0.298 & 33.3 & -2.359 & --- & Loại & --- \\
+\texttt{euribor3m} & -0.308 & 64.5 & +0.267 & --- & Loại & --- \\
+\rowcolor{hustlight} \texttt{nr.employed} & -0.355 & 31.6 & +0.593 & 1.66 & -0.753 & $<0.0001$ \\
+\rowcolor{hustlight} \texttt{cons.price.idx} & -0.136 & 6.3 & +1.257 & 1.41 & -0.025 & 0.3139 \\
+\texttt{cons.conf.idx} & +0.055 & 2.6 & +0.143 & 1.03 & +0.089 & 0.0002 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \footnotesize\color{hustred}Trả lời câu hỏi bỏ ngỏ ở CV8 (tr. 16/16): \texttt{cons.price.idx} đổi dấu sang dương ($+1.13$ ở CV8 / $+1.26$ ở M1) do VIF 31--64; sau khi loại \texttt{emp.var.rate} \& \texttt{euribor3m}, mọi hệ số đều đồng nhất dấu với $r$!
+\end{frame}
+
+% 15. ĐỀ XUẤT & TỔNG KẾT
+\begin{frame}{Đề xuất hành động \& Tổng kết Phần 9}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Đề xuất cho ngân hàng}
+        \footnotesize\begin{itemize}\setlength\itemsep{0.4em}
+          \item Ưu tiên \texttt{poutcome=success}, \texttt{retired}, \texttt{student}, \texttt{default=no}.
+          \item Ưu tiên kênh \texttt{cellular}, hạn chế gọi lặp nhiều lần.
+          \item Tránh dồn quá nhiều cuộc gọi vào tháng 5.
+          \item Dùng \textbf{Balanced} (hoặc hạ ngưỡng $c$) khi mục tiêu là không bỏ sót khách tiềm năng.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Tổng kết đóng góp của Phần 9}
+        \footnotesize\begin{itemize}\setlength\itemsep{0.4em}
+          \item Xử lý hạng $\mathbf{Z}$, VIF $64.5\to1.66$ \& giải mã đảo dấu CV8.
+          \item Bổ sung \textbf{MLE, Wald/LRT, 5-fold CV, PR-AUC, Hiệu chuẩn}.
+          \item Không overfitting: APER $\approx \hat{E}(\text{AER})$ (lệch $\le 0.31\%$).
+          \item Mở rộng (Mục 11.8): CART, Random Forest, NN.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 16. TÀI LIỆU THAM KHẢO & CẢM ƠN
+\begin{frame}{Tài liệu tham khảo}
+  \small\begin{enumerate}\setlength\itemsep{0.48em}
+    \item R. A. Johnson \& D. W. Wichern. \textit{Applied Multivariate Statistical Analysis}, 6th ed. Pearson, 2007. Chương 11 (Mục 11.2, 11.4, 11.7 \& 11.8).
+    \item S. Moro, P. Cortez \& P. Rita. \textit{Decision Support Systems}, 62:22--31, 2014. (UCI Bank Marketing).
+    \item D. W. Hosmer, S. Lemeshow \& R. X. Sturdivant. \textit{Applied Logistic Regression}, 3rd ed. Wiley, 2013.
+    \item T. Fawcett. An introduction to ROC analysis. \textit{Pattern Recognition Letters}, 27(8):861--874, 2006.
+    \item Slide tổng hợp Nhóm 7 (Mục 1--8) \& Slide CV8 (Đặng Nhật Trọng), Khoa Toán - Tin, ĐH Bách khoa Hà Nội, 26/12/2026.
+  \end{enumerate}
