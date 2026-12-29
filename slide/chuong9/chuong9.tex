@@ -9,22 +9,22 @@
 \subsection{Kiểm tra kiến trúc MLE}
 \begin{frame}{10.1. Xử lý kỹ thuật để chạy MLE thuần}
   \begin{itemize}\setlength\itemsep{0.36em}\small
-    \item \textbf{Đầu vào từ CV8 (tr. 6, 10/16):} \textbf{41,176} mẫu sau bỏ 12 trùng (loại \texttt{duration}); $\pi_1$ ($Y=1$): 4,639 (\textbf{11.27\%}); chia 80/20 có phân tầng (Train 32,940 $\mid$ Test 8,236).
-    \item \textbf{3 điều chỉnh cần thiết so với pipeline 57 biến của CV8 (tr. 11/16):}
+    \item \textbf{Đầu vào từ Chương 9:} \textbf{41,176} mẫu sau bỏ 12 trùng (loại \texttt{duration}); $\pi_1$ ($Y=1$): 4,639 (\textbf{11.27\%}); chia 80/20 có phân tầng (Train 32,940 $\mid$ Test 8,236).
+    \item \textbf{3 điều chỉnh cần thiết so với pipeline 57 biến:}
       \begin{enumerate}\setlength\itemsep{0.25em}
         \item \textbf{Sửa hạng $\mathbf{Z}$:} bỏ mức tham chiếu (\textit{dummy trap}) \& gộp \texttt{housing\_unknown} $\equiv$ \texttt{loan\_unknown} (trùng khít 990 dòng, SVD kiểm chứng $\Rightarrow$ $\text{rank}=52$).
         \item \textbf{Biến \texttt{default} \& \texttt{pdays}:} giữ \texttt{default=unknown} (5.15\% $\ll$ 12.88\% ở \texttt{no}); gộp 3 dòng \texttt{yes} ($Y=0$, \textit{tách biệt hoàn toàn} -- Mục 8.3 tr. 122); giữ \texttt{contacted\_before} (63.8\% vs 9.3\%) thay vì gán giả median cho 96.3\% \texttt{pdays=999}.
-        \item \textbf{Đối chứng trực tiếp:} so sánh bộ sạch \textbf{33 biến} với kết quả nền \textbf{57 biến} của CV8.
+        \item \textbf{Đối chứng trực tiếp:} so sánh bộ sạch \textbf{33 biến} với kết quả nền \textbf{57 biến}.
       \end{enumerate}
   \end{itemize}
   \vspace{0.25em}
   \begin{table}\centering\footnotesize
     \begin{tabular}{lcc}
       \toprule
-      \textbf{Cấu hình CV8 (57 biến, L2 $C=1.0$)} & \textbf{Accuracy / Recall / $F_1$} & \textbf{Test ROC-AUC} \\
+      \textbf{Cấu hình (57 biến, L2 $C=1.0$)} & \textbf{Accuracy / Recall / $F_1$} & \textbf{Test ROC-AUC} \\
       \midrule
-      CV8 Mặc định (tr. 13/16) & 89.89\% / 21.23\% / 32.11\% & 0.7997 \\
-      CV8 Balanced (tr. 13/16) & 83.10\% / 64.44\% / 46.21\% & 0.7993 \\
+      Mặc định (tr. 13/16) & 89.89\% / 21.23\% / 32.11\% & 0.7997 \\
+      Balanced (tr. 13/16) & 83.10\% / 64.44\% / 46.21\% & 0.7993 \\
       \bottomrule
     \end{tabular}
   \end{table}
@@ -94,7 +94,7 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
 \end{frame}
 
 % SO SÁNH & LỰA CHỌN MÔ HÌNH
-\begin{frame}{10.2. So sánh \& Lựa chọn giữa 2 mô hình (so với mốc CV8)}
+\begin{frame}{10.2. So sánh \& Lựa chọn giữa 2 mô hình}
   \begin{table}\centering\footnotesize
     \begin{tabular}{lccc}
       \toprule
@@ -109,7 +109,7 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
       \bottomrule
     \end{tabular}
   \end{table}
-  \centering\scriptsize *Số của bản CV8 Balanced (tr. 13/16).
+  \centering\scriptsize *Số của bản Chương 9 Balanced.
   \vspace{0.4em}
   \begin{block}{Kết luận lựa chọn mô hình}
     \footnotesize
@@ -121,7 +121,7 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
 \end{frame}
 
 % BẢNG ƯỚC LƯỢNG MLE
-\begin{frame}{10.2. Bảng ước lượng hệ số MLE (theo Mục 8.6 / SAS Panel 11.2)}
+\begin{frame}{10.2. Bảng ước lượng hệ số MLE}
   \begin{table}\centering\footnotesize
     \begin{tabular}{lrrrrrc}
       \toprule
@@ -161,7 +161,7 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
   \centering
   \includegraphics[width=0.72\textwidth,height=0.44\textheight,keepaspectratio]{chuong9/figures/fig_simple_aper_cv.png}\par
   \vspace{0.15em}
-  \footnotesize Chênh lệch APER vs $\hat{E}(\text{AER})$ chỉ $\le 0.31\%$ $\Rightarrow$ \textbf{không bị overfitting} (khớp nhận xét \textbf{Mục 5.2, tr. 65}).
+  \footnotesize Chênh lệch APER vs $\hat{E}(\text{AER})$ chỉ $\le 0.31\%$ $\Rightarrow$ \textbf{không bị overfitting}.
 \end{frame}
 
 % ĐÁNH GIÁ (2/2) — ROC & PR
@@ -170,8 +170,8 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
   \includegraphics[width=0.98\textwidth,height=0.56\textheight,keepaspectratio]{chuong9/figures/fig_simple_roc_pr.png}
   \vspace{0.3em}
   \begin{itemize}\small
-    \item \textbf{ROC-AUC $\approx 0.80$:} khớp mốc CV8 ($0.7997 / 0.7993$), mức \textit{rất tốt} (thang Hosmer \& Lemeshow, \textbf{Mục 8.7 tr. 134}).
-    \item \textbf{PR-AUC $\approx 0.45$:} chỉ số CV8 chưa có --- đạt gấp \textbf{4 lần} ngẫu nhiên ($0.113$) trên dữ liệu mất cân bằng.
+    \item \textbf{ROC-AUC $\approx 0.80$:} khớp mốc ($0.7997 / 0.7993$), mức \textit{rất tốt} (thang Hosmer \& Lemeshow.
+    \item \textbf{PR-AUC $\approx 0.45$:} chỉ số chưa có --- đạt gấp \textbf{4 lần} ngẫu nhiên ($0.113$) trên dữ liệu mất cân bằng.
   \end{itemize}
 \end{frame}
 
@@ -213,7 +213,7 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
     \end{column}
   \end{columns}
   \vspace{0.75em}
-  \begin{block}{Nhận xét (bố cục Mục 8.5 tr. 128; so với CV8 tr. 14/16 đang xếp Thực tế 0 trước)}
+  \begin{block}{Nhận xét}
     \footnotesize Tương đồng sát với CV8: Mặc định bỏ sót \textbf{733/928 khách (79\%)} (CV8: 731); Balanced bắt đúng \textbf{600/928 khách (64.7\%)} (CV8: 598) nhưng tăng báo nhầm lên 1,104 FP.
   \end{block}
 \end{frame}
@@ -278,11 +278,11 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
       \bottomrule
     \end{tabular}
   \end{table}
-  \scriptsize\color{hustred}Trả lời câu hỏi bỏ ngỏ ở CV8 (tr. 16/16): \texttt{cons.price.idx} đổi dấu sang dương ($+1.13$ ở CV8 / $+1.26$ ở M1) do VIF 31--64; sau khi loại \texttt{emp.var.rate} \& \texttt{euribor3m}, mọi hệ số đều đồng nhất dấu với $r$!
+  \scriptsize\color{hustred}\texttt{cons.price.idx} đổi dấu sang dương ($+1.13$ ở CV8 / $+1.26$ ở M1) do VIF 31--64; sau khi loại \texttt{emp.var.rate} \& \texttt{euribor3m}, mọi hệ số đều đồng nhất dấu với $r$!
 \end{frame}
 \subsection{Đề xuất}
 % ĐỀ XUẤT & TỔNG KẾT
-\begin{frame}{10.5. Đề xuất hành động \& Tổng kết Phần 10}
+\begin{frame}{10.5. Đề xuất hành động \& Tổng kết}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
       \begin{block}{Đề xuất cho ngân hàng}
@@ -295,7 +295,7 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
       \end{block}
     \end{column}
     \begin{column}{0.49\textwidth}
-      \begin{block}{Tổng kết đóng góp của Phần 10}
+      \begin{block}{Tổng kết}
         \footnotesize\begin{itemize}\setlength\itemsep{0.4em}
           \item Xử lý hạng $\mathbf{Z}$, VIF $64.5\to1.66$ \& giải mã đảo dấu CV8.
           \item Bổ sung \textbf{MLE, Wald/LRT, 5-fold CV, PR-AUC, Hiệu chuẩn}.
