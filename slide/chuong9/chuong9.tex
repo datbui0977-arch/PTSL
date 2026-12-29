@@ -1,20 +1,13 @@
+% !TEX root = ../main.tex
 %% =====================================================================
 %%  CHƯƠNG 9 — Công việc 9: Kết quả huấn luyện Logistic Regression trên Python, đánh giá và phân tích biến
-%%  (Để trống — thành viên phụ trách điền nội dung vào đây)
-%%
-%%  Gợi ý cấu trúc (bỏ dấu % để dùng):
-%% \section{Tên phần 10} (không ghi số, tự đánh số)
-%% \subsection{Tên mục}
-%% \begin{frame}{10.1. Tiêu đề slide}
-%%   Nội dung ...
-%% \end{frame}
-%%
-%%  Hình ảnh của chương đặt trong thư mục chuong9/ và gọi bằng
-%%  \includegraphics{chuong9/ten_hinh.png}
+%%  File này được \input từ main.tex. Hình ảnh đặt trong thư mục chuong9/figures/
 %% =====================================================================
+\colorlet{hustlight}{hustmain!8!white}   % màu nền dòng xen kẽ trong bảng
+
 \section{Huấn luyện hồi quy Logistic và đánh giá}
 \subsection{Kiểm tra kiến trúc MLE}
-\begin{frame}{9.1. Xử lý kỹ thuật để chạy MLE thuần}
+\begin{frame}{10.1. Xử lý kỹ thuật để chạy MLE thuần}
   \begin{itemize}\setlength\itemsep{0.36em}\small
     \item \textbf{Đầu vào từ CV8 (tr. 6, 10/16):} \textbf{41,176} mẫu sau bỏ 12 trùng (loại \texttt{duration}); $\pi_1$ ($Y=1$): 4,639 (\textbf{11.27\%}); chia 80/20 có phân tầng (Train 32,940 $\mid$ Test 8,236).
     \item \textbf{3 điều chỉnh cần thiết so với pipeline 57 biến của CV8 (tr. 11/16):}
@@ -37,10 +30,10 @@
   \end{table}
 \end{frame}
 
-% 4. 9.1 VIF
-\begin{frame}{9.1. Kiểm tra đa cộng tuyến (VIF) \& Bộ biến sạch}
+% VIF
+\begin{frame}{10.1. Kiểm tra đa cộng tuyến (VIF) \& Bộ biến sạch}
   \centering
-  \includegraphics[width=0.92\textwidth,height=0.58\textheight,keepaspectratio]{fig2_vif_comparison.png}
+  \includegraphics[width=0.92\textwidth,height=0.58\textheight,keepaspectratio]{chuong9/figures/fig2_vif_comparison.png}
   \vspace{0.35em}
   \begin{itemize}\small
     \item CV8 đã chỉ ra 3 biến vĩ mô tương quan $0.91\text{--}0.97$ (tr. 9/16) $\Rightarrow$ Max VIF vọt lên \textbf{64.46} (\texttt{euribor3m}).
@@ -48,12 +41,13 @@
   \end{itemize}
 \end{frame}
 
-% 5. 9.2 QUY TRÌNH HUẤN LUYỆN (4 BƯỚC)
-\begin{frame}{9.2. Quy trình huấn luyện (4 bước)}
+\subsection{Lựa chọn mô hình và quy trình huấn luyện}
+% QUY TRÌNH HUẤN LUYỆN (4 BƯỚC)
+\begin{frame}{10.2. Quy trình huấn luyện (4 bước)}
   \vspace{0.6em}
   \centering
   \begin{tikzpicture}[
-    box/.style={draw=hustnavy, fill=hustgray, rounded corners=4pt, thick,
+    box/.style={draw=hustnavy, fill=hustlight, rounded corners=4pt, thick,
       text width=2.95cm, minimum height=2.2cm, align=center, font=\footnotesize, inner sep=5pt},
     arr/.style={->, >={Stealth[length=7pt,width=5pt]}, ultra thick, color=hustred}
   ]
@@ -73,9 +67,9 @@
   \end{block}
 \end{frame}
 
-% 6. 9.2 CODE PYTHON
-\begin{frame}[fragile]{9.2. Cài đặt Python (\texttt{statsmodels} \& \texttt{scikit-learn})}
-\begin{lstlisting}
+% CODE PYTHON
+\begin{frame}[fragile]{10.2. Cài đặt Python (\texttt{statsmodels} \& \texttt{scikit-learn})}
+\begin{lstlisting}[style=hustcode, language=Python, aboveskip=0pt, belowskip=2pt, basicstyle=\ttfamily\fontsize{6.2}{7.2}\selectfont, breaklines=true]
 import statsmodels.api as sm
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split, StratifiedKFold, cross_val_predict
@@ -95,12 +89,12 @@ m_bal = LogisticRegression(C=1.0, class_weight="balanced", max_iter=1000).fit(X_
 skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X_raw, y, cv=skf, method="predict_proba")[:, 1]
 \end{lstlisting}
-\footnotesize \textit{Kiểm chứng Mục 8.3 (tr. 123):} IRLS/Newton--Raphson hội tụ sau \textbf{7 vòng lặp} (4--8 vòng); LR toàn cục $= 4,853.5$ ($p<0.0001$).
+\vspace{-0.3em}
+\scriptsize \textit{Kiểm chứng Mục 8.3 (tr. 123):} IRLS/Newton--Raphson hội tụ sau \textbf{7 vòng lặp} (4--8 vòng); LR toàn cục $= 4,853.5$ ($p<0.0001$).
 \end{frame}
 
-% 7. 9.2 SO SÁNH & LỰA CHỌN MÔ HÌNH
-\subsection{Lựa chọn mô hình và quy trình huấn luyện}
-\begin{frame}{9.2. So sánh \& Lựa chọn giữa 2 mô hình (so với mốc CV8)}
+% SO SÁNH & LỰA CHỌN MÔ HÌNH
+\begin{frame}{10.2. So sánh \& Lựa chọn giữa 2 mô hình (so với mốc CV8)}
   \begin{table}\centering\footnotesize
     \begin{tabular}{lccc}
       \toprule
@@ -126,8 +120,8 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
   \end{block}
 \end{frame}
 
-% 8. 9.2 BẢNG ƯỚC LƯỢNG MLE
-\begin{frame}{9.2. Bảng ước lượng hệ số MLE (theo Mục 8.6 / SAS Panel 11.2)}
+% BẢNG ƯỚC LƯỢNG MLE
+\begin{frame}{10.2. Bảng ước lượng hệ số MLE (theo Mục 8.6 / SAS Panel 11.2)}
   \begin{table}\centering\footnotesize
     \begin{tabular}{lrrrrrc}
       \toprule
@@ -151,8 +145,8 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
   \centering\scriptsize *Biến số đã chuẩn hóa Z-score (theo $+1$ SD). Mức tham chiếu: \texttt{job=admin.}, \texttt{default=no}, \texttt{contact=cellular}, \texttt{month=may}, \texttt{poutcome=nonexistent}.
 \end{frame}
 \subsection{Đánh giá mô hình}
-% 9. 9.3 ĐÁNH GIÁ (1/2) — APER vs CV5
-\begin{frame}{9.3. Đánh giá mô hình (1/2): APER vs $\hat{E}(\text{AER})$ (5-fold CV)}
+% ĐÁNH GIÁ (1/2) — APER vs CV5
+\begin{frame}{10.3. Đánh giá mô hình (1/2): APER vs $\hat{E}(\text{AER})$ (5-fold CV)}
   \begin{table}\centering\footnotesize
     \begin{tabular}{lccccc}
       \toprule
@@ -165,15 +159,15 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
   \end{table}
   \vspace{0.25em}
   \centering
-  \includegraphics[width=0.72\textwidth,height=0.47\textheight,keepaspectratio]{fig_simple_aper_cv.png}
+  \includegraphics[width=0.72\textwidth,height=0.44\textheight,keepaspectratio]{chuong9/figures/fig_simple_aper_cv.png}\par
   \vspace{0.15em}
   \footnotesize Chênh lệch APER vs $\hat{E}(\text{AER})$ chỉ $\le 0.31\%$ $\Rightarrow$ \textbf{không bị overfitting} (khớp nhận xét \textbf{Mục 5.2, tr. 65}).
 \end{frame}
 
-% 10. 9.3 ĐÁNH GIÁ (2/2) — ROC & PR
-\begin{frame}{9.3. Đánh giá mô hình (2/2): Đường cong ROC \& Precision--Recall}
+% ĐÁNH GIÁ (2/2) — ROC & PR
+\begin{frame}{10.3. Đánh giá mô hình (2/2): Đường cong ROC \& Precision--Recall}
   \centering
-  \includegraphics[width=0.98\textwidth,height=0.68\textheight,keepaspectratio]{fig_simple_roc_pr.png}
+  \includegraphics[width=0.98\textwidth,height=0.56\textheight,keepaspectratio]{chuong9/figures/fig_simple_roc_pr.png}
   \vspace{0.3em}
   \begin{itemize}\small
     \item \textbf{ROC-AUC $\approx 0.80$:} khớp mốc CV8 ($0.7997 / 0.7993$), mức \textit{rất tốt} (thang Hosmer \& Lemeshow, \textbf{Mục 8.7 tr. 134}).
@@ -181,8 +175,8 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
   \end{itemize}
 \end{frame}
 
-% 11. 9.3 MA TRẬN NHẦM LẪN (BẢNG THƯỜNG, BỐ CỤC MỤC 8.5 TR. 128!)
-\begin{frame}{9.3. Ma trận nhầm lẫn trên tập Test ($n = 8{,}236$, $c = 0.50$)}
+% MA TRẬN NHẦM LẪN (BẢNG THƯỜNG, BỐ CỤC MỤC 8.5 TR. 128!)
+\begin{frame}{10.3. Ma trận nhầm lẫn trên tập Test ($n = 8{,}236$, $c = 0.50$)}
   \vspace{0.25em}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
@@ -224,11 +218,11 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
   \end{block}
 \end{frame}
 \subsection{Hiệu chuẩn, mức độ ảnh hưởng các biến}
-% 12. 9.4 HIỆU CHUẨN & CHẨN ĐOÁN
-\begin{frame}{9.4. Độ hiệu chuẩn xác suất \& Chẩn đoán mô hình}
+% HIỆU CHUẨN & CHẨN ĐOÁN
+\begin{frame}{10.4. Độ hiệu chuẩn xác suất \& Chẩn đoán mô hình}
   \begin{columns}[c,onlytextwidth]
     \begin{column}{0.54\textwidth}
-      \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{fig8_calibration_plot.png}
+      \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{chuong9/figures/fig8_calibration_plot.png}
     \end{column}
     \begin{column}{0.44\textwidth}
       \begin{block}{Hiệu chuẩn (Test, HL 10 nhóm --- Mục 8.8)}
@@ -248,11 +242,11 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
   \end{columns}
 \end{frame}
 
-% 13. 9.4 FOREST PLOT ODDS RATIO
-\begin{frame}{9.4. Mức độ ảnh hưởng các biến --- Odds Ratio ($e^{\hat{\beta}}$, KTC 95\%)}
+% FOREST PLOT ODDS RATIO
+\begin{frame}{10.4. Mức độ ảnh hưởng các biến --- Odds Ratio ($e^{\hat{\beta}}$, KTC 95\%)}
   \begin{columns}[c,onlytextwidth]
     \begin{column}{0.65\textwidth}
-      \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{fig9_forest_odds_ratios.png}
+      \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{chuong9/figures/fig9_forest_odds_ratios.png}
     \end{column}
     \begin{column}{0.33\textwidth}
       \begin{itemize}\footnotesize\setlength\itemsep{0.5em}
@@ -266,10 +260,10 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
   \end{columns}
 \end{frame}
 
-% 14. 9.4 GIẢI MÃ ĐẢO DẤU Ở CV8 TR. 16/16!
-\begin{frame}{9.4. Giải thích hiện tượng đảo dấu biến vĩ mô}
+% GIẢI MÃ ĐẢO DẤU Ở CV8 TR. 16/16!
+\begin{frame}{10.4. Giải thích hiện tượng đảo dấu biến vĩ mô}
   \centering
-  \includegraphics[width=0.88\textwidth,height=0.45\textheight,keepaspectratio]{fig10_macro_sign_reversal.png}
+  \includegraphics[width=0.88\textwidth,height=0.40\textheight,keepaspectratio]{chuong9/figures/fig10_macro_sign_reversal.png}
   \vspace{0.2em}
   \begin{table}\centering\scriptsize
     \begin{tabular}{lcccccc}
@@ -284,11 +278,11 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
       \bottomrule
     \end{tabular}
   \end{table}
-  \footnotesize\color{hustred}Trả lời câu hỏi bỏ ngỏ ở CV8 (tr. 16/16): \texttt{cons.price.idx} đổi dấu sang dương ($+1.13$ ở CV8 / $+1.26$ ở M1) do VIF 31--64; sau khi loại \texttt{emp.var.rate} \& \texttt{euribor3m}, mọi hệ số đều đồng nhất dấu với $r$!
+  \scriptsize\color{hustred}Trả lời câu hỏi bỏ ngỏ ở CV8 (tr. 16/16): \texttt{cons.price.idx} đổi dấu sang dương ($+1.13$ ở CV8 / $+1.26$ ở M1) do VIF 31--64; sau khi loại \texttt{emp.var.rate} \& \texttt{euribor3m}, mọi hệ số đều đồng nhất dấu với $r$!
 \end{frame}
 \subsection{Đề xuất}
-% 15. ĐỀ XUẤT & TỔNG KẾT
-\begin{frame}{Đề xuất hành động \& Tổng kết Phần 9}
+% ĐỀ XUẤT & TỔNG KẾT
+\begin{frame}{10.5. Đề xuất hành động \& Tổng kết Phần 10}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
       \begin{block}{Đề xuất cho ngân hàng}
@@ -301,7 +295,7 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
       \end{block}
     \end{column}
     \begin{column}{0.49\textwidth}
-      \begin{block}{Tổng kết đóng góp của Phần 9}
+      \begin{block}{Tổng kết đóng góp của Phần 10}
         \footnotesize\begin{itemize}\setlength\itemsep{0.4em}
           \item Xử lý hạng $\mathbf{Z}$, VIF $64.5\to1.66$ \& giải mã đảo dấu CV8.
           \item Bổ sung \textbf{MLE, Wald/LRT, 5-fold CV, PR-AUC, Hiệu chuẩn}.
@@ -313,7 +307,7 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
   \end{columns}
 \end{frame}
 
-% 16. TÀI LIỆU THAM KHẢO & CẢM ƠN
+% TÀI LIỆU THAM KHẢO & CẢM ƠN
 \begin{frame}{Tài liệu tham khảo}
   \small\begin{enumerate}\setlength\itemsep{0.48em}
     \item R. A. Johnson \& D. W. Wichern. \textit{Applied Multivariate Statistical Analysis}, 6th ed. Pearson, 2007. Chương 11 (Mục 11.2, 11.4, 11.7 \& 11.8).
@@ -322,3 +316,4 @@ p_cv = cross_val_predict(Pipeline([("sc", StandardScaler()), ("clf", m_bal)]), X
     \item T. Fawcett. An introduction to ROC analysis. \textit{Pattern Recognition Letters}, 27(8):861--874, 2006.
     \item Slide tổng hợp Nhóm 7 (Mục 1--8) \& Slide CV8 (Đặng Nhật Trọng), Khoa Toán - Tin, ĐH Bách khoa Hà Nội, 26/12/2026.
   \end{enumerate}
+\end{frame}
