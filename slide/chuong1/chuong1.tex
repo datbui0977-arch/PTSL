@@ -13,8 +13,8 @@
 %%  \includegraphics{chuong1/ten_hinh.png}
 %% =====================================================================
 
-\section{11.1 Giới thiệu}
-\begin{frame}{11.1: Giới thiệu}
+\section{Giới thiệu}
+\begin{frame}{1. Giới thiệu}
   Phân biệt (\textit{discrimination}) và phân loại (\textit{classification}) là các kỹ thuật phân tích đa biến liên quan đến việc \textit{tách biệt} các tập đối tượng (hoặc quan sát) khác nhau và \textit{phân bổ} các đối tượng (quan sát) mới vào những nhóm đã được xác định trước. Các mục tiêu trực tiếp của phân biệt và phân loại tương ứng như sau:
 \vspace{0.2cm}
   \begin{itemize}
@@ -26,8 +26,9 @@ Tuy nhiên trong thực tế, mục tiêu 1 và mục tiêu 2 thường xuyên g
 \end{frame}
 
 
-\section{11.2 Phân loại hai tổng thể}
-\begin{frame}{a. Trực quan hóa quy tắc phân loại }{Thiết lập bài toán}
+\section{Phân loại hai tổng thể}
+\subsection{Trực quan hóa quy tắc phân loại}
+\begin{frame}{2.1. Trực quan hóa quy tắc phân loại}{Thiết lập bài toán}
   Giả sử một tổng thể được phân hoạch thành hai lớp là $\pi_1$ và $\pi_2$.
 \begin{itemize}
     \item $X' = (X_1, X_2, X_3, \dots, X_p)$ là vector đo $p$ chiều xác định trên các đối tượng của tổng thể.
@@ -48,7 +49,7 @@ x' = [x_1(\text{học vấn}),\, x_2(\text{thu nhập}),\, x_3(\text{quy mô gia
 \end{frame}
 
 
-\begin{frame}{a. Trực quan hóa quy tắc phân loại }{Thiết lập bài toán}
+\begin{frame}{2.1. Trực quan hóa quy tắc phân loại}{Thiết lập bài toán}
  Các quy tắc phân bổ hoặc phân lớp thường được phát triển từ các mẫu ``học'' (learning samples).
 
 Về bản chất, tập hợp tất cả các kết quả mẫu có thể xảy ra được chia thành hai miền, $R_1$ và $R_2$:
@@ -61,7 +62,7 @@ $\rightarrow$ \textbf{Mục tiêu:} Tìm vùng phân cách tối ưu để giả
 \end{frame}
 
 
-\begin{frame}{a. Trực quan hóa quy tắc phân loại }{Khó khăn trong phân loại}
+\begin{frame}{2.1. Trực quan hóa quy tắc phân loại}{Khó khăn trong phân loại}
  \begin{itemize}
     \item Kiến thức không đầy đủ về hiệu suất tương lai.
     
@@ -77,22 +78,24 @@ $\rightarrow$ \textbf{Mục tiêu:} Tìm vùng phân cách tối ưu để giả
 $\rightarrow$ Có thể thấy rõ rằng các quy tắc phân loại thường không thể cung cấp một phương pháp gán (đối tượng) hoàn toàn không có sai số do có thể không có sự phân biệt rõ ràng giữa các đặc trưng đo được của các tổng thể, nghĩa là các nhóm có thể chồng lấn lên nhau.
 \end{frame}
 
-\begin{frame}{a. Trực quan hóa quy tắc phân loại }{Ví dụ 11.1}
+\begin{frame}{2.1. Trực quan hóa quy tắc phân loại}{Ví dụ 11.1}
+\small
  Một nhà sản xuất máy cắt cỏ muốn xác định khách hàng tiềm năng cho chiến dịch bán hàng chuyên sâu. Phân loại các hộ gia đình thành:
 \begin{itemize}
+    \setlength{\itemsep}{0pt}
     \item $\pi_1$: Chủ sở hữu máy cắt cỏ
     \item $\pi_2$: Không sở hữu máy cắt cỏ
 \end{itemize}
 \centering
   % Thu nhỏ cỡ chữ và khoảng cách bảng
   \scriptsize % hoặc \scriptsize nếu muốn to hơn chút
-  \setlength{\tabcolsep}{2pt} % Giảm khoảng cách ngang
-  \renewcommand{\arraystretch}{0.9} % Giảm khoảng cách dọc
+  \setlength{\tabcolsep}{8pt}
+  \renewcommand{\arraystretch}{1}\setlength{\extrarowheight}{1.2pt}
   \begin{tabular}{|c|c|c|c|}
   \hline
-  \multicolumn{2}{|c|}{$\pi_1$: Chủ sở hữu (n1 = 12)} & \multicolumn{2}{c|}{$\pi_2$: Không sở hữu (n2 = 12)} \\
+  \multicolumn{2}{|c|}{$\pi_1$: Chủ sở hữu ($n_1 = 12$)} & \multicolumn{2}{c|}{$\pi_2$: Không sở hữu ($n_2 = 12$)} \\
   \hline
-  \(x_1\) (Thu nhập, \$1000) & \makecell{\(x_2\) (Diện tích lô, 1000\\ft\textsuperscript{2})} & \(x_1\) (Thu nhập, \$1000) & \makecell{\(x_2\) (Diện tích lô, 1000\\ft\textsuperscript{2})} \\
+  \(x_1\) (Thu nhập, \$1000) & \(x_2\) (Diện tích lô, 1000 ft\textsuperscript{2}) & \(x_1\) (Thu nhập, \$1000) & \(x_2\) (Diện tích lô, 1000 ft\textsuperscript{2}) \\
   \hline
   90.0  & 18.4 & 105.0 & 19.6 \\
   115.5 & 16.8 & 82.8  & 20.8 \\
@@ -110,7 +113,7 @@ $\rightarrow$ Có thể thấy rõ rằng các quy tắc phân loại thường 
   \end{tabular}
 \end{frame}
 
-\begin{frame}{a. Trực quan hóa quy tắc phân loại}
+\begin{frame}{2.1. Trực quan hóa quy tắc phân loại}
   \begin{columns}[c, totalwidth=\textwidth]
     \begin{column}{0.56\textwidth}
       \centering
@@ -127,12 +130,12 @@ $\rightarrow$ Có thể thấy rõ rằng các quy tắc phân loại thường 
 
           % Vạch chia và số trục x1: X = (x1 - 54) / 10
           \foreach \x/\lbl in {0.6/60, 3.6/90, 6.6/120, 9.6/150} {
-            \draw (\x, 0) -- (\x, 0.15) node[below=4pt] {\small $\lbl$};
+            \draw (\x, 0) -- (\x, 0.15); \node[below=3pt] at (\x, 0) {\small $\lbl$};
           }
 
           % Vạch chia và số trục x2: Y = (x2 - 4) / 3.2
           \foreach \y/\lbl in {1.25/8, 3.75/16, 6.25/24} {
-            \draw (0, \y) -- (0.15, \y) node[left=4pt] {\small $\lbl$};
+            \draw (0, \y) -- (0.15, \y); \node[left=3pt] at (0, \y) {\small $\lbl$};
           }
 
           % Đường phân chia tuyến tính (R1 / R2)
@@ -174,7 +177,7 @@ $\rightarrow$ Có thể thấy rõ rằng các quy tắc phân loại thường 
 
 
 
-\begin{frame}{a. Trực quan hóa quy tắc phân loại }
+\begin{frame}{2.1. Trực quan hóa quy tắc phân loại}
  Một quy tắc phân lớp tốt sẽ giúp cho xác suất của việc phân lớp sai sẽ rất nhỏ. Ngoài các đặc điểm quan sát, ta có thể bổ sung thêm một số đặc điểm mà quy tắc phân lớp tối ưu nên có:
  \vspace{0.5cm}
 \begin{itemize}
@@ -183,7 +186,7 @@ $\rightarrow$ Có thể thấy rõ rằng các quy tắc phân loại thường 
 \end{itemize}
 \end{frame}
 
-\begin{frame}{a. Trực quan hóa quy tắc phân loại}
+\begin{frame}{2.1. Trực quan hóa quy tắc phân loại}
   \begin{columns}[c, totalwidth=\textwidth]
     \begin{column}{0.62\textwidth}
       \centering
@@ -216,7 +219,7 @@ $\rightarrow$ Có thể thấy rõ rằng các quy tắc phân loại thường 
 
           % Nhãn
           \node[anchor=west] at (-4.3, 2.3) {$\Omega = R_1 \cup R_2$};
-          \node[fill=white, inner sep=1pt] at (3.2, 1.3) {$R_1$};
+          \node[fill=white, inner sep=3pt] at (3.2, 1.3) {$R_1$};
           \node at (-1.3, 0.45) {$R_2$};
         \end{tikzpicture}%
       }
@@ -235,7 +238,7 @@ $\rightarrow$ Có thể thấy rõ rằng các quy tắc phân loại thường 
 \end{frame}
 
 
-\begin{frame}{a. Trực quan hóa quy tắc phân loại }
+\begin{frame}{2.1. Trực quan hóa quy tắc phân loại}
  Xác suất có điều kiện $P(2 \mid 1)$ của việc phân loại một đối tượng là $\pi_2$ trong khi thực tế nó thuộc $\pi_1$ là:
 \begin{equation*}
   P(2 \mid 1) = P(x \in R_2 \mid \pi_1) = \int_{R_2 = \Omega - R_1} f_1(x)\, dx \tag{11-1}
@@ -247,12 +250,12 @@ Tương tự, xác suất có điều kiện $P(1 \mid 2)$ của việc phân lo
 \end{equation*}
 \end{frame}
 
-\begin{frame}{a. Trực quan hóa quy tắc phân loại}{Xác suất phân loại tổng thể}
+\begin{frame}{2.1. Trực quan hóa quy tắc phân loại}{Xác suất phân loại tổng thể}
   \begin{columns}[c, totalwidth=\textwidth]
-    \begin{column}{0.46\textwidth}
+    \begin{column}{0.39\textwidth}
       \centering
       \resizebox{\linewidth}{!}{%
-        \begin{tikzpicture}[>=Stealth]
+        \begin{tikzpicture}[>=Stealth, x=0.75cm]
           % Đường cong f1(x)
           \def\fone{(-5.2,0) .. controls (-4.6,0.1) and (-4.2,1.5) .. (-3.6,1.75)
             .. controls (-2.8,1.8) and (-1.6,1.2) .. (2.4,0.05)}
@@ -310,28 +313,28 @@ Tương tự, xác suất có điều kiện $P(1 \mid 2)$ của việc phân lo
         \end{tikzpicture}%
       }
       \vspace{0.3em}
-      \hustcaption[Hình]{Xác suất phân loại sai với vùng phân loại giả định, \\trường hợp một chiều ($p = 1$)}\label{fig:demo}
+      \hustcaption[Hình]{Xác suất phân loại sai với vùng phân loại giả định, trường hợp một chiều ($p = 1$)}\label{fig:demo}
     \end{column}
 
-    \begin{column}{0.52\textwidth}
+    \begin{column}{0.60\textwidth}
       \small
       Gọi $p_1$ là xác suất tiên nghiệm của $\pi_1$, $p_2$ là xác suất tiên nghiệm của $\pi_2$, ta được: $p_1 + p_2 = 1$.
 
       \vspace{0.4em}
       Giả sử $P(\pi_1)$ là xác suất mà quan sát đến từ lớp $\pi_1$ và $P(\pi_2)$ là xác suất mà quan sát đến từ lớp $\pi_2$. Xác suất tổng thể của việc phân loại đúng hoặc sai được suy ra như sau:
-      \vspace{-0.2em}
+      \footnotesize
       \begin{align*}
         P(\text{phân loại đúng là } \pi_1) &= P(\mathbf{X} \in R_1 \mid \pi_1) P(\pi_1) = P(1 \mid 1) p_1 \\
-        P(\text{phân loại sai là } \pi_1)  &= P(\mathbf{X} \in R_1 \mid \pi_2) P(\pi_2) = P(1 \mid 2) p_2 \\
+        P(\text{phân loại sai là } \pi_1)  &= P(\mathbf{X} \in R_1 \mid \pi_2) P(\pi_2) = P(1 \mid 2) p_2 \tag{11-3} \\
         P(\text{phân loại đúng là } \pi_2) &= P(\mathbf{X} \in R_2 \mid \pi_2) P(\pi_2) = P(2 \mid 2) p_2 \\
-        P(\text{phân loại sai là } \pi_2)  &= P(\mathbf{X} \in R_2 \mid \pi_1) P(\pi_1) = P(2 \mid 1) p_1 \tag{11-3}
+        P(\text{phân loại sai là } \pi_2)  &= P(\mathbf{X} \in R_2 \mid \pi_1) P(\pi_1) = P(2 \mid 1) p_1
       \end{align*}
     \end{column}
   \end{columns}
 \end{frame}
 
 
-\begin{frame}{a. Trực quan hóa quy tắc phân loại }{Ma trận chi phí và ECM}
+\begin{frame}{2.1. Trực quan hóa quy tắc phân loại}{Ma trận chi phí và ECM}
 Chi phí phân loại sai được định nghĩa qua \textbf{ma trận chi phí}:
 \begin{equation*}
   \begin{array}{c|cc}
@@ -356,7 +359,8 @@ Chi phí kỳ vọng của phân loại sai được tính bằng cách nhân c�
 Một quy tắc phân loại hợp lý cần có giá trị ECM càng nhỏ, hoặc gần nhỏ nhất có thể. 
 \end{frame}
 
-\begin{frame}{b. Quy tắc phân loại}
+\subsection{Quy tắc phân loại}
+\begin{frame}{2.2. Quy tắc phân loại}
 \textbf{Định lý:} (Kết quả 11.1) Các miền $R_1$ và $R_2$ làm tối thiểu hóa $\mathrm{ECM}$ được xác định bởi các giá trị $\mathbf{x}$ thỏa mãn các bất đẳng thức sau:
 \begin{align*}
   R_1 &: \mathbf{x} \in \Omega : \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} \ge \frac{c(1 \mid 2)}{c(2 \mid 1)} \cdot \frac{p_2}{p_1},\tag{11-6} \\ 
@@ -364,7 +368,7 @@ Một quy tắc phân loại hợp lý cần có giá trị ECM càng nhỏ, ho�
 \end{align*}
 \end{frame}
 
-\begin{frame}{b. Quy tắc phân loại}
+\begin{frame}{2.2. Quy tắc phân loại}
 \textbf{Chứng minh}
 \vspace{0.3cm}
 
@@ -379,7 +383,7 @@ Vì $\int_{R_1} f_1 + \int_{R_2} f_1 = \int_{\Omega} f_1 = 1$, suy ra $\int_{R_2
 \end{equation*}
 \end{frame}
 
-\begin{frame}{b. Quy tắc phân loại}
+\begin{frame}{2.2. Quy tắc phân loại}
 $\mathrm{ECM}$ đạt giá trị nhỏ nhất khi $R_1$ gồm các $\mathbf{x}$ làm cho biểu thức trong tích phân nhỏ hơn hoặc bằng $0$:
 \begin{align*}
   c(1 \mid 2)\, p_2\, f_2(\mathbf{x}) - c(2 \mid 1)\, p_1\, f_1(\mathbf{x}) &\le 0 \\
@@ -395,7 +399,8 @@ $\mathrm{ECM}$ đạt giá trị nhỏ nhất khi $R_1$ gồm các $\mathbf{x}$ 
 \]
 \end{frame}
 
-\begin{frame}{b. Quy tắc phân loại}
+\begin{frame}{2.2. Quy tắc phân loại}
+\small
 \textbf{Các trường hợp đặc biệt của miền ECM}
 \begin{enumerate}
   \item $\dfrac{p_2}{p_1} = 1$:
@@ -420,11 +425,13 @@ $\mathrm{ECM}$ đạt giá trị nhỏ nhất khi $R_1$ gồm các $\mathbf{x}$ 
 
 
 % 4. Ví dụ chèn ảnh (đặt file trong thư mục assets/)
-\begin{frame}{b. Quy tắc phân loại}{Ví dụ}
+\begin{frame}{2.2. Quy tắc phân loại}{Ví dụ}
   \textbf{Ví dụ 11.2: Phân loại một đối tượng mới vào một trong hai tổng thể}
-\vspace{0.3cm}
+
+\vspace{0.15cm}
 Giả sử có hai hàm mật độ $f_1(\mathbf{x})$ và $f_2(\mathbf{x})$ lần lượt tương ứng với các tổng thể $\pi_1$ và $\pi_2$. Giả sử $c(2 \mid 1) = 5$, $c(1 \mid 2) = 10$ và $20\%$ các đối tượng thuộc $\pi_2$.
 
+\vspace{0.15cm}
 \textbf{Giải}
 \begin{itemize}
   \item Từ giả thiết ta có: $p_1 = 0{,}8,\; p_2 = 0{,}2$.
@@ -436,7 +443,7 @@ Giả sử có hai hàm mật độ $f_1(\mathbf{x})$ và $f_2(\mathbf{x})$ lầ
 \end{itemize}
 \end{frame}
 
-\begin{frame}{b. Quy tắc phân loại}
+\begin{frame}{2.2. Quy tắc phân loại}
   \begin{itemize}
   \item Giả sử hàm mật độ của đối tượng mới $\mathbf{x}_0$ có giá trị $f_1(\mathbf{x}_0) = 0{,}3$ và $f_2(\mathbf{x}_0) = 0{,}4$. Để phân lớp cho đối tượng $\mathbf{x}_0$, ta lập tỉ số:
   \[
@@ -450,7 +457,8 @@ Giả sử có hai hàm mật độ $f_1(\mathbf{x})$ và $f_2(\mathbf{x})$ lầ
 \end{itemize}
 \end{frame}
 
-\begin{frame}{b. Quy tắc phân loại}{Tổng xác suất phân loại sai (TPM)}
+\begin{frame}{2.2. Quy tắc phân loại}{Tổng xác suất phân loại sai (TPM)}
+  \small
   \textbf{Tổng xác suất phân loại sai (TPM)}
 \begin{equation*}
   \mathrm{TPM} = p_1 \int_{R_2} f_1(\mathbf{x})\, d\mathbf{x} + p_2 \int_{R_1} f_2(\mathbf{x})\, d\mathbf{x} \tag{11-8}
@@ -458,6 +466,7 @@ Giả sử có hai hàm mật độ $f_1(\mathbf{x})$ và $f_2(\mathbf{x})$ lầ
 
 \textit{TPM cực tiểu tương đương với ECM cực tiểu khi chi phí bằng nhau.}
 
+\medskip
 \textbf{Định lý Bayes}
 \begin{align*}
   P(\pi_1 \mid \mathbf{x}_0) &= \frac{p_1 f_1(\mathbf{x}_0)}{p_1 f_1(\mathbf{x}_0) + p_2 f_2(\mathbf{x}_0)}, \tag{11-9} \\

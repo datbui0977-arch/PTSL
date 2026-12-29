@@ -21,11 +21,12 @@
 \colorlet{nhomA}{hustnavy}\colorlet{nhomB}{hustcrimson}
 }
 
-\section{11.3 Phân loại hai tổng thể chuẩn}
+\section{Phân loại hai tổng thể chuẩn}
 \begingroup
 \KyHieuPhanHung
 
-\begin{frame}{a. Trường hợp $\bS_1=\bS_2=\bS$}{Giả thiết}
+\subsection{Trường hợp $\Sigma_1=\Sigma_2=\Sigma$}
+\begin{frame}{3.1. Trường hợp $\bS_1=\bS_2=\bS$}{Giả thiết}
 \begin{columns}[c]
   \begin{column}{0.40\textwidth}
     \centering
@@ -38,7 +39,7 @@
         \fill[nhomB] (1,1) circle (2.2pt) node[left,font=\small]{$\bmu_2$};
         \fill[nhomA] (3,2) circle (2.2pt) node[right,font=\small]{$\bmu_1$};
       \end{tikzpicture}
-    \hustcaption[Hình][4]{Hai mật độ chuẩn có chung $\bS$}
+    \hustcaption[Hình][2]{Hai mật độ chuẩn có chung $\bS$}
   \end{column}
   \begin{column}{0.58\textwidth}
     Giả sử mật độ của $\vX\T=[X_1,\dots,X_p]$ trên $\pi_1$ và $\pi_2$ là chuẩn $p$ chiều, với $i=1,2$:
@@ -54,7 +55,7 @@
 \end{columns}
 \end{frame}
 
-\begin{frame}{a. Trường hợp $\bS_1=\bS_2=\bS$}{Miền phân loại}
+\begin{frame}{3.1. Trường hợp $\bS_1=\bS_2=\bS$}{Miền phân loại}
 Thay (11-10) vào quy tắc ECM tối thiểu. Hằng số $(2\pi)^{p/2}|\bS|^{1/2}$ ở $f_1$ và $f_2$ giống nhau nên triệt tiêu:
 \begin{align*}
   R_1:\ \exp\Big[-\tfrac12(\vx-\bmu_1)\T\bS\inv(\vx-\bmu_1)+\tfrac12(\vx-\bmu_2)\T\bS\inv(\vx-\bmu_2)\Big]&\ge\chiphi\\
@@ -66,7 +67,7 @@ Thay (11-10) vào quy tắc ECM tối thiểu. Hằng số $(2\pi)^{p/2}|\bS|^{1
 $\rightarrow$ Lấy $\ln$ hai vế để đưa quy tắc về dạng đơn giản hơn.
 \end{frame}
 
-\begin{frame}{a. Trường hợp $\bS_1=\bS_2=\bS$}{Quy tắc phân loại}
+\begin{frame}{3.1. Trường hợp $\bS_1=\bS_2=\bS$}{Quy tắc phân loại}
 \textbf{Định lý:} Với hai mật độ chuẩn (11-10), quy tắc phân loại làm tối thiểu hóa ECM là: xếp $\vx_0$ vào $\pi_1$ nếu
 \[
   (\bmu_1-\bmu_2)\T\bS\inv\vx_0-\tfrac12(\bmu_1-\bmu_2)\T\bS\inv(\bmu_1+\bmu_2)\ge\ln\left[\chiphi\right]
@@ -85,7 +86,7 @@ Ngược lại, xếp $\vx_0$ vào $\pi_2$.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{a. Trường hợp $\bS_1=\bS_2=\bS$}{Chứng minh}
+\begin{frame}{3.1. Trường hợp $\bS_1=\bS_2=\bS$}{Chứng minh}
 \textbf{Chứng minh}
 
 Lấy $\ln$ hai vế của (11-11). Hàm $\ln$ đồng biến nên chiều bất đẳng thức giữ nguyên. Vế trái là:
@@ -99,7 +100,7 @@ Khai triển từng dạng toàn phương, với $\vx\T\bS\inv\bmu_i=\bmu_i\T\bS
 $\rightarrow$ Số hạng $\vx\T\bS\inv\vx$ \textbf{triệt tiêu} khi lấy hiệu, vế trái chỉ còn bậc nhất theo $\vx$.
 \end{frame}
 
-\begin{frame}{a. Trường hợp $\bS_1=\bS_2=\bS$}{Chứng minh}
+\begin{frame}{3.1. Trường hợp $\bS_1=\bS_2=\bS$}{Chứng minh}
 Phần hằng số còn lại được tách như hiệu hai bình phương:
 \[
   \bmu_1\T\bS\inv\bmu_1-\bmu_2\T\bS\inv\bmu_2=(\bmu_1-\bmu_2)\T\bS\inv(\bmu_1+\bmu_2)
@@ -119,7 +120,7 @@ Do đó:
 \]
 \end{frame}
 
-\begin{frame}{a. Trường hợp $\bS_1=\bS_2=\bS$}{Ý nghĩa hình học}
+\begin{frame}{3.1. Trường hợp $\bS_1=\bS_2=\bS$}{Ý nghĩa hình học}
 \begin{columns}[c]
   \begin{column}{0.42\textwidth}
     \centering
@@ -136,7 +137,7 @@ Do đó:
         \fill[nhomA] (3,2) circle (2.2pt) node[right,font=\small]{$\bmu_1$};
         \fill (2.5,0) circle (2.6pt) node[below right,font=\small]{$\vx_0$};
       \end{tikzpicture}
-    \hustcaption[Hình][5]{Biên phân loại là đường thẳng ($p=2$)}
+    \hustcaption[Hình][3]{Biên phân loại là đường thẳng ($p=2$)}
   \end{column}
   \begin{column}{0.56\textwidth}
     Khi chi phí và tiên nghiệm bằng nhau, từ (11-13):
@@ -160,7 +161,8 @@ Do đó:
 \end{columns}
 \end{frame}
 
-\begin{frame}{b. Quy tắc phân loại mẫu}{Dữ liệu mẫu}
+\subsection{Quy tắc phân loại mẫu}
+\begin{frame}{3.2. Quy tắc phân loại mẫu}{Dữ liệu mẫu}
 Trong thực tế $\bmu_1,\bmu_2,\bS$ chưa biết nên phải ước lượng từ mẫu. Giả sử có $n_1$ quan sát từ $\pi_1$ và $n_2$ quan sát từ $\pi_2$, với $n_1+n_2-2\ge p$. Các ma trận dữ liệu:
 \[
   \underset{(n_1\times p)}{\mathbf{X}_1}=\mat{\vx_{11}\T\\\vdots\\\vx_{1n_1}\T},\qquad
@@ -175,7 +177,7 @@ Vector trung bình mẫu và ma trận hiệp phương sai mẫu của từng nh
 \]
 \end{frame}
 
-\begin{frame}{b. Quy tắc phân loại mẫu}{Ma trận hiệp phương sai gộp}
+\begin{frame}{3.2. Quy tắc phân loại mẫu}{Ma trận hiệp phương sai gộp}
 Vì hai tổng thể có chung $\bS$, ta gộp $\mathbf{S}_1$ và $\mathbf{S}_2$ thành một ước lượng:
 \[
   \Sp=\frac{n_1-1}{(n_1-1)+(n_2-1)}\,\mathbf{S}_1+\frac{n_2-1}{(n_1-1)+(n_2-1)}\,\mathbf{S}_2
@@ -189,7 +191,7 @@ Vì hai tổng thể có chung $\bS$, ta gộp $\mathbf{S}_1$ và $\mathbf{S}_2$
 $\rightarrow$ Thay $\bmu_1,\bmu_2,\bS$ trong (11-12) bằng $\xbar_1,\xbar_2,\Sp$, ta được quy tắc phân loại mẫu.
 \end{frame}
 
-\begin{frame}{b. Quy tắc phân loại mẫu}{Quy tắc ECM tối thiểu ước lượng}
+\begin{frame}{3.2. Quy tắc phân loại mẫu}{Quy tắc ECM tối thiểu ước lượng}
 Xếp $\vx_0$ vào $\pi_1$ nếu
 \[
   (\xbar_1-\xbar_2)\T\Sp\inv\vx_0-\tfrac12(\xbar_1-\xbar_2)\T\Sp\inv(\xbar_1+\xbar_2)\ge\ln\left[\chiphi\right]
@@ -206,7 +208,7 @@ Ngược lại, xếp $\vx_0$ vào $\pi_2$.
 $\rightarrow$ $\hat y_0\ge\hat m$: xếp $\vx_0$ vào $\pi_1$; \quad $\hat y_0<\hat m$: xếp $\vx_0$ vào $\pi_2$.
 \end{frame}
 
-\begin{frame}{b. Quy tắc phân loại mẫu}{Nhận xét}
+\begin{frame}{3.2. Quy tắc phân loại mẫu}{Nhận xét}
 \begin{itemize}
   \item Đã thay tham số bằng ước lượng nên quy tắc không còn chắc chắn làm ECM nhỏ nhất. Mẫu càng lớn thì càng gần tối ưu.
   \item Nhân $\hva$ với một hằng số dương thì $\hat y_0$ và $\hat m$ cùng nhân lên, kết luận không đổi. Vì vậy chỉ \textbf{hướng} của $\hva$ là quan trọng.
@@ -218,7 +220,7 @@ $\rightarrow$ $\hat y_0\ge\hat m$: xếp $\vx_0$ vào $\pi_1$; \quad $\hat y_0<\
 \end{align*}
 \end{frame}
 
-\begin{frame}{b. Quy tắc phân loại mẫu}{Ví dụ 11.3}
+\begin{frame}{3.2. Quy tắc phân loại mẫu}{Ví dụ 11.3}
 \begin{columns}[c]
   \begin{column}{0.47\textwidth}
     \centering
@@ -241,7 +243,7 @@ $\rightarrow$ $\hat y_0\ge\hat m$: xếp $\vx_0$ vào $\pi_1$; \quad $\hat y_0<\
         \node[nhomB,font=\large\bfseries,inner sep=0pt] at (-0.2483,0.0262) {$\bm{\times}$}; \draw[nhomB] (-0.27,0.045)--(-0.45,0.20) node[above left=-2pt,font=\scriptsize]{$\xbar_2$};
         \fill (-0.232,-0.066) rectangle (-0.188,-0.022); \draw (-0.21,-0.05)--(-0.52,-0.36) node[left,font=\scriptsize,inner sep=1pt]{$\vx_0$};
       \end{tikzpicture}
-    \hustcaption[Hình][6]{Dữ liệu (vẽ gần đúng) và biên phân loại}
+    \hustcaption[Hình][4]{Dữ liệu (vẽ gần đúng) và biên phân loại}
   \end{column}
   \begin{column}{0.51\textwidth}
     Phát hiện người mang gen bệnh máu khó đông A:
@@ -260,7 +262,7 @@ $\rightarrow$ $\hat y_0\ge\hat m$: xếp $\vx_0$ vào $\pi_1$; \quad $\hat y_0<\
 \end{columns}
 \end{frame}
 
-\begin{frame}{b. Quy tắc phân loại mẫu}{Ví dụ 11.3}
+\begin{frame}{3.2. Quy tắc phân loại mẫu}{Ví dụ 11.3}
 \textbf{Giải}
 
 Hệ số của hàm phân loại:
@@ -276,7 +278,7 @@ Hệ số của hàm phân loại:
 \end{align*}
 \end{frame}
 
-\begin{frame}{b. Quy tắc phân loại mẫu}{Ví dụ 11.3}
+\begin{frame}{3.2. Quy tắc phân loại mẫu}{Ví dụ 11.3}
 Một người mới có $x_1=-0{,}210$, $x_2=-0{,}044$:\quad $\hat y_0=37{,}61(-0{,}210)-28{,}92(-0{,}044)=\mathbf{-6{,}62}$
 \begin{itemize}
   \item Chi phí và tiên nghiệm bằng nhau: $\hat y_0=-6{,}62<\hat m=-4{,}61$ $\Rightarrow$ xếp vào $\pi_2$.
@@ -284,7 +286,7 @@ Một người mới có $x_1=-0{,}210$, $x_2=-0{,}044$:\quad $\hat y_0=37{,}61(
   \[ \hat w=\hat y_0-\hat m=-2{,}01<\ln\frac{0{,}25}{0{,}75}=-1{,}10\ \Rightarrow\ \text{vẫn xếp vào }\pi_2 \]
 \end{itemize}
 \begin{center}
-\begin{tikzpicture}[x=0.36cm,y=1.15cm,>=Stealth]
+\begin{tikzpicture}[x=0.36cm,y=0.95cm,>=Stealth]
     \draw[nhomB,thick,fill=nhomB,fill opacity=0.10] plot[domain=-20:0.2,samples=80] (\x,{exp(-(\x+10.10)^2/21.96)});
     \draw[nhomA,thick,fill=nhomA,fill opacity=0.10] plot[domain=-9.4:10.8,samples=80] (\x,{exp(-(\x-0.88)^2/21.96)});
     \draw[->] (-20.5,0)--(11.6,0) node[right,font=\scriptsize]{$\hat y$};
@@ -296,11 +298,12 @@ Một người mới có $x_1=-0{,}210$, $x_2=-0{,}044$:\quad $\hat y_0=37{,}61(
     \draw (-10.10,0.03)--(-10.10,-0.05) node[below,font=\scriptsize,nhomB]{$\bar y_2$};
     \draw (0.88,0.03)--(0.88,-0.05) node[below,font=\scriptsize,nhomA]{$\bar y_1$};
   \end{tikzpicture}
-\hustcaption[Hình][7]{Điểm số của hai nhóm và hai ngưỡng phân loại}
+\hustcaption[Hình][5]{Điểm số của hai nhóm và hai ngưỡng phân loại}
 \end{center}
 \end{frame}
 
-\begin{frame}{c. Trường hợp $\bS_1\ne\bS_2$}{Miền phân loại}
+\subsection{Trường hợp $\Sigma_1\ne\Sigma_2$}
+\begin{frame}{3.3. Trường hợp $\bS_1\ne\bS_2$}{Miền phân loại}
 Thay hai mật độ chuẩn có $\bS_1\ne\bS_2$ vào quy tắc ECM tối thiểu, lấy $\ln$ và rút gọn:
 \begin{align*}
   R_1:\ -\tfrac12\vx\T(\bS_1\inv-\bS_2\inv)\vx+(\bmu_1\T\bS_1\inv-\bmu_2\T\bS_2\inv)\vx-k&\ge\ln\left[\chiphi\right]\\
@@ -317,17 +320,19 @@ trong đó
 \end{itemize}
 \end{frame}
 
-\begin{frame}{c. Trường hợp $\bS_1\ne\bS_2$}{Quy tắc phân loại bậc hai}
+\begin{frame}{3.3. Trường hợp $\bS_1\ne\bS_2$}{Quy tắc phân loại bậc hai}
 Xếp $\vx_0$ vào $\pi_1$ nếu
 \[
   -\tfrac12\vx_0\T(\mathbf{S}_1\inv-\mathbf{S}_2\inv)\vx_0+(\xbar_1\T\mathbf{S}_1\inv-\xbar_2\T\mathbf{S}_2\inv)\vx_0-k\ge\ln\left[\chiphi\right]
   \tag{11-29}
 \]
 Ngược lại, xếp $\vx_0$ vào $\pi_2$.
-\begin{columns}[c]
+
+\medskip
+\begin{columns}[c, totalwidth=\textwidth]
   \begin{column}{0.40\textwidth}
     \centering
-\begin{tikzpicture}[scale=0.50,>=Stealth]
+\begin{tikzpicture}[scale=0.46,>=Stealth]
         \begin{scope}
           \clip (-1.3,-1.1) rectangle (5.2,4.0);
           \draw[nhomB,thick,fill=nhomB,fill opacity=0.10,rotate around={45:(1,1)}] (1,1) ellipse (2.04 and 1.18);
@@ -337,7 +342,7 @@ Ngược lại, xếp $\vx_0$ vào $\pi_2$.
         \fill[nhomB] (1,1) circle (2.4pt) node[left,font=\scriptsize]{$\bmu_2$};
         \fill[nhomA] (3,2) circle (2.4pt) node[above,font=\scriptsize,inner sep=1.5pt]{$\bmu_1$};
       \end{tikzpicture}
-    \hustcaption[Hình][8]{Biên cong khi $\bS_1\ne\bS_2$ (minh họa)}
+    \hustcaption[Hình][6]{Biên cong khi $\bS_1\ne\bS_2$ (minh họa)}
   \end{column}
   \begin{column}{0.58\textwidth}
     \textbf{Nhận xét:}
@@ -349,7 +354,8 @@ Ngược lại, xếp $\vx_0$ vào $\pi_2$.
 \end{columns}
 \end{frame}
 
-\begin{frame}{Kết luận}
+\subsection{Kết luận}
+\begin{frame}{3.4. Kết luận}
 \begin{itemize}
   \item Hai tổng thể chuẩn chung $\bS$: số hạng $\vx\T\bS\inv\vx$ triệt tiêu, quy tắc tối ưu là \textbf{tuyến tính}.
   \item Khi chi phí và tiên nghiệm bằng nhau: xếp về \textbf{tâm gần hơn} theo khoảng cách Mahalanobis. Chi phí và tiên nghiệm chỉ làm dịch ngưỡng.

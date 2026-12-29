@@ -5,15 +5,12 @@
 %%  Tài liệu chính: Johnson & Wichern (2007), mục 11.7, tr. 634--644.
 %% =====================================================================
 
-%% Đặt số thứ tự phần = 7 (khi các chương 1–6 mỗi chương có đúng một
-%% \section thì lệnh này không làm thay đổi gì).
-\setcounter{section}{6}
 \section{Hồi quy Logistic và phân loại}
 
 %% ---------------------------------------------------------------------
 \subsection{Đặt vấn đề}
 %% ---------------------------------------------------------------------
-\begin{frame}{7.1. Đặt vấn đề}
+\begin{frame}{8.1. Đặt vấn đề}
   \begin{itemize}
     \item Các hàm phân loại ở những phần trước (quy tắc Bayes, LDA/QDA, Fisher) được xây dựng
           cho \textbf{biến định lượng} và thường dựa trên giả thiết \textbf{phân phối chuẩn}.
@@ -32,7 +29,7 @@
   \end{block}
 \end{frame}
 
-\begin{frame}{7.1. Biến đáp ứng nhị phân --- phân phối Bernoulli}
+\begin{frame}{8.1. Biến đáp ứng nhị phân --- phân phối Bernoulli}
   Gọi $p=P(Y=1)$ là tỉ lệ các đối tượng được mã hóa bằng $1$ trong tổng thể,
   $q=1-p=P(Y=0)$.
 
@@ -57,7 +54,7 @@
   \end{alertblock}
 \end{frame}
 
-\begin{frame}{7.1. Tại sao không dùng hồi quy tuyến tính?}
+\begin{frame}{8.1. Tại sao không dùng hồi quy tuyến tính?}
   \begin{columns}[T]
     \begin{column}{0.52\textwidth}
       Nếu mô hình hóa xác suất bằng một hàm tuyến tính của biến dự báo $z$:
@@ -85,7 +82,7 @@
           xlabel={$z$}, ylabel={$Y$ / $\hat p(z)$},
           ytick={0,0.5,1}, xtick={0,2,...,10},
           tick label style={font=\scriptsize}, label style={font=\scriptsize},
-          legend style={font=\tiny, at={(0.02,0.98)}, anchor=north west},
+          legend style={font=\tiny, at={(0.5,-0.24)}, anchor=north, draw=none, legend columns=3, column sep=2pt},
           grid=major, grid style={gray!20}
         ]
           \addplot[only marks, mark=*, mark size=1.6pt, hustmain!80]
@@ -108,7 +105,7 @@
 %% ---------------------------------------------------------------------
 \subsection{Mô hình Logit}
 %% ---------------------------------------------------------------------
-\begin{frame}{7.2. Odds và Logit}
+\begin{frame}{8.2. Odds và Logit}
   Gọi $p$ là xác suất xảy ra biến cố (ví dụ $Y=1$). Ta có một số khái niệm cơ bản sau:
   \begin{block}{Odds (tỉ số chênh)}
     Odds của biến cố là tỉ số giữa xác suất biến cố xảy ra và xác suất biến cố không xảy ra:
@@ -126,7 +123,7 @@
   \end{block}
 \end{frame}
 
-\begin{frame}{7.2. Odds và Logit --- Ví dụ}
+\begin{frame}{8.2. Odds và Logit --- Ví dụ}
   \begin{columns}[T]
     \begin{column}{0.52\textwidth}
       \textbf{Ví dụ (sách, tr.\,634--635):} $80\%$ hành khách qua hải quan
@@ -155,7 +152,7 @@
           axis lines=middle, axis line style={-Latex},
           xtick={2,4,...,10}, ytick={-3,-2,...,3},
           tick label style={font=\scriptsize}, label style={font=\scriptsize},
-          xlabel style={at={(ticklabel* cs:1)}, anchor=north east},
+          xlabel style={at={(axis cs:10.5,0)}, anchor=south east},
           ylabel style={at={(ticklabel* cs:1)}, anchor=south, rotate=0}
         ]
           \addplot[very thick, hustmain, domain=0.05:10.3, samples=200] {ln(x)};
@@ -169,7 +166,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{7.2. Mô hình hồi quy Logistic một biến}
+\begin{frame}{8.2. Mô hình hồi quy Logistic một biến}
   \begin{columns}[T]
     \begin{column}{0.55\textwidth}
       \begin{block}{Phương trình hồi quy Logistic}
@@ -212,7 +209,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{7.2. Ý nghĩa của hệ số hồi quy}
+\begin{frame}{8.2. Ý nghĩa của hệ số hồi quy}
   \begin{itemize}
     \item Quan hệ giữa $p$ và $z$ \textbf{không tuyến tính} (đường cong hình chữ S),
           nhưng \textbf{log-odds tuyến tính} theo $z$: khi $z$ tăng $1$ đơn vị,
@@ -237,7 +234,7 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{7.2. Mô hình hồi quy Logistic nhiều biến}
+\begin{frame}{8.2. Mô hình hồi quy Logistic nhiều biến}
   Gọi $(z_{j1},z_{j2},\ldots,z_{jr})$ là giá trị của $r$ biến dự báo tại quan sát thứ $j$.
   Đặt $\mathbf z_j=[1,z_{j1},\ldots,z_{jr}]'$ và $\boldsymbol\beta=[\beta_0,\beta_1,\ldots,\beta_r]'$.
   Với điều kiện $\mathbf z_j$, giả thiết $Y_j$ có phân phối \textbf{Bernoulli}
@@ -265,7 +262,7 @@
 %% ---------------------------------------------------------------------
 \subsection{Ước lượng hệ số bằng MLE}
 %% ---------------------------------------------------------------------
-\begin{frame}{7.3. Ước lượng hợp lý cực đại (MLE) --- Hàm hợp lý}
+\begin{frame}{8.3. Ước lượng hợp lý cực đại (MLE) --- Hàm hợp lý}
   Với $n$ quan sát độc lập $(\mathbf z_j, y_j)$, các hệ số $\boldsymbol\beta$ được ước lượng
   bằng phương pháp \textbf{hợp lý cực đại}: $\ \hat{\boldsymbol\beta}=\argmax_{\boldsymbol\beta}L(\boldsymbol\beta)$.
 
@@ -287,7 +284,7 @@
   \end{block}
 \end{frame}
 
-\begin{frame}{7.3. Phương trình hợp lý và tính lõm của $\ell(\boldsymbol\beta)$}
+\begin{frame}{8.3. Phương trình hợp lý và tính lõm của $\ell(\boldsymbol\beta)$}
   \begin{block}{Véc-tơ gradient (score) và ma trận Hessian \quad
       {\normalfont\small(dùng $\tfrac{d}{d\eta}\ln(1+e^{\eta})=p$, \ $\eta=\boldsymbol\beta'\mathbf z$)}}
     \vspace{-0.6em}
@@ -310,7 +307,7 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{7.3. Thuật toán Newton--Raphson / IRLS}
+\begin{frame}{8.3. Thuật toán Newton--Raphson / IRLS}
   \begin{columns}[T]
     \begin{column}{0.5\textwidth}
       Bước lặp Newton--Raphson:
@@ -353,7 +350,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{7.3. Suy diễn thống kê cho các hệ số}
+\begin{frame}{8.3. Suy diễn thống kê cho các hệ số}
   \begin{block}{Khoảng tin cậy (mẫu lớn)}
     Với $n$ lớn, $\hat{\boldsymbol\beta}$ xấp xỉ chuẩn với kỳ vọng $\boldsymbol\beta$ và
     \[
@@ -378,7 +375,7 @@
 %% ---------------------------------------------------------------------
 \subsection{Quy tắc phân loại}
 %% ---------------------------------------------------------------------
-\begin{frame}{7.4. Quy tắc phân loại bằng hồi quy Logistic}
+\begin{frame}{8.4. Quy tắc phân loại bằng hồi quy Logistic}
   Sau khi ước lượng được $\hat{\boldsymbol\beta}$ từ tập huấn luyện của hai tổng thể:
   \begin{block}{Quy tắc (sách, tr.\,638--639)}
     Gán $\mathbf z$ vào $\pi_1$ nếu odds ước lượng lớn hơn 1:
@@ -396,7 +393,7 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{7.4. Ngưỡng phân loại và liên hệ với quy tắc Bayes}
+\begin{frame}{8.4. Ngưỡng phân loại và liên hệ với quy tắc Bayes}
   \begin{block}{Ngưỡng tổng quát $c\in(0,1)$}
     Gán $\mathbf z$ vào $\pi_1$ nếu
     \[
@@ -416,7 +413,7 @@
   \end{block}
 \end{frame}
 
-\begin{frame}{7.4. So sánh Hồi quy Logistic và LDA}
+\begin{frame}{8.4. So sánh Hồi quy Logistic và LDA}
   Khi $\mathbf X\mid\pi_i\sim N_p(\boldsymbol\mu_i,\boldsymbol\Sigma)$ (Công việc 2), log-odds hậu nghiệm
   \[
     \ln\frac{P(\pi_1\mid\mathbf x)}{P(\pi_2\mid\mathbf x)}
@@ -447,7 +444,7 @@
 %% ---------------------------------------------------------------------
 \subsection{Ma trận nhầm lẫn và các chỉ số đánh giá}
 %% ---------------------------------------------------------------------
-\begin{frame}{7.5. Ma trận nhầm lẫn (Confusion Matrix)}
+\begin{frame}{8.5. Ma trận nhầm lẫn (Confusion Matrix)}
   Quy ước $\pi_1$ ($Y=1$) là lớp \textbf{dương} (positive), $\pi_2$ ($Y=0$) là lớp \textbf{âm} (negative).
   \begin{center}
     \renewcommand{\arraystretch}{1.4}
@@ -456,7 +453,7 @@
       \cline{3-4}
       & & \cellcolor{hustmain!15}$\pi_1$ ($\hat Y=1$) & \cellcolor{hustmain!15}$\pi_2$ ($\hat Y=0$)\\
       \cline{2-4}
-      \multirow{2}{*}{\rotatebox{90}{\textbf{Thực tế}\;}}
+      \multirow{2}{*}{\rotatebox{90}{\small\textbf{Thực tế}}}
       & \multicolumn{1}{|c|}{\cellcolor{hustmain!15}$\pi_1$ ($Y=1$)} & \textcolor{HUSTNavy}{\textbf{TP}} -- dương tính thật & \textcolor{hustaccent}{\textbf{FN}} -- âm tính giả\\
       \cline{2-4}
       & \multicolumn{1}{|c|}{\cellcolor{hustmain!15}$\pi_2$ ($Y=0$)} & \textcolor{hustaccent}{\textbf{FP}} -- dương tính giả & \textcolor{HUSTNavy}{\textbf{TN}} -- âm tính thật\\
@@ -473,7 +470,7 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{7.5. Các chỉ số đánh giá từ ma trận nhầm lẫn}
+\begin{frame}{8.5. Các chỉ số đánh giá từ ma trận nhầm lẫn}
   \begin{columns}[T]
     \begin{column}{0.5\textwidth}
       \begin{block}{Độ đúng và tỉ lệ lỗi}
@@ -500,7 +497,6 @@
         \end{align*}
       \end{block}
       \begin{block}{Chỉ số tổng hợp}
-        \vspace{-0.5em}
         \[
           F_1=\frac{2\cdot\text{Precision}\cdot\text{Recall}}{\text{Precision}+\text{Recall}}
         \]
@@ -514,7 +510,7 @@
 %% ---------------------------------------------------------------------
 \subsection{Ví dụ: dữ liệu cá hồi}
 %% ---------------------------------------------------------------------
-\begin{frame}{7.6. Ví dụ 11.17 --- Hồi quy Logistic với dữ liệu cá hồi}
+\begin{frame}{8.6. Ví dụ 11.17 --- Hồi quy Logistic với dữ liệu cá hồi}
   \begin{itemize}
     \item $100$ con cá hồi: $50$ từ \textbf{Alaska} ($\pi_1$) và $50$ từ \textbf{Canada} ($\pi_2$).
     \item Biến dự báo: \texttt{gender} ($1$ = cái, $2$ = đực), \texttt{freshwater}, \texttt{marine}
@@ -540,7 +536,7 @@
   \end{block}
 \end{frame}
 
-\begin{frame}{7.6. Ví dụ 11.17 (tiếp) --- Diễn giải và phân loại}
+\begin{frame}{8.6. Ví dụ 11.17 (tiếp) --- Diễn giải và phân loại}
   \begin{itemize}
     \item Wald: \texttt{gender} \textbf{không có ý nghĩa} ($p=0.7356$) $\Rightarrow$ có thể loại khỏi mô hình;
           \texttt{freshwater}, \texttt{marine} có ý nghĩa ($p<0.001$).
@@ -562,7 +558,7 @@
   đối chiếu với bảng ước lượng SAS (mô hình hóa country $=2$) và cột Linear Classifier thì quy tắc đúng như trên.}
 \end{frame}
 
-\begin{frame}{7.6. Ví dụ 11.17 (tiếp) --- Ma trận nhầm lẫn và tỉ lệ lỗi}
+\begin{frame}{8.6. Ví dụ 11.17 (tiếp) --- Ma trận nhầm lẫn và tỉ lệ lỗi}
   \begin{columns}[T]
     \begin{column}{0.5\textwidth}
       \textbf{Các quan sát bị phân loại sai}
@@ -605,12 +601,15 @@
       \end{block}
       \begin{block}{Các chỉ số (Alaska là lớp dương)}
         \vspace{-0.5em}
-        \begin{align*}
-          \text{Accuracy}&=93/100=0.93, & \text{Recall}&=46/50=0.92,\\
-          \text{Specificity}&=47/50=0.94, & \text{Precision}&=46/49\approx0.939,
-        \end{align*}
-        \vspace{-1.2em}
-        \[F_1\approx0.929.\]
+        \footnotesize
+        \[
+          \renewcommand{\arraystretch}{1.35}
+          \begin{array}{@{}r@{\,}l@{\quad}r@{\,}l@{}}
+            \text{Accuracy}&=93/100=0.93, & \text{Recall}&=46/50=0.92,\\
+            \text{Specificity}&=47/50=0.94, & \text{Precision}&=46/49\approx0.939,\\
+            F_1&\approx0.929.
+          \end{array}
+        \]
       \end{block}
       {\scriptsize APER thường \textbf{lạc quan} vì đánh giá trên chính dữ liệu huấn luyện
       $\Rightarrow$ nên dùng Holdout / Jackknife của Lachenbruch (Công việc 4).}
@@ -621,7 +620,7 @@
 %% ---------------------------------------------------------------------
 \subsection{Đường cong ROC và AUC}
 %% ---------------------------------------------------------------------
-\begin{frame}{7.7. Đường cong ROC (Receiver Operating Characteristic)}
+\begin{frame}{8.7. Đường cong ROC (Receiver Operating Characteristic)}
   \begin{columns}[T]
     \begin{column}{0.54\textwidth}
       \begin{itemize}
@@ -662,7 +661,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{7.7. AUC --- Diện tích dưới đường ROC}
+\begin{frame}{8.7. AUC --- Diện tích dưới đường ROC}
   \begin{block}{Định nghĩa và ý nghĩa xác suất}
     $\displaystyle\text{AUC}=\int_0^1 \text{TPR}\;d(\text{FPR})\in[0,1]$ là xác suất một quan sát dương
     chọn ngẫu nhiên có điểm $\hat p$ \textbf{cao hơn} một quan sát âm chọn ngẫu nhiên:
@@ -681,7 +680,7 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{7.7. Ví dụ minh họa: xây dựng ROC và tính AUC}
+\begin{frame}{8.7. Ví dụ minh họa: xây dựng ROC và tính AUC}
   \begin{columns}[T]
     \begin{column}{0.5\textwidth}
       $10$ quan sát ($5$ dương, $5$ âm) sắp xếp giảm dần theo $\hat p$:
@@ -732,7 +731,7 @@
 %% ---------------------------------------------------------------------
 \subsection{Kiểm tra độ phù hợp và quy trình áp dụng}
 %% ---------------------------------------------------------------------
-\begin{frame}{7.8. Kiểm tra độ phù hợp của mô hình}
+\begin{frame}{8.8. Kiểm tra độ phù hợp của mô hình}
   \begin{itemize}
     \item \textbf{Deviance} của mô hình (so với mô hình bão hòa):
           $G^2=-2\ln\big(L_{\max}/L_{\max,\text{NP}}\big)$; với dữ liệu nhị phân $G^2=-2\ln L_{\max}$.
@@ -753,12 +752,13 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{7.8. Quy trình áp dụng hồi quy Logistic để phân loại}
+\begin{frame}{8.8. Quy trình áp dụng hồi quy Logistic để phân loại}
   \centering
   \begin{tikzpicture}[
       node distance=4mm and 6mm,
       box/.style={draw=hustmain, fill=hustmain!8, rounded corners=2pt, thick,
-                  minimum height=10mm, text width=27mm, align=center, font=\scriptsize},
+                  minimum height=10mm, text width=27mm, align=center, font=\scriptsize,
+                  execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\relax}},
       arr/.style={-Latex, thick, hustmain}
     ]
     \node[box] (a) {\textbf{1. Dữ liệu}\\ mã hóa $Y\in\{0,1\}$, biến giả cho biến định tính};
@@ -780,7 +780,7 @@
   \end{block}
 \end{frame}
 
-\begin{frame}[fragile]{7.8. Thực hiện trong Python (scikit-learn)}
+\begin{frame}[fragile]{8.8. Thực hiện trong Python (scikit-learn)}
 \begin{lstlisting}[style=hustcode, language=Python]
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
@@ -803,7 +803,8 @@ print("AUC =", roc_auc_score(y_te, p_hat))
   Để có $SE$, giá trị $p$ của Wald và LR test, dùng \texttt{statsmodels.api.Logit}.}
 \end{frame}
 
-\begin{frame}{7.9. Tóm tắt}
+\subsection{Tóm tắt}
+\begin{frame}{8.9. Tóm tắt}
   \begin{itemize}
     \item Hồi quy Logistic mô hình hóa \textbf{log-odds} là hàm tuyến tính của các biến dự báo:
           $\ln\frac{p(\mathbf z)}{1-p(\mathbf z)}=\boldsymbol\beta'\mathbf z$, nên $\hat p(\mathbf z)\in(0,1)$
@@ -820,7 +821,7 @@ print("AUC =", roc_auc_score(y_te, p_hat))
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Tài liệu tham khảo (Phần 7)}
+\begin{frame}{Tài liệu tham khảo (Phần 8)}
   \footnotesize
   \begin{enumerate}[label={[\arabic*]}, leftmargin=2.2em, itemsep=4pt]
     \item R.\,A. Johnson, D.\,W. Wichern. \emph{Applied Multivariate Statistical Analysis}, 6th ed.

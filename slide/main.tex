@@ -36,6 +36,13 @@
 \usepackage{makecell}
 \usetikzlibrary{patterns}
 
+%% Mục con trong mục lục / trang phần: tự ghi số "1.1.", "1.2.", ...
+%% (tên \section và \subsection KHÔNG ghi số; chỉ tiêu đề slide ghi số)
+\setbeamertemplate{subsection in toc}{%
+  \leavevmode\hskip 2.1em%
+  {\usebeamerfont{subsection in toc}\color{hustblack}\inserttocsectionnumber.\inserttocsubsectionnumber.\hskip 0.5em\inserttocsubsection}\par\vskip 0.4em%
+}
+
 %% ----------------------------------------------- Thông tin trang bìa
 \title[Phân tích số liệu]{Phân tích số liệu}
 \subtitle{Discrimination and Classification}
@@ -61,21 +68,22 @@
     \rowcolor{hustmain}
     \textcolor{white}{\textbf{STT}} & \centering\textcolor{white}{\textbf{Họ tên}} & \textcolor{white}{\textbf{MSSV}} & \centering\arraybackslash\textcolor{white}{\textbf{Phần công việc}}\\
     \hline
-    1 &  &  & Giới thiệu bài toán, vùng phân loại $R_1, R_2$, ma trận chi phí và quy tắc Bayes\\ \hline
-    2 &  &  & Phân loại hai tổng thể chuẩn (ma trận hiệp phương sai bằng nhau)\\ \hline
-    3 &  &  & Phương pháp Fisher cho hai tổng thể và các chỉ số tỉ lệ lỗi (OER, AER, APER)\\ \hline
-    4 &  &  & Phương pháp Holdout và mở rộng bài toán sang nhiều tổng thể\\ \hline
-    5 &  &  & Phân loại nhiều tổng thể chuẩn ($\Sigma_i$ bằng nhau và không bằng nhau)\\ \hline
-    6 &  &  & Phương pháp phân biệt Fisher cho nhiều tổng thể\\ \hline
-    7 &  &  & Cơ sở lý thuyết hồi quy Logistic, ước lượng MLE và các chỉ số đánh giá\\ \hline
-    8 &  &  & Giới thiệu bộ dữ liệu Titanic và quy trình tiền xử lý dữ liệu\\ \hline
-    9 &  &  & Huấn luyện hồi quy Logistic trên Python, đánh giá và phân tích biến\\ \hline
+    1 & Dương Thị Quỳnh Anh & 202418841 & Giới thiệu bài toán, vùng phân loại $R_1, R_2$, ma trận chi phí và quy tắc Bayes\\ \hline
+    2 & Nguyễn Đức Hưng & 202418913 & Phân loại hai tổng thể chuẩn (ma trận hiệp phương sai bằng nhau)\\ \hline
+    3 & Bùi Tuấn Anh & 202418838 & Phương pháp Fisher cho hai tổng thể và các chỉ số tỉ lệ lỗi (OER, AER, APER)\\ \hline
+    4 & Hà Văn Mạnh & 202418941 & Phương pháp Holdout và mở rộng bài toán sang nhiều tổng thể\\ \hline
+    5 & Đào Quý Sang & 202418977 & Phân loại nhiều tổng thể chuẩn ($\Sigma_i$ bằng nhau và không bằng nhau)\\ \hline
+    6 & Phạm Hồng Phúc & 202418963 & Phương pháp phân biệt Fisher cho nhiều tổng thể\\ \hline
+    7 & Bùi Tiến Đạt & 202418866 & Cơ sở lý thuyết hồi quy Logistic, ước lượng MLE và các chỉ số đánh giá\\ \hline
+    8 & Đặng Nhật Trọng & 202419001 & Giới thiệu bộ dữ liệu Titanic và quy trình tiền xử lý dữ liệu\\ \hline
+    9 & Nguyễn Nhất Phong & 202418959 & Huấn luyện hồi quy Logistic trên Python, đánh giá và phân tích biến\\ \hline
   \end{tabularx}
 \end{frame}
 
 %% Mục lục toàn cục
 \begin{frame}[noprogressbar]{\husttoctitle}
-  \tableofcontents[hideallsubsections]
+  \footnotesize\setbeamerfont{section in toc}{series=\bfseries, size=\footnotesize}%
+  \tableofcontents[split=6,hideallsubsections]  % chia 2 cột: phần 1-5 | phần 6 trở đi
 \end{frame}
 
 %% ======================= PHẦN 1: Phân loại hai tổng thể

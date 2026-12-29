@@ -12,24 +12,25 @@
 %%  Hình ảnh của chương đặt trong thư mục chuong4/ và gọi bằng
 %%  \includegraphics{chuong4/ten_hinh.png}
 %% =====================================================================
-\section{11.4 Phương pháp Holdout và mở rộng sang nhiều tổng thể}
+\section{Phương pháp Holdout và mở rộng sang nhiều tổng thể}
 
-\begin{frame}{a. Phương pháp Holdout}
+\subsection{Phương pháp Holdout}
+\begin{frame}{5.1. Phương pháp Holdout}
 
-Phương pháp này phù hợp với bộ dữ liệu nhỏ. Phương pháp "holdout" của Lachenbruch khả thi về mặt tính toán khi được sử dụng kết hợp với thống kê phân loại tuyến tính.
+Phương pháp này phù hợp với bộ dữ liệu nhỏ. Phương pháp ``holdout'' của Lachenbruch khả thi về mặt tính toán khi được sử dụng kết hợp với thống kê phân loại tuyến tính.
 
 Các bước thực hiện:
 \begin{enumerate}
     \item Tạm bỏ 1 quan sát từ nhóm $\pi_1$, và xây dựng hàm phân loại trên $n_1 - 1$ mẫu của $\pi_1$, $n_2$ mẫu của $\pi_2$.
     \item Dùng hàm vừa tạo để phân loại quan sát bị giữ lại đó.
     \item Lặp lại cho đến hết $n_1$ của $\pi_1$, đếm số lần phân loại sai $n_{1M}^{(H)}$.
-    \item Lặp tương tự cho $n_2$ của $\pi_2$, đêm số lần sai $n_{2M}^{(H)}$.
+    \item Lặp tương tự cho $n_2$ của $\pi_2$, đếm số lần sai $n_{2M}^{(H)}$.
     
 \end{enumerate}
 \end{frame}
 
-\begin{frame}{a. Phương pháp Holdout}
-Ước lượng $\hat{P}(2|1)$ và $\hat{P}(1|2)$ của xác suất phân loại sai trong công thức $(11.1)$ và $(11.2)$ được cho bởi:
+\begin{frame}{5.1. Phương pháp Holdout}
+Ước lượng $\hat{P}(2|1)$ và $\hat{P}(1|2)$ của xác suất phân loại sai trong công thức (11-1) và (11-2) được cho bởi:
 \begin{align*}
     \hat{P}(2|1) &= \frac{n_{1M}^{(H)}}{n_1} \\
     \hat{P}(1|2) &= \frac{n_{2M}^{(H)}}{n_2}
@@ -46,7 +47,8 @@ Kỳ vọng tỉ lệ lỗi thực tế:
 \]
 \end{frame}
 
-\begin{frame}{b. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi}
+\subsection{Ví dụ ước lượng tỷ lệ lỗi bằng Holdout}
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi}
 
 Ví dụ này sẽ cung cấp cho góc nhìn cụ thể hơn về việc đánh giá tỷ lệ lỗi theo hai phương pháp: tỷ lệ lỗi rõ ràng (APER) và phương pháp Holdout. Biết rằng việc tính toán các ước tính tỷ lệ lỗi cho các chi phí bằng nhau và xác suất tiên nghiệm bằng nhau. Chúng ta sẽ giả sử rằng kích thước mẫu dữ liệu ban đầu lần lượt là $n_1 = n_2 = 3$ và đối tượng quan sát là các quan sát hai chiều được chọn ngẫu nhiên từ hai quần thể $\pi_1$ và $\pi_2$. Hãy xem xét các ma trận dữ liệu và thống kê mô tả sau đây.
 
@@ -60,7 +62,7 @@ Ví dụ này sẽ cung cấp cho góc nhìn cụ thể hơn về việc đánh 
 \end{align*}
 \end{frame}
 
-\begin{frame}{b. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi}
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi}
 Ta tìm được ma trận hiệp phương sai gộp:
 \[
     S_p = \frac{1}{4}(2S_1 + 2S_2) = \begin{bmatrix} 1 & -1 \\ -1 & 4 \end{bmatrix}
@@ -78,12 +80,14 @@ Ta có quy tắc ước lượng ECM tối thiểu cho 2 tổng thể có phân 
 Xếp $x_0$ vào $\pi_2$ nếu $\widehat{y}_0 < \widehat{m}$.
 \end{frame}
 
-\begin{frame}{b. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ} 
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi} 
+\small
 Ta tính được
 \[
     \widehat{m} = \frac{1}{2} \begin{bmatrix} 3 - 4 & 10 - 7 \end{bmatrix} \frac{1}{3} \begin{bmatrix} 4 & 1 \\ 1 & 1 \end{bmatrix} \begin{bmatrix} 3 + 4 \\ 10 + 7 \end{bmatrix} = 4.5
 \]
 
+\setlength{\jot}{1pt}%
 \begin{align*}
     x_0 &= \begin{bmatrix} 2 & 12 \end{bmatrix} &&\Rightarrow y_0 = 7.33 \text{ xếp đúng vào } \pi_1 \\
     x_0 &= \begin{bmatrix} 4 & 10 \end{bmatrix} &&\Rightarrow y_0 = 5.33 \text{ xếp đúng vào } \pi_1 \\
@@ -95,6 +99,7 @@ Ta tính được
 
 Ta thu được ma trận nhầm lẫn:
 \begin{center}
+    \small
     \begin{tabular}{|c|c|c|}
         \hline
         Thực tế $\parallel$ Xếp vào lớp & $\pi_1$ & $\pi_2$ \\ \hline
@@ -104,7 +109,7 @@ Ta thu được ma trận nhầm lẫn:
 \end{center}
 \end{frame}
 
-\begin{frame}{b. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ} 
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi} 
 Kết quả là:
 \[
     APER = \frac{2}{6} = 0.33
@@ -127,7 +132,7 @@ và nghịch đảo của nó:
 \]
 \end{frame}
 
-\begin{frame}{b. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ} 
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi} 
 Do đó, với $x'_H = \begin{bmatrix} 2 & 12 \end{bmatrix}$, áp dụng công thức (11-25), ta có:
 \begin{align*}
     \widehat{m}_H &= \frac{1}{2}(\overline{x_{1H}} - \overline{x_2})' S_{H,p}^{-1}(\overline{x_{1H}} + \overline{x_2}) \\
@@ -148,7 +153,8 @@ Xét $x'_H = \begin{bmatrix} 4 & 10 \end{bmatrix}$ thì:
 \]
 \end{frame}
 
-\begin{frame}{b. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ} 
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi} 
+\small
 Tính được:
 \begin{align*}
     \widehat{m}_H &= \frac{1}{2}(\overline{x_{1H}} - \overline{x_2})' S_{H,p}^{-1}(\overline{x_{1H}} + \overline{x_2}) \\
@@ -169,7 +175,7 @@ Chuyển sang nhóm thứ hai, $x'_H = \begin{bmatrix} 5 & 7 \end{bmatrix}$ đư
 \]
 \end{frame}
 
-\begin{frame}{b. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ} 
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi} 
 Ma trận hiệp phương sai mới:
 \[
     S_{H,p} = \frac{1}{3}[2S_1 + 1S_{2H}] = \frac{1}{3} \begin{bmatrix} 2.5 & -4 \\ -4 & 16 \end{bmatrix}
@@ -181,7 +187,7 @@ và nghịch đảo của nó:
 \]
 \end{frame}
 
-\begin{frame}{b. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ} 
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi} 
 Tính được:
 \begin{align*}
     \widehat{m}_H &= \frac{1}{2}(\overline{x_1} - \overline{x_{2H}})' S_{H,p}^{-1}(\overline{x_1} + \overline{x_{2H}}) \\
@@ -193,7 +199,7 @@ Tính được:
 $\widehat{y} < \widehat{m}_H$, xếp đúng $x'_H$ vào lớp $\pi_2$.
 \end{frame}
 
-\begin{frame}{b. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ} 
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi} 
 
 Tương tự với $x'_H = \begin{bmatrix} 3 & 9 \end{bmatrix}$ được giữ lại, xếp sai quan sát này vào $\pi_1$.
 
@@ -206,10 +212,10 @@ Ta thấy $APER = 0.33$ cho ra tỷ lệ lỗi thấp hơn $\widehat{E}(AER)$ tr
 \end{frame}
 
 
-\begin{frame}{c. Mở rộng Holdout cho $g$ tổng thể}{Định nghĩa lại $AER$ cho $g$ tổng thể}
+\subsection{Mở rộng Holdout cho $g$ tổng thể}
+\begin{frame}{5.3. Mở rộng Holdout cho $g$ tổng thể}{Định nghĩa lại $AER$ cho $g$ tổng thể}
 \small
-\textbf{Tổng quát hóa tỷ lệ lỗi thực tế ($AER$): }
- từ công thức $(11\text{-}32)$Với các vùng phân loại $\hat{R}_1, \dots, \hat{R}_g$ ước lượng từ mẫu học và xác suất tiên nghiệm $p_1, \dots, p_g$ ($\sum_{i=1}^{g} p_i = 1$):
+\textbf{Tổng quát hóa tỷ lệ lỗi thực tế ($AER$):} từ công thức (11-32), với các vùng phân loại $\hat{R}_1, \dots, \hat{R}_g$ ước lượng từ mẫu học và xác suất tiên nghiệm $p_1, \dots, p_g$ ($\sum_{i=1}^{g} p_i = 1$):
 \[
     AER = \sum_{i=1}^{g} p_i \int_{\Omega - \hat{R}_i} f_i(\mathbf{x})\,d\mathbf{x}
         = \sum_{i=1}^{g} p_i \sum_{\substack{k=1 \\ k \neq i}}^{g} \int_{\hat{R}_k} f_i(\mathbf{x})\,d\mathbf{x}
@@ -227,7 +233,7 @@ trong đó $\int_{\hat{R}_k} f_i(\mathbf{x})\,d\mathbf{x} = P(\mathbf{X} \in \ha
 % ============================================================
 % SLIDE 2 — PHẦN 2 (1/2): QUY TRÌNH HOLDOUT CHO g TỔNG THỂ
 % ============================================================
-\begin{frame}{c. Mở rộng Holdout cho $g$ tổng thể}{Quy trình LOOCV(4 bước)}
+\begin{frame}{5.3. Mở rộng Holdout cho $g$ tổng thể}{Quy trình LOOCV (4 bước)}
 
 \textbf{Điểm khác biệt khi có $g$ nhóm:} Mỗi lần giữ lại 1 quan sát $\mathbf{x}_{ij}$ của nhóm $\pi_i$, ta chỉ cập nhật tham số liên quan đến $\pi_i$ và giữ nguyên $g - 1$ nhóm còn lại ($k \neq i$).
 
@@ -238,15 +244,15 @@ trong đó $\int_{\hat{R}_k} f_i(\mathbf{x})\,d\mathbf{x} = P(\mathbf{X} \in \ha
 
 \textbf{2.} Xây dựng lại quy tắc phân loại trên $N - 1$ quan sát còn lại (theo 2 trường hợp), rồi phân loại quan sát $\mathbf{x}_{ij}$ vào nhóm $\pi_k$.
  
-\begin{block}{TH1:Hiệp phương sai bằng nhau ($\Sigma_1 = \cdots = \Sigma_g = \Sigma$, quy tắc tuyến tính):}
-    cập nhật $\bar{\mathbf{x}}_{iH}$ và ma trận hiệp phương sai gộp $\mathbf{S}_{H,\text{pooled}}$ (từ công thức (11-50) với mẫu số $N - g - 1$), rồi gán $\mathbf{x}_{ij}$ vào $\pi_k$ đạt giá trị lớn nhất của $\hat{d}_{k,H}(\mathbf{x}_{ij})$ theo (11-51) --- hoặc nhỏ nhất của $D_{k,H}^2(\mathbf{x}_{ij}) - 2\ln p_k$ theo (11-53) (nếu $p_k = 1/g$ thì chỉ cần cực tiểu hóa bình phương khoảng cách Mahalanobis $D_{k,H}^2$).
+\begin{block}{TH1: Hiệp phương sai bằng nhau ($\Sigma_1 = \cdots = \Sigma_g = \Sigma$, quy tắc tuyến tính):}
+    Cập nhật $\bar{\mathbf{x}}_{iH}$ và ma trận hiệp phương sai gộp $\mathbf{S}_{H,\text{pooled}}$ (từ công thức (11-50) với mẫu số $N - g - 1$), rồi gán $\mathbf{x}_{ij}$ vào $\pi_k$ đạt giá trị lớn nhất của $\hat{d}_{k,H}(\mathbf{x}_{ij})$ theo (11-51) --- hoặc nhỏ nhất của $D_{k,H}^2(\mathbf{x}_{ij}) - 2\ln p_k$ theo (11-53) (nếu $p_k = 1/g$ thì chỉ cần cực tiểu hóa bình phương khoảng cách Mahalanobis $D_{k,H}^2$).
 \end{block}
 \end{frame}
 
-\begin{frame}{Mở rộng Holdout cho $g$ tổng thể}{Quy trình LOOCV(4 bước)}
+\begin{frame}{5.3. Mở rộng Holdout cho $g$ tổng thể}{Quy trình LOOCV (4 bước)}
     
 \begin{block}{TH2: Hiệp phương sai khác nhau ($\Sigma_i$ không bằng nhau, quy tắc bậc hai):}
-     chỉ cập nhật riêng $\bar{\mathbf{x}}_{iH}$ và $\mathbf{S}_{iH}$ cho nhóm $\pi_i$, giữ nguyên $\bar{\mathbf{x}}_k, \mathbf{S}_k$ của các nhóm khác, rồi gán $\mathbf{x}_{ij}$ vào $\pi_k$ có điểm phân biệt bậc hai $\hat{d}_{k,H}^Q(\mathbf{x}_{ij})$ lớn nhất theo (11-47)--(11-48).
+    Chỉ cập nhật riêng $\bar{\mathbf{x}}_{iH}$ và $\mathbf{S}_{iH}$ cho nhóm $\pi_i$, giữ nguyên $\bar{\mathbf{x}}_k, \mathbf{S}_k$ của các nhóm khác, rồi gán $\mathbf{x}_{ij}$ vào $\pi_k$ có điểm phân biệt bậc hai $\hat{d}_{k,H}^Q(\mathbf{x}_{ij})$ lớn nhất theo (11-47)--(11-48).
 \end{block}
 \vspace{15pt}
 \textbf{3.} Đếm số quan sát thực tế thuộc $\pi_i$ bị gán vào nhóm $\pi_k$ là $n_{i,k}^{(H)}$. Tổng số lần gán sai của nhóm $\pi_i$ là:
@@ -259,11 +265,11 @@ trong đó $\int_{\hat{R}_k} f_i(\mathbf{x})\,d\mathbf{x} = P(\mathbf{X} \in \ha
 \end{frame}
 
 
-\begin{frame}{c.Mở rộng Holdout cho $g$ tổng thể}{Ma trận nhầm lẫn}
+\begin{frame}{5.3. Mở rộng Holdout cho $g$ tổng thể}{Ma trận nhầm lẫn}
 \small
 \begin{center}
-\renewcommand{\arraystretch}{1.2}
-\resizebox{0.96\linewidth}{!}{%
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{8pt}
 \begin{tabular}{|l|cccc|c|c|}
 \hline
 Thực tế $\backslash$ Dự đoán & $\pi_1$ & $\pi_2$ & $\cdots$ & $\pi_g$ & Tổng & Số gán sai \\ \hline
@@ -271,13 +277,11 @@ $\pi_1$ & $n_{1,1}^{(H)}$ & $n_{1,2}^{(H)}$ & $\cdots$ & $n_{1,g}^{(H)}$ & $n_1$
 $\pi_2$ & $n_{2,1}^{(H)}$ & $n_{2,2}^{(H)}$ & $\cdots$ & $n_{2,g}^{(H)}$ & $n_2$ & $n_{2M}^{(H)}$ \\
 $\vdots$ & $\vdots$ & $\vdots$ & $\ddots$ & $\vdots$ & $\vdots$ & $\vdots$ \\
 $\pi_g$ & $n_{g,1}^{(H)}$ & $n_{g,2}^{(H)}$ & $\cdots$ & $n_{g,g}^{(H)}$ & $n_g$ & $n_{gM}^{(H)}$ \\ \hline
-\end{tabular}%
-}
+\end{tabular}
 \end{center}
 
 \vspace{0.3em}
 Từ bảng trên, ta thu được các ước lượng không chệch (gần đúng với cỡ mẫu vừa):
-\footnotesize
 \begin{itemize}
     \item \textbf{Xác suất sai có điều kiện từng cặp ($k \neq i$) và theo nhóm $\pi_i$:}
     \[
@@ -287,7 +291,7 @@ Từ bảng trên, ta thu được các ước lượng không chệch (gần đ
 
 \end{frame}
 
-\begin{frame}{C. Mở rộng Holdout cho $g$ tổng thể}{Ước lượng kỳ vọng}
+\begin{frame}{5.3. Mở rộng Holdout cho $g$ tổng thể}{Ước lượng kỳ vọng}
 \begin{itemize}
     \item \textbf{Ước lượng kỳ vọng tỷ lệ lỗi thực tế --- công thức $(11\text{-}57)$:}
     \[

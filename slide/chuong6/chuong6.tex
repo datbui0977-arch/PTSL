@@ -2,8 +2,8 @@
 \section{Phương pháp Fisher cho nhiều tổng thể}
 
 %% ---------------- Mở đầu
-\begin{frame}{Nội dung trình bày}
-  \begin{enumerate}
+\begin{frame}{7. Nội dung trình bày}
+  \begin{enumerate}[label=7.\arabic*.]
     \item Bài toán và ý tưởng của Fisher
     \item Xây dựng tiêu chuẩn và lời giải
     \item Số hàm phân biệt, ví dụ tính tay
@@ -14,7 +14,8 @@
 \end{frame}
 
 %% ---------------- 1. Bài toán
-\begin{frame}{Fisher cho nhiều tổng thể: Bài toán}
+\subsection{Bài toán và ý tưởng của Fisher}
+\begin{frame}{7.1. Fisher cho nhiều tổng thể: Bài toán}
   Có nhiều nhóm ($g$), nhiều biến ($p$) $\Rightarrow$ khó vẽ, khó quan sát.
 
   \begin{block}{Ý tưởng}
@@ -32,7 +33,7 @@
 \end{frame}
 
 %% ---------------- So sánh PCA
-\begin{frame}{Fisher khác PCA thế nào?}
+\begin{frame}{7.1. Fisher khác PCA thế nào?}
   \centering
   \renewcommand{\arraystretch}{1.5}
   \begin{tabular}{|l|c|c|}
@@ -49,7 +50,8 @@
 \end{frame}
 
 %% ---------------- 2. Giả thiết và tiêu chuẩn
-\begin{frame}{Giả thiết và tiêu chuẩn Fisher}
+\subsection{Xây dựng tiêu chuẩn và lời giải}
+\begin{frame}{7.2. Giả thiết và tiêu chuẩn Fisher}
   \textbf{Giả thiết:} không cần phân phối chuẩn, chỉ cần
   $\boldsymbol{\Sigma}_1=\dots=\boldsymbol{\Sigma}_g=\boldsymbol{\Sigma}$ (hạng đầy đủ).
 
@@ -73,7 +75,7 @@
 \end{frame}
 
 %% ---------------- Xây dựng tỉ số
-\begin{frame}{Tỉ số (11-59) từ đâu ra?}
+\begin{frame}{7.2. Tỉ số (11-59) từ đâu ra?}
   Xét $Y=\mathbf{a}'\mathbf{X}$. Với tổng thể $\pi_i$:
   \[
     \mu_{iY}=E(Y\mid\pi_i)=\mathbf{a}'\boldsymbol{\mu}_i,\qquad
@@ -89,7 +91,7 @@
 \end{frame}
 
 %% ---------------- 3. Lời giải
-\begin{frame}{Lời giải: bài toán trị riêng}
+\begin{frame}{7.2. Lời giải: bài toán trị riêng}
   Cực đại $\mathbf{a}'\mathbf{B}\mathbf{a}$ với ràng buộc $\mathbf{a}'\mathbf{W}\mathbf{a}=1$.
   Nhân tử Lagrange cho:
   \[
@@ -113,7 +115,7 @@
 \end{frame}
 
 %% ---------------- Quy trình
-\begin{frame}{Quy trình tính}
+\begin{frame}{7.2. Quy trình tính}
   \begin{enumerate}
     \item Tính $\bar{\mathbf{x}}_i$, $\mathbf{S}_i$ từng nhóm và $\bar{\mathbf{x}}=\frac1g\sum\bar{\mathbf{x}}_i$.
     \item Tính $\mathbf{B}$ và $\mathbf{W}$.
@@ -127,7 +129,8 @@
 \end{frame}
 
 %% ---------------- 4. Số hàm phân biệt tối đa
-\begin{frame}{Có tối đa bao nhiêu hàm phân biệt?}
+\subsection{Số hàm phân biệt, ví dụ tính tay}
+\begin{frame}{7.3. Có tối đa bao nhiêu hàm phân biệt?}
   $g$ vector $\boldsymbol{\mu}_i-\bar{\boldsymbol{\mu}}$ có tổng bằng $\mathbf{0}$
   $\Rightarrow$ chỉ căng được không gian tối đa $g-1$ chiều.
 
@@ -150,7 +153,7 @@
 \end{frame}
 
 %% ---------------- 5. Ví dụ 11.13
-\begin{frame}{Ví dụ 11.13: $g=3$, $p=2$}
+\begin{frame}{7.3. Ví dụ 11.13: $g=3$, $p=2$}
   \small
   \[
     \mathbf{X}_1=\begin{bmatrix}-2&5\\0&3\\-1&1\end{bmatrix},\;
@@ -179,7 +182,7 @@
 \end{frame}
 
 %% ---------------- Vector riêng
-\begin{frame}{Ví dụ 11.13: tìm vector riêng}
+\begin{frame}{7.3. Ví dụ 11.13: tìm vector riêng}
   \small
   $\mathbf{S}_{pooled}=\dfrac{\mathbf{W}}{9-3}=\begin{bmatrix}1&-1/3\\-1/3&4\end{bmatrix}$. Gọi $\mathbf{a}=(a_1,a_2)'$.
   \begin{block}{Với $\hat\lambda_1=0.956$}
@@ -194,7 +197,8 @@
 \end{frame}
 
 %% ---------------- Quy tắc phân loại
-\begin{frame}{Quy tắc phân loại Fisher}
+\subsection{Phân loại quan sát mới}
+\begin{frame}{7.4. Quy tắc phân loại Fisher}
   Đặt $Y_j=\mathbf{a}_j'\mathbf{X}$. Sau chuẩn hóa, $\mathbf{Y}$ có hiệp phương sai $\mathbf{I}$
   nên dùng được \textbf{khoảng cách Euclid}.
   \begin{block}{Quy tắc (11-67)}
@@ -209,7 +213,7 @@
 \end{frame}
 
 %% ---------------- 6. Phân loại, Ví dụ 11.16
-\begin{frame}{Phân loại quan sát mới (Ví dụ 11.16)}
+\begin{frame}{7.4. Phân loại quan sát mới (Ví dụ 11.16)}
   \small
   \begin{columns}[T]
     \begin{column}{0.54\textwidth}
@@ -259,7 +263,8 @@
 \end{frame}
 
 %% ---------------- Kết quả 11.6
-\begin{frame}{Liên hệ với điểm phân biệt tuyến tính}
+\subsection{Liên hệ với lý thuyết phân phối chuẩn}
+\begin{frame}{7.5. Liên hệ với điểm phân biệt tuyến tính}
   \[ d_i(\mathbf{x})=\boldsymbol{\mu}_i'\boldsymbol{\Sigma}^{-1}\mathbf{x}-\tfrac12\boldsymbol{\mu}_i'\boldsymbol{\Sigma}^{-1}\boldsymbol{\mu}_i+\ln p_i \]
   \begin{block}{Kết quả 11.6}
     Với $\mathbf{a}_j=\boldsymbol{\Sigma}^{-1/2}\mathbf{e}_j$, trong đó $\mathbf{e}_j$ là vector riêng của
@@ -274,7 +279,7 @@
 \end{frame}
 
 %% ---------------- Chứng minh
-\begin{frame}{Vì sao chỉ cần $s$ hàm đầu?}
+\begin{frame}{7.5. Vì sao chỉ cần $s$ hàm đầu?}
   \begin{itemize}
     \item $\mathbf{E}=[\mathbf{e}_1,\dots,\mathbf{e}_p]$ trực giao nên $\mathbf{E}\mathbf{E}'=\mathbf{I}$, suy ra
     \[ (\mathbf{x}-\boldsymbol{\mu}_i)'\boldsymbol{\Sigma}^{-1/2}\mathbf{E}\mathbf{E}'\boldsymbol{\Sigma}^{-1/2}(\mathbf{x}-\boldsymbol{\mu}_i)=\sum_{j=1}^p\left[\mathbf{a}_j'(\mathbf{x}-\boldsymbol{\mu}_i)\right]^2 \]
@@ -287,7 +292,7 @@
 \end{frame}
 
 %% ---------------- Độ tách
-\begin{frame}{Vì sao các hàm đầu quan trọng hơn?}
+\begin{frame}{7.5. Vì sao các hàm đầu quan trọng hơn?}
   \[
     \Delta_S^2=\sum_{i=1}^g(\boldsymbol{\mu}_i-\bar{\boldsymbol{\mu}})'\boldsymbol{\Sigma}^{-1}(\boldsymbol{\mu}_i-\bar{\boldsymbol{\mu}})
     =\lambda_1+\lambda_2+\dots+\lambda_s
@@ -300,7 +305,8 @@
 \end{frame}
 
 %% ---------------- Dầu thô
-\begin{frame}{Ví dụ 11.14: dữ liệu dầu thô}
+\subsection{Ứng dụng trên dữ liệu thực và kết luận}
+\begin{frame}{7.6. Ví dụ 11.14: dữ liệu dầu thô}
   \small
   56 mẫu, 3 địa tầng ($38+11+7$), 5 biến: vanadi, $\sqrt{\text{sắt}}$, $\sqrt{\text{beri}}$,
   $1/$hydrocacbon no, hydrocacbon thơm.
@@ -316,7 +322,7 @@
 \end{frame}
 
 %% ---------------- Thể thao
-\begin{frame}{Ví dụ 11.15: dữ liệu thể thao}
+\begin{frame}{7.6. Ví dụ 11.15: dữ liệu thể thao}
   670 vận động viên Đại học Wisconsin, làm trắc nghiệm nhân cách MMPI.
   \begin{itemize}
     \item Hàm 1 ($34.4\%$): tương quan mạnh với thang Mf ($r=-0.78$), hiểu là chiều \textbf{sở thích}.
@@ -329,7 +335,7 @@
 \end{frame}
 
 %% ---------------- 7. Ứng dụng và kết luận
-\begin{frame}{Đánh giá và kết luận}
+\begin{frame}{7.6. Đánh giá và kết luận}
   \small
   \textbf{Kiểm tra chất lượng} bằng tỉ lệ lỗi holdout:
   \[
