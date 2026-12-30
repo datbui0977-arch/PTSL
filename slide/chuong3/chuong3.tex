@@ -89,8 +89,8 @@ Nhận xét:
   \begin{align*}
     (\bar{x}_1 - \bar{x}_2)' S_{\text{pooled}}^{-1} x_0 - \frac{1}{2}(\bar{x}_1 - \bar{x}_2)' S_{\text{pooled}}^{-1} (\bar{x}_1 + \bar{x}_2) \ge \ln\left[\left(\frac{c(1|2)}{c(2|1)}\right)\left(\frac{p_2}{p_1}\right)\right]
   \end{align*}
-  ngược lại gán vào $\pi_2$. Khi $\pi_1, \pi_2$ chuẩn, $\Sigma_1 = \Sigma_2 = \Sigma$, và $\left(\frac{c(1|2)}{c(2|1)}\right)\left(\frac{p_2}{p_1}\right) = 1$, quy tắc Fisher (11-25) tương đương quy tắc (11-18).
-  \item Với hai tổng thể chuẩn cùng $\Sigma$, có thể dựa trên $D^2$ để kiểm định giả thuyết $H_0: \mu_1 = \mu_2$ (xem xét ý nghĩa của sự tách biệt).
+  ngược lại gán vào $\pi_2$. Khi $\pi_1, \pi_2$ phân phối chuẩn, $\Sigma_1 = \Sigma_2 = \Sigma$, và $\left(\frac{c(1|2)}{c(2|1)}\right)\left(\frac{p_2}{p_1}\right) = 1$, quy tắc Fisher (11-25) tương đương quy tắc (11-18).
+  \item Với hai tổng thể phân phối chuẩn cùng $\Sigma$, có thể dựa trên $D^2$ để kiểm định giả thuyết $H_0: \mu_1 = \mu_2$ (xem xét ý nghĩa của sự tách biệt).
   \item Tách biệt có ý nghĩa thống kê không tự động suy ra phân loại tốt — cần đánh giá tỉ lệ lỗi.
 \end{itemize}
 \end{frame}
@@ -128,7 +128,7 @@ Ví dụ 11.5 — Tính OER khi $p_1 = p_2 = \frac{1}{2}$, $f_1(x)$ và $f_2(x)$
 
 \begin{frame}{4.2. Các chỉ số đánh giá tỉ lệ lỗi (OER, AER, APER)}
 \begin{itemize}
-  \item Do $Y$ là tổ hợp tuyến tính của các biến ngẫu nhiên chuẩn, hai hàm mật độ $f_1(y)$ và $f_2(y)$ là chuẩn đơn biến (Kết quả 4.2) với trung bình và phương sai:
+  \item Do $Y = a' X$ là tổ hợp tuyến tính của các biến ngẫu nhiên chuẩn, hai hàm mật độ $f_1(y)$ và $f_2(y)$ là chuẩn đơn biến (Kết quả 4.2) với trung bình và phương sai:
   \begin{align*}
     \mu_{1Y} &= a'\mu_1 = (\mu_1 - \mu_2)'\Sigma^{-1}\mu_1 \\[4pt]
     \mu_{2Y} &= a'\mu_2 = (\mu_1 - \mu_2)'\Sigma^{-1}\mu_2 \\[4pt]
@@ -249,36 +249,4 @@ Ví dụ 11.6 (dữ liệu máy cắt cỏ ở Ví dụ 11.1; $n_1 = 12$ sở h�
 \[
   \text{APER} = \frac{2 + 2}{12 + 12} \times 100\% = \frac{4}{24} \times 100\% \approx 16.7\%
 \]
-\end{frame}
-
-\begin{frame}{4.2. Các chỉ số đánh giá tỉ lệ lỗi (OER, AER, APER)}
-Tổng hợp các chỉ số đánh giá tỉ lệ lỗi:
-
-\vspace{0.3em}
-\centering
-{\scriptsize
-\renewcommand{\arraystretch}{1.1}
-\setlength{\extrarowheight}{1.5pt}
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{l|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X}
-  \hline
-  Tiêu chí & OER & AER & APER \\
-  \hline
-  Công thức & $p_1 \int_{R_2} f_1(x)\,dx + p_2 \int_{R_1} f_2(x)\,dx$ & $p_1 \int_{\hat{R}_2} f_1(x)\,dx + p_2 \int_{\hat{R}_1} f_2(x)\,dx$ & $\frac{n_{1M} + n_{2M}}{n_1 + n_2}$\rule[-5pt]{0pt}{15pt} \\
-  Miền phân loại & Miền tối ưu $R_1, R_2$ theo (11-7b) & Miền mẫu $\hat{R}_1, \hat{R}_2$ (từ $n_1, n_2$ quan sát) & Miền mẫu $\hat{R}_1, \hat{R}_2$ (từ $n_1, n_2$ quan sát) \\
-  Đánh giá trên & Mật độ tổng thể $f_1(x), f_2(x)$ & Mật độ tổng thể $f_1(x), f_2(x)$ & Tập huấn luyện (không phụ thuộc dạng $f_1, f_2$) \\
-  Tính trực tiếp & Không (nếu không biết $f_1, f_2$) & Không (nếu không biết $f_1, f_2$) & Có (qua ma trận nhầm lẫn) \\
-  Ý nghĩa & Cận dưới lý thuyết (minimum TPM) & Xác suất phân loại sai của hàm phân loại mẫu trên mẫu tương lai ($\text{AER} \ge \text{OER}$) & Ước lượng đơn giản sai số của hàm phân loại mẫu \\
-  Hạn chế & Phụ thuộc $f_1(x), f_2(x)$ hiếm khi biết trong thực tế & Phụ thuộc $f_1(x), f_2(x)$ hiếm khi biết trong thực tế & Có xu hướng ước lượng thấp hơn AER (chỉ giảm sai lệch khi $n_1, n_2$ rất lớn) \\
-  \hline
-\end{tabularx}
-}
-
-\vspace{0.4em}
-{\footnotesize
-\begin{itemize}
-  \item Nguyên nhân APER ước lượng thấp: dùng cùng một dữ liệu để vừa xây dựng vừa đánh giá hàm phân loại.
-  \item Hướng tiếp theo: phương pháp Holdout của Lachenbruch.
-\end{itemize}
-}
 \end{frame}
