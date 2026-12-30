@@ -1,7 +1,4 @@
-
 \section{Phương pháp Fisher cho nhiều tổng thể}
-
-%% ---------------- Mở đầu
 
 %% ---------------- 1. Bài toán
 \subsection{Bài toán và ý tưởng của Fisher}
@@ -24,24 +21,85 @@
 
 %% ---------------- So sánh PCA
 \begin{frame}{7.1. Fisher khác PCA thế nào?}
-  \centering
-  \renewcommand{\arraystretch}{1.5}
-  \begin{tabular}{|l|c|c|}
-    \hline
-     & \textbf{PCA} & \textbf{Fisher}\\ \hline
-    Dùng nhãn nhóm & Không & Có\\ \hline
-    Đại lượng cực đại & Phương sai chung & Giữa nhóm / trong nhóm\\ \hline
-    Mục đích & Nén dữ liệu & Tách nhóm, phân loại\\ \hline
-  \end{tabular}
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \centering
+      \scriptsize
+      \setlength{\tabcolsep}{4pt}
+      \renewcommand{\arraystretch}{1.45}
+      \begin{tabular}{|l|c|c|}
+        \hline
+         & \textbf{PCA} & \textbf{Fisher}\\ \hline
+        Dùng nhãn nhóm & Không & Có\\ \hline
+        Đại lượng cực đại & Phương sai chung & Giữa / trong nhóm\\ \hline
+        Mục đích & Nén dữ liệu & Tách nhóm, phân loại\\ \hline
+      \end{tabular}
 
-  \begin{alertblock}{Lưu ý}
-    Hướng có phương sai lớn nhất chưa chắc là hướng tách nhóm tốt nhất.
-  \end{alertblock}
+      \medskip
+      \begin{alertblock}{Lưu ý}
+        \footnotesize Hướng có phương sai lớn nhất chưa chắc là hướng tách nhóm tốt nhất.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.86, >=Stealth]
+        \begin{scope}[rotate=30]
+          %% Hai nhóm dạng elip dẹt song song
+          \filldraw[fill=hustmain!15, draw=hustmain, thick]
+            (0, 0.68) ellipse [x radius=1.50, y radius=0.28];
+          \filldraw[fill=hustcrimson!15, draw=hustcrimson, thick]
+            (0,-0.68) ellipse [x radius=1.50, y radius=0.28];
+
+          %% Các điểm mẫu minh họa
+          \foreach \x/\y in {-1.15/0.74, -0.80/0.56, -0.42/0.80, -0.12/0.55,
+                             0.15/0.76, 0.48/0.82, 0.68/0.56, 0.95/0.73, 1.18/0.65} {
+            \fill[hustmain] (\x,\y) circle (1.35pt);
+          }
+          \foreach \x/\y in {-1.18/-0.64, -0.85/-0.78, -0.48/-0.56, -0.15/-0.79,
+                             0.12/-0.60, 0.45/-0.76, 0.72/-0.58, 0.98/-0.74, 1.16/-0.65} {
+            \node[fill=hustcrimson, inner sep=1.15pt] at (\x,\y) {};
+          }
+
+          %% Đường gióng chiếu từ tâm hai nhóm
+          \draw[dotted, gray!80, thin] (0, 0.68) -- (0,-1.45);
+          \draw[dotted, gray!80, thin] (0,-0.68) -- (0,-1.45);
+          \draw[dotted, gray!80, thin] (0, 0.68) -- (-2.05, 0.68);
+          \draw[dotted, gray!80, thin] (0,-0.68) -- (-2.05,-0.68);
+
+          %% Trục PCA và phân phối hình chiếu chồng lấn
+          \draw[->, very thick, dashed, hustorange!90!black] (-1.85,-1.45) -- (1.95,-1.45);
+          \draw[hustmain, thick, domain=-1.55:1.55, samples=40]
+            plot (\x, {-1.45 - 0.38*exp(-(\x-0.08)*(\x-0.08)/0.45)});
+          \draw[hustcrimson, thick, domain=-1.55:1.55, samples=40]
+            plot (\x, {-1.45 - 0.38*exp(-(\x+0.08)*(\x+0.08)/0.45)});
+
+          %% Trục Fisher và phân phối hình chiếu tách hẳn
+          \draw[->, very thick, green!55!black] (-2.05,-1.25) -- (-2.05, 1.40);
+          \draw[hustmain, thick, domain=0.10:1.26, samples=35]
+            plot ({-2.05 - 0.44*exp(-(\x-0.68)*(\x-0.68)/0.07)}, \x);
+          \draw[hustcrimson, thick, domain=-1.26:-0.10, samples=35]
+            plot ({-2.05 - 0.44*exp(-(\x+0.68)*(\x+0.68)/0.07)}, \x);
+
+          %% Nhãn nhóm và trục
+          \node[font=\scriptsize\bfseries, text=hustmain] at (0.85, 1.15) {$\pi_1$};
+          \node[font=\scriptsize\bfseries, text=hustcrimson] at (1.72,-0.55) {$\pi_2$};
+          \node[below, align=center, font=\scriptsize\bfseries, text=hustorange!90!black]
+            at (1.25,-2.02) {Hướng PCA\\(chồng lấn)};
+          \node[above, align=center, font=\scriptsize\bfseries, text=green!50!black]
+            at (-2.05, 1.46) {Hướng Fisher\\(tách hẳn)};
+        \end{scope}
+      \end{tikzpicture}
+
+      \scriptsize Hình chiếu hai nhóm elip dẹt lên trục PCA và trục Fisher
+    \end{column}
+  \end{columns}
 \end{frame}
 
 %% ---------------- 2. Giả thiết và tiêu chuẩn
 \subsection{Xây dựng tiêu chuẩn và lời giải}
 \begin{frame}{7.2. Giả thiết và tiêu chuẩn Fisher}
+  \small
+  \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}\setlength{\jot}{1pt}
   \textbf{Giả thiết:} không cần phân phối chuẩn, chỉ cần
   $\boldsymbol{\Sigma}_1=\dots=\boldsymbol{\Sigma}_g=\boldsymbol{\Sigma}$ (hạng đầy đủ).
 
@@ -51,17 +109,22 @@
   \]
 
   \begin{block}{Cần cực đại}
+    \vspace{-4pt}
     \[
       \frac{\mathbf{a}'\mathbf{B}_\mu\mathbf{a}}{\mathbf{a}'\boldsymbol{\Sigma}\mathbf{a}}
       =\frac{\text{biến thiên giữa các nhóm}}{\text{biến thiên trong nhóm}}
+      \tag{11-59}
     \]
+    \vspace{-4pt}
   \end{block}
 
-  Với dữ liệu mẫu, thay bằng:
-  \[
-    \mathbf{B}=\sum_{i=1}^{g}(\bar{\mathbf{x}}_i-\bar{\mathbf{x}})(\bar{\mathbf{x}}_i-\bar{\mathbf{x}})',
-    \qquad \mathbf{W}=\sum_{i=1}^{g}(n_i-1)\mathbf{S}_i=(n-g)\,\mathbf{S}_{\text{pooled}}
-  \]
+  \vspace{2pt}
+  Với dữ liệu mẫu ($\bar{\mathbf{x}}=\tfrac1g\sum_{i=1}^{g}\bar{\mathbf{x}}_i$), thay bằng:
+  \begin{align*}
+    \mathbf{B} &= \sum_{i=1}^{g}(\bar{\mathbf{x}}_i-\bar{\mathbf{x}})(\bar{\mathbf{x}}_i-\bar{\mathbf{x}})' \tag{11-60}\\
+    \mathbf{W} &= \sum_{i=1}^{g}(n_i-1)\mathbf{S}_i=(n-g)\,\mathbf{S}_{\text{pooled}},
+    \qquad n=n_1+\dots+n_g
+  \end{align*}
 \end{frame}
 
 %% ---------------- Xây dựng tỉ số
@@ -82,6 +145,8 @@
 
 %% ---------------- 3. Lời giải
 \begin{frame}{7.2. Lời giải: bài toán trị riêng}
+  \small
+  \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
   Cực đại $\mathbf{a}'\mathbf{B}\mathbf{a}$ với ràng buộc $\mathbf{a}'\mathbf{W}\mathbf{a}=1$.
   Nhân tử Lagrange cho:
   \[
@@ -91,9 +156,9 @@
   \]
 
   \begin{itemize}
-    \item Giá trị của tỉ số đúng bằng $\lambda$.
-    \item $\hat\lambda_1$ lớn nhất $\Rightarrow$ hàm phân biệt thứ nhất $\hat y_1=\hat{\mathbf{a}}_1'\mathbf{x}$.
-    \item Trị riêng kế tiếp $\Rightarrow$ hàm thứ hai, không tương quan với hàm thứ nhất.
+    \item Giá trị của tỉ số đúng bằng $\lambda$; $\hat\lambda_1$ lớn nhất $\Rightarrow$ hàm phân biệt thứ nhất $\hat y_1=\hat{\mathbf{a}}_1'\mathbf{x}$.
+    \item Trị riêng kế tiếp $\Rightarrow$ hàm thứ hai, không tương quan với hàm thứ nhất ($\mathbf{a}'\mathbf{S}_{\text{pooled}}\hat{\mathbf{a}}_1=0$).
+    \item Do $\mathbf{W}=(n-g)\mathbf{S}_{\text{pooled}}$, ràng buộc $\mathbf{a}'\mathbf{W}\mathbf{a}=1$ hay $\mathbf{a}'\mathbf{S}_{\text{pooled}}\mathbf{a}=1$ chỉ khác một hằng số, \textbf{hướng $\mathbf{a}$ không đổi}.
   \end{itemize}
 
   \begin{alertblock}{Chuẩn hóa}
@@ -101,6 +166,7 @@
       \hat{\mathbf{a}}_i'\,\mathbf{S}_{\text{pooled}}\,\hat{\mathbf{a}}_k=
       \begin{cases}1, & i=k\\ 0, & i\neq k\end{cases}
     \]
+    \footnotesize Ma trận $\mathbf{W}^{-1}\mathbf{B}$ không đối xứng nên các vector riêng không vuông góc theo nghĩa thông thường ($\hat{\mathbf{a}}_i'\hat{\mathbf{a}}_k\neq 0$), mà chỉ ``vuông góc'' theo $\mathbf{S}_{\text{pooled}}$.
   \end{alertblock}
 \end{frame}
 
@@ -134,12 +200,33 @@
     \hline
     \textbf{Số biến} & \textbf{Số tổng thể} & \textbf{Số hàm tối đa}\\ \hline
     $p$ bất kỳ & $g=2$ & 1\\ \hline
-    $p$ bất kỳ & $g=3$ & 2\\ \hline
-    $p=2$ & $g$ bất kỳ & 2\\ \hline
+    $p\ge 2$ & $g=3$ & 2\\ \hline
+    $p=2$ & $g\ge 3$ & 2\\ \hline
   \end{tabular}
 
   \medskip
-  Ví dụ: 3 nhóm thì luôn biểu diễn được trên mặt phẳng.
+  Ví dụ: 3 nhóm thì luôn biểu diễn được tối đa trên mặt phẳng.
+\end{frame}
+
+%% ---------------- Nối với trường hợp g=2
+\begin{frame}{7.3. Trường hợp đặc biệt $g=2$: nối với mục 4.1}
+  Khi $g=2$, ta có $\bar{\mathbf{x}}=\tfrac12(\bar{\mathbf{x}}_1+\bar{\mathbf{x}}_2)$.
+  Đặt $\mathbf{d}=\bar{\mathbf{x}}_1-\bar{\mathbf{x}}_2$, khi đó
+  $\bar{\mathbf{x}}_1-\bar{\mathbf{x}}=\tfrac12\mathbf{d}$ và $\bar{\mathbf{x}}_2-\bar{\mathbf{x}}=-\tfrac12\mathbf{d}$, suy ra:
+  \[
+    \mathbf{B}=\frac12\mathbf{d}\mathbf{d}',\qquad \mathbf{d}=\bar{\mathbf{x}}_1-\bar{\mathbf{x}}_2
+  \]
+  Vì $\operatorname{rank}(\mathbf{B})=1$, ma trận $\mathbf{W}^{-1}\mathbf{B}$ chỉ có \textbf{một trị riêng khác $0$}:
+  \[
+    \mathbf{W}^{-1}\mathbf{B}\mathbf{a}
+    =\frac12(\mathbf{d}'\mathbf{a})\,\mathbf{W}^{-1}\mathbf{d}=\lambda\mathbf{a}
+    \;\Longrightarrow\;
+    \hat{\mathbf{a}}\propto \mathbf{W}^{-1}\mathbf{d}\propto \mathbf{S}_{\text{pooled}}^{-1}(\bar{\mathbf{x}}_1-\bar{\mathbf{x}}_2)
+  \]
+  \begin{block}{Liên hệ với Kết quả 11.3 (mục 4.1)}
+    Đây chính là hướng phân biệt Fisher cho hai tổng thể $\hat y=(\bar{\mathbf{x}}_1-\bar{\mathbf{x}}_2)'\mathbf{S}_{\text{pooled}}^{-1}\mathbf{x}$
+    (chỉ khác hằng số tỉ lệ). Phương pháp nhiều tổng thể là \textbf{mở rộng tự nhiên} của trường hợp hai tổng thể.
+  \end{block}
 \end{frame}
 
 %% ---------------- 5. Ví dụ 11.13
@@ -163,25 +250,25 @@
   \]
   \[
     \lambda^2-1.2571\lambda+0.2881=0
-    \;\Rightarrow\; \hat\lambda_1=0.956,\quad \hat\lambda_2=0.301
+    \;\Rightarrow\; \hat\lambda_1=0.9556,\quad \hat\lambda_2=0.3015
   \]
   \begin{block}{Hai hàm phân biệt}
     \[ \hat y_1=0.386x_1+0.495x_2,\qquad \hat y_2=0.938x_1-0.112x_2 \]
   \end{block}
-  Hàm thứ nhất chiếm $0.956/1.257\approx 76\%$ độ tách.
+  Hàm thứ nhất chiếm $0.9556/1.2571\approx 76\%$ độ tách.
 \end{frame}
 
 %% ---------------- Vector riêng
 \begin{frame}{7.3. Ví dụ 11.13: tìm vector riêng}
   \small
   $\mathbf{S}_{\text{pooled}}=\dfrac{\mathbf{W}}{9-3}=\begin{bmatrix}1&-1/3\\-1/3&4\end{bmatrix}$. Gọi $\mathbf{a}=(a_1,a_2)'$.
-  \begin{block}{Với $\hat\lambda_1=0.956$}
-    $(0.3571-0.956)a_1+0.4667a_2=0\Rightarrow a_2\approx1.283\,a_1$.\\
-    $\mathbf{a}'\mathbf{S}_{\text{pooled}}\mathbf{a}\approx6.72\,a_1^2=1\Rightarrow\hat{\mathbf{a}}_1=(0.386,\;0.495)'$
+  \begin{block}{Với $\hat\lambda_1=0.9556$}
+    $(0.3571-0.9556)a_1+0.4667a_2=0\Rightarrow a_2\approx 1.282\,a_1$.\\
+    $\mathbf{a}'\mathbf{S}_{\text{pooled}}\mathbf{a}\approx 6.72\,a_1^2=1\Rightarrow\hat{\mathbf{a}}_1=(0.386,\;0.495)'$
   \end{block}
-  \begin{block}{Với $\hat\lambda_2=0.301$}
-    $(0.3571-0.3015)a_1+0.4667a_2=0\Rightarrow a_2\approx-0.119\,a_1$.\\
-    $\mathbf{a}'\mathbf{S}_{\text{pooled}}\mathbf{a}\approx1.14\,a_1^2=1\Rightarrow\hat{\mathbf{a}}_2=(0.938,\;-0.112)'$
+  \begin{block}{Với $\hat\lambda_2=0.3015$}
+    $(0.3571-0.3015)a_1+0.4667a_2=0\Rightarrow a_2\approx -0.119\,a_1$.\\
+    $\mathbf{a}'\mathbf{S}_{\text{pooled}}\mathbf{a}\approx 1.14\,a_1^2=1\Rightarrow\hat{\mathbf{a}}_2=(0.938,\;-0.112)'$
   \end{block}
   Đổi dấu cả vector riêng cũng được, khoảng cách bình phương không đổi.
 \end{frame}
@@ -212,7 +299,7 @@
         \sum_{j=1}^{r}(\hat y_j-\bar y_{kj})^2,
         \qquad \bar y_{kj}=\hat{\mathbf{a}}_j'\bar{\mathbf{x}}_k
       \]
-      Với $\mathbf{x}_0=(1,3)'$: $\hat y_1=1.87$, $\hat y_2=0.60$.
+      Với $\mathbf{x}_0=(1,3)'$: $\hat y_1\approx 1.87$, $\hat y_2\approx 0.60$.
 
       \medskip
       \centering
@@ -220,9 +307,9 @@
       \begin{tabular}{|c|c|c|c|}
         \hline
         Nhóm $k$ & $\bar y_{k1}$ & $\bar y_{k2}$ & Khoảng cách$^2$\\ \hline
-        1 & $1.10$ & $-1.27$ & $4.09$\\ \hline
-        2 & $2.37$ & $0.49$ & $\mathbf{0.26}$\\ \hline
-        3 & $-0.99$ & $0.22$ & $8.32$\\ \hline
+        1 & $1.10$ & $-1.27$ & $\approx 4.09$\\ \hline
+        2 & $2.37$ & $0.49$ & $\approx \mathbf{0.26}$\\ \hline
+        3 & $-0.99$ & $0.22$ & $\approx 8.32$\\ \hline
       \end{tabular}
 
       \medskip
@@ -247,7 +334,7 @@
         \end{axis}
       \end{tikzpicture}
 
-      \hustcaption[Hình]{Điểm phân biệt của ba nhóm (dấu $\times$: trung bình nhóm)}
+      \centering\scriptsize Dấu $\times$: trung bình nhóm
     \end{column}
   \end{columns}
 \end{frame}
@@ -270,10 +357,17 @@
 
 %% ---------------- Chứng minh
 \begin{frame}{7.5. Vì sao chỉ cần $s$ hàm đầu?}
+  \small
+  \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
   \begin{itemize}
     \item $\mathbf{E}=[\mathbf{e}_1,\dots,\mathbf{e}_p]$ trực giao nên $\mathbf{E}\mathbf{E}'=\mathbf{I}$, suy ra
     \[ (\mathbf{x}-\boldsymbol{\mu}_i)'\boldsymbol{\Sigma}^{-1/2}\mathbf{E}\mathbf{E}'\boldsymbol{\Sigma}^{-1/2}(\mathbf{x}-\boldsymbol{\mu}_i)=\sum_{j=1}^p\left[\mathbf{a}_j'(\mathbf{x}-\boldsymbol{\mu}_i)\right]^2 \]
-    \item Với $j>s$ (trị riêng 0): $\mathbf{a}_j$ vuông góc với mọi $\boldsymbol{\mu}_i-\bar{\boldsymbol{\mu}}$.
+    \item Với $j>s$ (trị riêng $\lambda_j=0$), do $\mathbf{a}_j=\boldsymbol{\Sigma}^{-1/2}\mathbf{e}_j$ nên:
+    \[
+      \mathbf{e}_j'\boldsymbol{\Sigma}^{-1/2}\mathbf{B}_\mu\boldsymbol{\Sigma}^{-1/2}\mathbf{e}_j
+      =\sum_{i=1}^{g}\left[\mathbf{a}_j'(\boldsymbol{\mu}_i-\bar{\boldsymbol{\mu}})\right]^2=0
+    \]
+    suy ra từng số hạng bằng $0$, tức $\mathbf{a}_j'(\boldsymbol{\mu}_i-\bar{\boldsymbol{\mu}})=0$ với mọi $i$.
     \item Do đó $\mathbf{a}_j'(\boldsymbol{\mu}_k-\boldsymbol{\mu}_i)=0$, tức $\mu_{kY_j}=\mu_{iY_j}$.
   \end{itemize}
   \begin{block}{Kết luận}
@@ -283,62 +377,166 @@
 
 %% ---------------- Độ tách
 \begin{frame}{7.5. Vì sao các hàm đầu quan trọng hơn?}
+  \small
   \[
     \Delta_S^2=\sum_{i=1}^g(\boldsymbol{\mu}_i-\bar{\boldsymbol{\mu}})'\boldsymbol{\Sigma}^{-1}(\boldsymbol{\mu}_i-\bar{\boldsymbol{\mu}})
     =\lambda_1+\lambda_2+\dots+\lambda_s
   \]
   \begin{itemize}
-    \item Hàm thứ $j$ đóng góp đúng $\lambda_j$ vào độ tách.
+    \item Hàm thứ $j$ đóng góp đúng $\lambda_j$ vào tổng độ tách $\Delta_S^2$.
     \item Nếu $\lambda_{r+1}+\dots+\lambda_s$ nhỏ thì bỏ các hàm sau mà mất rất ít thông tin.
     \item Ví dụ 11.13: hàm 1 chiếm khoảng $76\%$, hàm 2 khoảng $24\%$.
   \end{itemize}
+
+  \begin{block}{Lưu ý khi áp dụng trên dữ liệu mẫu}
+    Đẳng thức $\Delta_S^2=\sum\lambda_j$ viết cho tổng thể (trị riêng của $\boldsymbol{\Sigma}^{-1}\mathbf{B}_\mu$).
+    Trên mẫu, $\mathbf{S}_{\text{pooled}}^{-1}\mathbf{B}=(n-g)\mathbf{W}^{-1}\mathbf{B}$ nên trị riêng gấp $(n-g)$ lần trị riêng của $\mathbf{W}^{-1}\mathbf{B}$
+    (Ví dụ 11.13: $5.73$ và $1.81$, gấp $6$ lần $0.9556$ và $0.3015$), nhưng \textbf{tỉ lệ đóng góp $76\% / 24\%$ thì không đổi}.
+  \end{block}
 \end{frame}
 
-%% ---------------- Dầu thô
+%% ---------------- Dầu thô (công thức)
 \subsection{Ứng dụng trên dữ liệu thực và kết luận}
 \begin{frame}{7.6. Ví dụ 11.14: dữ liệu dầu thô}
   \small
-  56 mẫu, 3 địa tầng ($38+11+7$), 5 biến: vanadi, $\sqrt{\text{sắt}}$, $\sqrt{\text{beri}}$,
-  $1/$hydrocacbon no, hydrocacbon thơm.
+  56 mẫu dầu thô từ $g=3$ địa tầng: \textbf{Wilhelm} ($7$), \textbf{Sub-Mulinia} ($11$), \textbf{Upper} ($38$);
+  $p=5$ biến: vanadi, $\sqrt{\text{sắt}}$, $\sqrt{\text{beri}}$, $1/$hydrocacbon no, hydrocacbon thơm.
   \begin{align*}
-    \hat y_1&=.312(x_1-6.180)-.710(x_2-5.081)+2.764(x_3-.511)\\
-    &\quad+11.809(x_4-.201)-.235(x_5-6.434)\\
-    \hat y_2&=.169(x_1-6.180)-.245(x_2-5.081)-2.046(x_3-.511)\\
-    &\quad-24.453(x_4-.201)-.378(x_5-6.434)
+    \hat y_1&=0.312(x_1-6.180)-0.710(x_2-5.081)+2.764(x_3-0.511)\\
+    &\quad+11.809(x_4-0.201)-0.235(x_5-6.434)\\
+    \hat y_2&=0.169(x_1-6.180)-0.245(x_2-5.081)-2.046(x_3-0.511)\\
+    &\quad-24.453(x_4-0.201)-0.378(x_5-6.434)
   \end{align*}
-  \begin{alertblock}{Lưu ý về $\mathbf{B}$}
-    $\hat\lambda=4.354;\;0.559$ ứng với $\mathbf{B}$ có trọng số $n_i$. Theo đúng (11-60) thì được khoảng $0.313;\;0.050$.
-  \end{alertblock}
+  \begin{block}{Tỉ lệ độ tách}
+    Với ma trận $\mathbf{B}$ có trọng số $n_i$ (theo sách): $\hat\lambda_1=4.354$ ($88.6\%$) và $\hat\lambda_2=0.559$ ($11.4\%$).
+  \end{block}
+  \vspace{2pt}
+  {\footnotesize\textit{Chú thích:} Dù dùng $\mathbf{B}$ có trọng số $n_i$ hay theo công thức (11-60), hàm thứ nhất $\hat y_1$ đều chiếm khoảng \textbf{86--89\%} tổng độ tách.}
+\end{frame}
+
+%% ---------------- Dầu thô (biểu đồ Hình 11.12)
+\begin{frame}{7.6. Ví dụ 11.14: biểu đồ phân tán theo $(\hat y_1,\hat y_2)$}
+  \small
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[
+          width=\linewidth, height=0.66\textheight,
+          xmin=-5.7, xmax=3.3, ymin=-2.6, ymax=3.2,
+          xlabel={$\hat y_1\;(88.6\%)$}, ylabel={$\hat y_2\;(11.4\%)$},
+          tick label style={font=\scriptsize}, label style={font=\scriptsize},
+          grid=major, grid style={gray!20},
+          legend style={font=\tiny, at={(0.5,1.03)}, anchor=south, legend columns=3}
+        ]
+          \addplot[only marks, mark=*, mark size=1.7pt, hustcrimson]
+            coordinates {
+              (-4.41,-1.48) (-5.22,-1.26) (-3.44,-1.29) (-5.03,-1.42)
+              (-4.90,-1.03) (-3.87,-0.75) (-3.76,-0.59)
+            };
+          \addplot[only marks, mark=square*, mark size=1.6pt, hustmain]
+            coordinates {
+              (-2.93,1.45) (-1.39,0.89) (-1.29,2.34) (0.63,2.87)
+              (-1.48,1.87) (0.02,1.27) (-1.64,1.58) (-1.53,2.43)
+              (-2.39,-0.61) (-3.09,1.71) (-3.78,-1.09)
+            };
+          \addplot[only marks, mark=triangle*, mark size=1.9pt, green!55!black]
+            coordinates {
+              (1.60,-1.56) (2.00,0.20) (0.22,1.86) (2.36,-1.11) (1.33,0.10)
+              (2.75,0.80) (2.07,-0.37) (1.17,-0.66) (2.41,-0.99) (1.64,-0.73)
+              (1.07,-0.54) (2.44,-2.29) (1.08,-0.67) (2.34,-0.11) (0.48,-0.55)
+              (1.07,-0.56) (2.03,-0.23) (2.78,0.09) (0.73,0.30) (0.04,0.21)
+              (2.46,-0.15) (1.81,0.27) (1.23,-1.86) (-0.56,0.65) (0.68,-0.36)
+              (1.25,-0.53) (2.00,0.31) (2.67,-1.67) (0.34,-0.74) (0.93,0.84)
+              (2.33,0.39) (0.64,1.23) (-0.19,1.72) (0.58,1.74) (-0.61,-0.91)
+              (0.43,1.00) (0.41,-1.97) (1.44,-0.04)
+            };
+          \legend{Wilhelm (7), Sub-Mulinia (11), Upper (38)}
+          \addplot[only marks, mark=x, mark size=4.5pt, very thick, black, forget plot]
+            coordinates {(-4.37,-1.12) (-1.72,1.34) (1.30,-0.18)};
+        \end{axis}
+      \end{tikzpicture}
+
+      \scriptsize Hình 11.12 (dữ liệu Bảng 11.7). Dấu $\times$: trung bình từng địa tầng
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Nhận xét mức độ tách}
+        \begin{itemize}
+          \item Ba địa tầng \textbf{tách khá rõ} trong mặt phẳng $(\hat y_1,\hat y_2)$.
+          \item Trục $\hat y_1$ ($88.6\%$) tách hẳn tầng \textbf{Wilhelm} (bên trái) khỏi \textbf{Upper} (bên phải), không chồng lấn.
+          \item Trục $\hat y_2$ ($11.4\%$) góp phần tách \textbf{Sub-Mulinia} lên phía trên, chỉ còn vài điểm giao thoa ở biên.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 %% ---------------- Thể thao
 \begin{frame}{7.6. Ví dụ 11.15: dữ liệu thể thao}
-  670 vận động viên Đại học Wisconsin, làm trắc nghiệm nhân cách MMPI.
+  \small
+  670 vận động viên Đại học Wisconsin thuộc $g=12$ môn thể thao, đo trên $p=13$ biến
+  (các thang đo nhân cách MMPI) $\Rightarrow$ có tối đa $s=\min(11,\,13)=11$ hàm phân biệt.
+
+  \medskip
+  Gọi $r$ là \textbf{hệ số tương quan giữa hàm phân biệt với từng biến gốc}:
   \begin{itemize}
     \item Hàm 1 ($34.4\%$): tương quan mạnh với thang Mf ($r=-0.78$), hiểu là chiều \textbf{sở thích}.
-    \item Hàm 2 ($18.3\%$): liên quan Sc, F, D ($r=0.66;\,0.54;\,0.50$), hiểu là \textbf{thích nghi tâm lý}.
-    \item Kiểm định trung bình có ý nghĩa ở mức $5\%$ nhưng các nhóm vẫn \textbf{tách không tốt}.
+    \item Hàm 2 ($18.3\%$): tương quan với Sc, F, D ($r=0.66;\,0.54;\,0.50$), hiểu là \textbf{thích nghi tâm lý}.
+    \item Hai hàm đầu chỉ chiếm $34.4\%+18.3\%\approx 53\%$ độ tách $\Rightarrow$ biểu đồ 2 chiều \textbf{tách nhóm kém}, dù kiểm định trung bình có ý nghĩa ở mức $5\%$.
   \end{itemize}
   \begin{alertblock}{Bài học}
-    Có ý nghĩa thống kê (do mẫu lớn) không đồng nghĩa với phân loại tốt.
+    Có ý nghĩa thống kê (do cỡ mẫu lớn, $n=670$) không đồng nghĩa với phân loại tốt.
   \end{alertblock}
 \end{frame}
 
-%% ---------------- 7. Ứng dụng và kết luận
-\begin{frame}{7.6. Đánh giá và kết luận}
+%% ---------------- Holdout cho Ví dụ 11.13
+\begin{frame}{7.6. Đánh giá bằng Holdout: Ví dụ 11.13}
   \small
-  \textbf{Kiểm tra chất lượng} bằng tỉ lệ lỗi holdout:
+  \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+  Kiểm tra chất lượng bằng tỉ lệ lỗi holdout (mục 5.3):
   \[
     \hat E(\mathrm{AER})=\frac{\sum_{i=1}^{g} n_{iM}^{(H)}}{\sum_{i=1}^{g} n_i}
   \]
 
-  \begin{block}{Kết luận}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      Áp dụng cho \textbf{Ví dụ 11.13} ($g=3,\;n=9$):
+      \begin{itemize}
+        \item Tỉ lệ lỗi biểu kiến: $\mathrm{APER}=0/9=0\%$.
+        \item Holdout (bỏ ra từng quan sát): có $2$ quan sát gán nhầm ($\pi_1\leftrightarrow\pi_2$), cho
+        \[
+          \hat E(\mathrm{AER})=\frac{2}{9}\approx 22\%
+        \]
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \centering
+      \textbf{Ma trận nhầm lẫn Holdout}\\[4pt]
+      \renewcommand{\arraystretch}{1.25}
+      \begin{tabular}{|c|ccc|}
+        \hline
+        Thực tế $\backslash$ Gán & $\pi_1$ & $\pi_2$ & $\pi_3$\\ \hline
+        $\pi_1$ & $2$ & $1$ & $0$\\
+        $\pi_2$ & $1$ & $2$ & $0$\\
+        $\pi_3$ & $0$ & $0$ & $3$\\ \hline
+      \end{tabular}
+    \end{column}
+  \end{columns}
+
+  \medskip
+  \begin{alertblock}{Nhận xét}
+    Minh họa đúng ý của mục 5: \textbf{APER thường đánh giá quá lạc quan} (đặc biệt khi mẫu nhỏ) --- cần kiểm chứng bằng Holdout.
+  \end{alertblock}
+\end{frame}
+
+%% ---------------- Kết luận
+\begin{frame}{7.6. Kết luận}
+  \begin{block}{Tóm tắt phương pháp Fisher cho nhiều tổng thể}
     \begin{itemize}
-      \item Fisher giảm chiều và tách nhóm mà không cần giả thiết chuẩn.
-      \item Nếu xác suất tiên nghiệm bằng nhau và $r=s$: trùng với quy tắc phân biệt tuyến tính (mục 11.5).
+      \item Giảm chiều và tách nhóm \textbf{không cần giả thiết chuẩn}, nhưng \textbf{cần $\boldsymbol{\Sigma}_1=\dots=\boldsymbol{\Sigma}_g$}.
+      \item Có tối đa $s\le\min(g-1,\,p)$ hàm phân biệt; khi $g=2$, trùng với Fisher hai tổng thể (mục 4.1).
+      \item Nếu xác suất tiên nghiệm bằng nhau và $r=s$: trùng với quy tắc phân biệt tuyến tính (mục 6.5).
+      \item Cần đánh giá hiệu năng bằng Holdout (mục 5.3) vì APER dễ quá lạc quan và ý nghĩa thống kê không đồng nghĩa với phân loại tốt.
     \end{itemize}
   \end{block}
 \end{frame}
-
-
-  
