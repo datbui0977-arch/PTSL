@@ -31,8 +31,8 @@ Tuy nhiên trong thực tế, mục tiêu 1 và mục tiêu 2 thường xuyên g
 \begin{frame}{2.1. Trực quan hóa quy tắc phân loại}{Thiết lập bài toán}
   Giả sử một tổng thể được phân hoạch thành hai lớp là $\pi_1$ và $\pi_2$.
 \begin{itemize}
-    \item $X' = (X_1, X_2, X_3, \dots, X_p)$ là vector đo $p$ chiều xác định trên các đối tượng của tổng thể.
-    \item $f_1(x)$, $f_2(x)$ là hàm mật độ xác suất mô tả sự phân bố của $X$ trên $\pi_1$ và $\pi_2$.
+    \item $\mathbf{X}' = (X_1, X_2, X_3, \dots, X_p)$ là vector đo $p$ chiều xác định trên các đối tượng của tổng thể.
+    \item $f_1(\mathbf{x})$, $f_2(\mathbf{x})$ là hàm mật độ xác suất mô tả sự phân bố của $\mathbf{X}$ trên $\pi_1$ và $\pi_2$.
 \end{itemize}
 
 \vspace{0.8em}
@@ -42,9 +42,9 @@ Ví dụ: Người ta có thể chia nhóm người mua sắm thành hai nhóm:
     \item $\pi_2$: Người mua chậm (laggards --- those ``slow'' to purchase)
 \end{itemize}
 
-Theo thuật ngữ của \textit{quan sát} và \textit{tổng thể}, ta muốn xác định một quan sát có dạng thuộc $\pi_1$ hay $\pi_2$.
+Theo thuật ngữ của \textit{quan sát} và \textit{tổng thể}, ta muốn xác định một quan sát thuộc $\pi_1$ hay $\pi_2$, trong đó quan sát có dạng:
 \[
-x' = [x_1(\text{học vấn}),\, x_2(\text{thu nhập}),\, x_3(\text{quy mô gia đình}),\, x_4(\text{số lần đổi thương hiệu})]
+\mathbf{x}' = [x_1(\text{học vấn}),\, x_2(\text{thu nhập}),\, x_3(\text{quy mô gia đình}),\, x_4(\text{số lần đổi thương hiệu})]
 \]
 \end{frame}
 
@@ -54,8 +54,8 @@ x' = [x_1(\text{học vấn}),\, x_2(\text{thu nhập}),\, x_3(\text{quy mô gia
 
 Về bản chất, tập hợp tất cả các kết quả mẫu có thể xảy ra được chia thành hai miền, $R_1$ và $R_2$:
 \begin{itemize}
-    \item Nếu quan sát mới $x$ rơi vào $R_1 \Rightarrow$ phân bổ vào $\pi_1$
-    \item Nếu $x$ rơi vào $R_2 \Rightarrow$ phân bổ vào $\pi_2$
+    \item Nếu quan sát mới $\mathbf{x}$ rơi vào $R_1 \Rightarrow$ phân bổ vào $\pi_1$
+    \item Nếu $\mathbf{x}$ rơi vào $R_2 \Rightarrow$ phân bổ vào $\pi_2$
 \end{itemize}
 \vspace{0.8em}
 $\rightarrow$ \textbf{Mục tiêu:} Tìm vùng phân cách tối ưu để giảm sai sót phân loại.
@@ -75,28 +75,34 @@ $\rightarrow$ \textbf{Mục tiêu:} Tìm vùng phân cách tối ưu để giả
     \textit{VD: Nhiều bệnh chỉ chẩn đoán chính xác qua phẫu thuật tốn kém. Ta muốn phân loại bệnh nhân từ các triệu chứng dễ quan sát để tránh phẫu thuật không cần thiết.}
 \end{itemize}
 \vspace{0.8em}
-$\rightarrow$ Có thể thấy rõ rằng các quy tắc phân loại thường không thể cung cấp một phương pháp gán (đối tượng) hoàn toàn không có sai số do có thể không có sự phân biệt rõ ràng giữa các đặc trưng đo được của các tổng thể, nghĩa là các nhóm có thể chồng lấn lên nhau.
+$\rightarrow$ Các quy tắc phân loại thường không thể hoàn toàn không có sai số: đặc trưng đo được của các tổng thể có thể không phân biệt rõ ràng, nghĩa là các nhóm có thể chồng lấn lên nhau.
 \end{frame}
 
 \begin{frame}{2.1. Trực quan hóa quy tắc phân loại}{Ví dụ 11.1}
-\small
- Một nhà sản xuất máy cắt cỏ muốn xác định khách hàng tiềm năng cho chiến dịch bán hàng chuyên sâu. Phân loại các hộ gia đình thành:
-\begin{itemize}
-    \setlength{\itemsep}{0pt}
-    \item $\pi_1$: Chủ sở hữu máy cắt cỏ
-    \item $\pi_2$: Không sở hữu máy cắt cỏ
-\end{itemize}
-\centering
-  % Thu nhỏ cỡ chữ và khoảng cách bảng
-  \scriptsize % hoặc \scriptsize nếu muốn to hơn chút
-  \setlength{\tabcolsep}{8pt}
-  \renewcommand{\arraystretch}{1}\setlength{\extrarowheight}{1.2pt}
-  \begin{tabular}{|c|c|c|c|}
-  \hline
-  \multicolumn{2}{|c|}{$\pi_1$: Chủ sở hữu ($n_1 = 12$)} & \multicolumn{2}{c|}{$\pi_2$: Không sở hữu ($n_2 = 12$)} \\
-  \hline
-  \(x_1\) (Thu nhập, \$1000) & \(x_2\) (Diện tích lô, 1000 ft\textsuperscript{2}) & \(x_1\) (Thu nhập, \$1000) & \(x_2\) (Diện tích lô, 1000 ft\textsuperscript{2}) \\
-  \hline
+\begin{columns}[c,onlytextwidth]
+  \begin{column}{0.38\textwidth}
+    Một nhà sản xuất máy cắt cỏ muốn xác định khách hàng tiềm năng cho chiến dịch bán hàng chuyên sâu. Phân loại các hộ gia đình thành:
+    \begin{itemize}
+      \item $\pi_1$: Chủ sở hữu máy cắt cỏ
+      \item $\pi_2$: Không sở hữu máy cắt cỏ
+    \end{itemize}
+    Hai biến đo:
+    \begin{itemize}
+      \item $x_1$: Thu nhập (\$1000)
+      \item $x_2$: Diện tích lô (1000 ft\textsuperscript{2})
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.58\textwidth}
+    \centering
+    \small
+    \setlength{\tabcolsep}{10pt}
+    \renewcommand{\arraystretch}{0.96}\setlength{\extrarowheight}{1.2pt}
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    \multicolumn{2}{|c|}{$\pi_1$: Chủ sở hữu ($n_1 = 12$)} & \multicolumn{2}{c|}{$\pi_2$: Không sở hữu ($n_2 = 12$)} \\
+    \hline
+    $x_1$ & $x_2$ & $x_1$ & $x_2$ \\
+    \hline
   90.0  & 18.4 & 105.0 & 19.6 \\
   115.5 & 16.8 & 82.8  & 20.8 \\
   94.8  & 21.6 & 94.8  & 17.2 \\
@@ -109,13 +115,15 @@ $\rightarrow$ Có thể thấy rõ rằng các quy tắc phân loại thường 
   123.0 & 20.8 & 63.0  & 18.8 \\
   81.0  & 22.0 & 81.0  & 14.0 \\
   111.0 & 20.0 & 93.0  & 14.8 \\
-  \hline
-  \end{tabular}
+    \hline
+    \end{tabular}
+  \end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{2.1. Trực quan hóa quy tắc phân loại}
   \begin{columns}[c, totalwidth=\textwidth]
-    \begin{column}{0.56\textwidth}
+    \begin{column}{0.50\textwidth}
       \centering
       \resizebox{\linewidth}{!}{%
         \begin{tikzpicture}[>=Stealth]
@@ -158,9 +166,10 @@ $\rightarrow$ Có thể thấy rõ rằng các quy tắc phân loại thường 
           }
         \end{tikzpicture}%
       }
+      \hustcaption[Hình]{Dữ liệu Ví dụ 11.1 ($\circ$: $\pi_1$, $\bullet$: $\pi_2$)}
     \end{column}
 
-    \begin{column}{0.42\textwidth}
+    \begin{column}{0.47\textwidth}
       \textbf{Nhận xét:}
       Chủ sở hữu ($\pi_1$) có xu hướng:
       \begin{itemize}
@@ -224,8 +233,7 @@ $\rightarrow$ Có thể thấy rõ rằng các quy tắc phân loại thường 
         \end{tikzpicture}%
       }
 
-      \vspace{0.2em}
-      {\footnotesize Vùng phân loại $R_1$ và $R_2$ cho hai tổng thể.}
+      \hustcaption[Hình]{Vùng phân loại $R_1$ và $R_2$ cho hai tổng thể}
     \end{column}
 
     \begin{column}{0.36\textwidth}
@@ -241,12 +249,12 @@ $\rightarrow$ Có thể thấy rõ rằng các quy tắc phân loại thường 
 \begin{frame}{2.1. Trực quan hóa quy tắc phân loại}
  Xác suất có điều kiện $P(2 \mid 1)$ của việc phân loại một đối tượng là $\pi_2$ trong khi thực tế nó thuộc $\pi_1$ là:
 \begin{equation*}
-  P(2 \mid 1) = P(x \in R_2 \mid \pi_1) = \int_{R_2 = \Omega - R_1} f_1(x)\, dx \tag{11-1}
+  P(2 \mid 1) = P(\mathbf{x} \in R_2 \mid \pi_1) = \int_{R_2 = \Omega - R_1} f_1(\mathbf{x})\, d\mathbf{x} \tag{11-1}
 \end{equation*}
 
 Tương tự, xác suất có điều kiện $P(1 \mid 2)$ của việc phân loại một đối tượng là $\pi_1$ trong khi nó thực sự thuộc $\pi_2$ là:
 \begin{equation*}
-  P(1 \mid 2) = P(x \in R_1 \mid \pi_2) = \int_{R_1} f_2(x)\, dx \tag{11-2}
+  P(1 \mid 2) = P(\mathbf{x} \in R_1 \mid \pi_2) = \int_{R_1} f_2(\mathbf{x})\, d\mathbf{x} \tag{11-2}
 \end{equation*}
 \end{frame}
 
@@ -434,24 +442,24 @@ Giả sử có hai hàm mật độ $f_1(\mathbf{x})$ và $f_2(\mathbf{x})$ lầ
 \vspace{0.15cm}
 \textbf{Giải}
 \begin{itemize}
-  \item Từ giả thiết ta có: $p_1 = 0{,}8,\; p_2 = 0{,}2$.
+  \item Từ giả thiết ta có: $p_1 = 0.8,\; p_2 = 0.2$.
   \item Áp dụng công thức phân loại $\mathrm{ECM}$ tối thiểu:
   \begin{align*}
-    R_1 &: \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} \ge \left(\frac{10}{5}\right)\left(\frac{0{,}2}{0{,}8}\right) = 0{,}5, \\
-    R_2 &: \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} < \left(\frac{10}{5}\right)\left(\frac{0{,}2}{0{,}8}\right) = 0{,}5.
+    R_1 &: \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} \ge \left(\frac{10}{5}\right)\left(\frac{0.2}{0.8}\right) = 0.5, \\
+    R_2 &: \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} < \left(\frac{10}{5}\right)\left(\frac{0.2}{0.8}\right) = 0.5.
   \end{align*}
 \end{itemize}
 \end{frame}
 
 \begin{frame}{2.2. Quy tắc phân loại}
   \begin{itemize}
-  \item Giả sử hàm mật độ của đối tượng mới $\mathbf{x}_0$ có giá trị $f_1(\mathbf{x}_0) = 0{,}3$ và $f_2(\mathbf{x}_0) = 0{,}4$. Để phân lớp cho đối tượng $\mathbf{x}_0$, ta lập tỉ số:
+  \item Giả sử hàm mật độ của đối tượng mới $\mathbf{x}_0$ có giá trị $f_1(\mathbf{x}_0) = 0.3$ và $f_2(\mathbf{x}_0) = 0.4$. Để phân lớp cho đối tượng $\mathbf{x}_0$, ta lập tỉ số:
   \[
-    \frac{f_1(\mathbf{x}_0)}{f_2(\mathbf{x}_0)} = \frac{0{,}3}{0{,}4} = 0{,}75
+    \frac{f_1(\mathbf{x}_0)}{f_2(\mathbf{x}_0)} = \frac{0.3}{0.4} = 0.75
   \]
   \item Vì
   \[
-    \frac{f_1(\mathbf{x}_0)}{f_2(\mathbf{x}_0)} = 0{,}75 > \left(\frac{c(1 \mid 2)}{c(2 \mid 1)}\right)\left(\frac{p_2}{p_1}\right) = 0{,}5
+    \frac{f_1(\mathbf{x}_0)}{f_2(\mathbf{x}_0)} = 0.75 > \left(\frac{c(1 \mid 2)}{c(2 \mid 1)}\right)\left(\frac{p_2}{p_1}\right) = 0.5
   \]
   Ta thấy $\mathbf{x}_0 \in R_1$ nên đối tượng mới $\mathbf{x}_0$ được xếp vào $\pi_1$.
 \end{itemize}

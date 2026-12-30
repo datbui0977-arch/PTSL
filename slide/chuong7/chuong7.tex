@@ -52,7 +52,7 @@
       \centering
       \begin{tikzpicture}
         \begin{axis}[
-          width=\linewidth, height=5.4cm,
+          width=\linewidth, height=5.0cm,
           xmin=0, xmax=10, ymin=-0.35, ymax=1.35,
           xlabel={$z$}, ylabel={$Y$ / $\hat p(z)$},
           ytick={0,0.5,1}, xtick={0,2,...,10},
@@ -72,7 +72,7 @@
           \addplot[gray, thin, domain=0:10, samples=2] {0};
         \end{axis}
       \end{tikzpicture}
-      \\[-2pt]{\tiny (Hình minh họa)}
+      \hustcaption[Hình]{Hồi quy tuyến tính và hồi quy logistic (minh họa)}
     \end{column}
   \end{columns}
 \end{frame}
@@ -143,10 +143,10 @@
           \addplot[very thick, hustmain, domain=-1.5:3, samples=150] {1/(1+exp(1-2*x))};
           \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(0,0.2689)(0.5,0.5)};
           \node[font=\tiny, anchor=north west] at (axis cs:0.05,0.26) {$p(0)=0.27$};
-          \node[font=\tiny, anchor=north west] at (axis cs:0.55,0.49) {$p=0.5$ tại $z=-\beta_0/\beta_1$};
+          \node[font=\tiny, anchor=north west, fill=white, inner sep=1.5pt] at (axis cs:0.72,0.46) {$p=0.5$ tại $z=-\beta_0/\beta_1$};
         \end{axis}
       \end{tikzpicture}
-      \\{\tiny Hàm logistic với $\beta_0=-1,\ \beta_1=2$ (theo Hình 11.16)}
+      \hustcaption[Hình]{Hàm logistic với $\beta_0=-1,\ \beta_1=2$ (theo Hình 11.16 trong sách)}
     \end{column}
   \end{columns}
 \end{frame}
@@ -412,6 +412,7 @@
           \node[font=\tiny, anchor=north west] at (axis cs:0.02,0.98) {hoàn hảo};
         \end{axis}
       \end{tikzpicture}
+      \hustcaption[Hình]{Đường cong ROC với các mức phân biệt khác nhau}
     \end{column}
   \end{columns}
 \end{frame}
@@ -463,6 +464,7 @@
           \node[font=\scriptsize\bfseries, text=hustmain] at (axis cs:0.65,0.45) {AUC $=0.84$};
         \end{axis}
       \end{tikzpicture}
+      \hustcaption[Hình]{Đường ROC và AUC của ví dụ $10$ quan sát}
     \end{column}
   \end{columns}
 \end{frame}

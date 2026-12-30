@@ -81,7 +81,7 @@
       \small
       \begin{tabular}{lrr}
         \toprule
-        \hdr{Lớp} & \hdr{Số lượng} & \hdr{Tỷ lệ} \\
+        \hdr{Lớp} & \hdr{Số lượng} & \hdr{Tỉ lệ} \\
         \midrule
         0 -- Không đăng ký & 36,548 & 88.73\% \\
         1 -- Đăng ký       &  4,640 & 11.27\% \\
@@ -90,7 +90,8 @@
     \end{column}
     \begin{column}{0.48\textwidth}
       \centering
-      \fig{0.95}{3.5cm}{01_phan_phoi_y.png}
+      \fig{0.95}{2.95cm}{01_phan_phoi_y.png}
+      \hustcaption[Hình]{Phân phối biến mục tiêu}
     \end{column}
   \end{columns}
 
@@ -112,7 +113,7 @@
   \small
   \begin{tabular}{lrr}
     \toprule
-    \hdr{Cột} & \hdr{Số giá trị thiếu} & \hdr{Tỷ lệ thiếu} \\
+    \hdr{Cột} & \hdr{Số giá trị thiếu} & \hdr{Tỉ lệ thiếu} \\
     \midrule
     \texttt{default}   & 8,597 & 20.87\% \\
     \texttt{education} & 1,731 &  4.20\% \\
@@ -157,16 +158,30 @@
 \end{frame}
 
 % ---- Phân tích một số thuộc tính với biến mục tiêu ----
-\begin{frame}{9.1. Phân tích một số thuộc tính với biến mục tiêu}{Khảo sát theo \texttt{job}, \texttt{month} và \texttt{poutcome}}
-  \begin{block}{Nhận xét chính}
-    Sinh viên (31.4\%) và người về hưu (25.3\%) đăng ký cao hơn hẳn; \texttt{poutcome = success} đạt 65.1\%. Các tháng 3, 9, 10, 12 tỷ lệ cao nhưng rất ít cuộc gọi, cần diễn giải thận trọng.
-  \end{block}
+\begin{frame}{9.1. Phân tích một số thuộc tính với biến mục tiêu}{Khảo sát theo \texttt{job} và \texttt{month}}
+  \begin{columns}[t,onlytextwidth]
+    \begin{column}{0.49\textwidth}\centering
+      \includegraphics[width=\linewidth,height=5.2cm,keepaspectratio,trim=0 0 0 0.335in,clip]{chuong8/figures/02_ty_le_theo_job.png}
+      \hustcaption[Hình]{Tỉ lệ đăng ký (\%) theo \texttt{job}}
+    \end{column}
+    \begin{column}{0.49\textwidth}\centering
+      \includegraphics[width=\linewidth,height=5.2cm,keepaspectratio,trim=0 0 0 0.335in,clip]{chuong8/figures/02_ty_le_theo_month.png}
+      \hustcaption[Hình]{Tỉ lệ đăng ký (\%) theo \texttt{month}}
+    \end{column}
+  \end{columns}
+\end{frame}
 
-  \vskip 0.5em
-  \begin{columns}[c]
-    \begin{column}{0.32\textwidth}\centering\fig{1}{3.6cm}{02_ty_le_theo_job.png}\end{column}
-    \begin{column}{0.32\textwidth}\centering\fig{1}{3.6cm}{02_ty_le_theo_month.png}\end{column}
-    \begin{column}{0.32\textwidth}\centering\fig{1}{3.6cm}{02_ty_le_theo_poutcome.png}\end{column}
+\begin{frame}{9.1. Phân tích một số thuộc tính với biến mục tiêu}{Khảo sát theo \texttt{poutcome} và nhận xét}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.49\textwidth}\centering
+      \includegraphics[width=\linewidth,height=5.2cm,keepaspectratio,trim=0 0 0 0.335in,clip]{chuong8/figures/02_ty_le_theo_poutcome.png}
+      \hustcaption[Hình]{Tỉ lệ đăng ký (\%) theo \texttt{poutcome}}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+    \begin{block}{Nhận xét chính}
+    Sinh viên (31.4\%) và người về hưu (25.3\%) đăng ký cao hơn hẳn; \texttt{poutcome = success} đạt 65.1\%. Các tháng 3, 9, 10, 12 tỉ lệ cao nhưng rất ít cuộc gọi, cần diễn giải thận trọng.
+  \end{block}
+    \end{column}
   \end{columns}
 \end{frame}
 
@@ -186,27 +201,169 @@
 % ---- Ma trận tương quan (hình + nhận xét) ----
 % Thêm: nhận xét về đa cộng tuyến và giải thích ô nan.
 \begin{frame}{9.2. Ma trận tương quan}{Biểu đồ nhiệt giữa các biến số}
-  \begin{columns}[T]
-    \begin{column}{0.58\textwidth}
-      \centering
-      \fig{1}{5.8cm}{03_ma_tran_tuong_quan.png}
-    \end{column}
-    \begin{column}{0.40\textwidth}
+  % Vẽ lại từ figures/03_ma_tran_tuong_quan.png để chữ đủ lớn khi chiếu
+  \centering
+  \begin{tikzpicture}[font=\scriptsize]
+    \node[anchor=east] at (0,-0.223) {age};
+    \node[anchor=north,align=center,inner sep=2pt] at (0.565,-4.895) {age};
+    \path[fill=hustalert!85!white,draw=white] (0.00,-0.45) rectangle +(1.13,0.45); \node[text=white] at (0.565,-0.223) {$1.00$};
+    \path[fill=hustalert!0!white,draw=white] (1.13,-0.45) rectangle +(1.13,0.45); \node[text=black] at (1.695,-0.223) {$0.00$};
+    \path[fill=hustmain!6!white,draw=white] (2.26,-0.45) rectangle +(1.13,0.45); \node[text=black] at (2.825,-0.223) {$-0.07$};
+    \path[fill=hustalert!2!white,draw=white] (3.39,-0.45) rectangle +(1.13,0.45); \node[text=black] at (3.955,-0.223) {$0.02$};
+    \path[fill=hustalert!0!white,draw=white] (4.52,-0.45) rectangle +(1.13,0.45); \node[text=black] at (5.085,-0.223) {$-0.00$};
+    \path[fill=hustalert!0!white,draw=white] (5.65,-0.45) rectangle +(1.13,0.45); \node[text=black] at (6.215,-0.223) {$0.00$};
+    \path[fill=hustalert!11!white,draw=white] (6.78,-0.45) rectangle +(1.13,0.45); \node[text=black] at (7.345,-0.223) {$0.13$};
+    \path[fill=hustalert!1!white,draw=white] (7.91,-0.45) rectangle +(1.13,0.45); \node[text=black] at (8.475,-0.223) {$0.01$};
+    \path[fill=hustmain!2!white,draw=white] (9.04,-0.45) rectangle +(1.13,0.45); \node[text=black] at (9.605,-0.223) {$-0.02$};
+    \path[fill=hustalert!3!white,draw=white] (10.17,-0.45) rectangle +(1.13,0.45); \node[text=black] at (10.735,-0.223) {$0.03$};
+    \path[fill=hustalert!3!white,draw=white] (11.30,-0.45) rectangle +(1.13,0.45); \node[text=black] at (11.865,-0.223) {$0.03$};
+    \node[anchor=east] at (0,-0.667) {campaign};
+    \node[anchor=north,align=center,inner sep=2pt] at (1.695,-4.895) {campaign};
+    \path[fill=hustalert!0!white,draw=white] (0.00,-0.89) rectangle +(1.13,0.45); \node[text=black] at (0.565,-0.667) {$0.00$};
+    \path[fill=hustalert!85!white,draw=white] (1.13,-0.89) rectangle +(1.13,0.45); \node[text=white] at (1.695,-0.667) {$1.00$};
+    \path[fill=hustalert!4!white,draw=white] (2.26,-0.89) rectangle +(1.13,0.45); \node[text=black] at (2.825,-0.667) {$0.05$};
+    \path[fill=hustmain!7!white,draw=white] (3.39,-0.89) rectangle +(1.13,0.45); \node[text=black] at (3.955,-0.667) {$-0.08$};
+    \path[fill=hustalert!13!white,draw=white] (4.52,-0.89) rectangle +(1.13,0.45); \node[text=black] at (5.085,-0.667) {$0.15$};
+    \path[fill=hustalert!11!white,draw=white] (5.65,-0.89) rectangle +(1.13,0.45); \node[text=black] at (6.215,-0.667) {$0.13$};
+    \path[fill=hustmain!1!white,draw=white] (6.78,-0.89) rectangle +(1.13,0.45); \node[text=black] at (7.345,-0.667) {$-0.01$};
+    \path[fill=hustalert!12!white,draw=white] (7.91,-0.89) rectangle +(1.13,0.45); \node[text=black] at (8.475,-0.667) {$0.14$};
+    \path[fill=hustalert!12!white,draw=white] (9.04,-0.89) rectangle +(1.13,0.45); \node[text=black] at (9.605,-0.667) {$0.14$};
+    \path[fill=hustmain!4!white,draw=white] (10.17,-0.89) rectangle +(1.13,0.45); \node[text=black] at (10.735,-0.667) {$-0.05$};
+    \path[fill=hustmain!6!white,draw=white] (11.30,-0.89) rectangle +(1.13,0.45); \node[text=black] at (11.865,-0.667) {$-0.07$};
+    \node[anchor=east] at (0,-1.113) {pdays};
+    \node[anchor=north,align=center,inner sep=2pt] at (2.825,-4.895) {pdays};
+    \path[fill=hustmain!6!white,draw=white] (0.00,-1.33) rectangle +(1.13,0.45); \node[text=black] at (0.565,-1.113) {$-0.07$};
+    \path[fill=hustalert!4!white,draw=white] (1.13,-1.33) rectangle +(1.13,0.45); \node[text=black] at (1.695,-1.113) {$0.05$};
+    \path[fill=hustalert!85!white,draw=white] (2.26,-1.33) rectangle +(1.13,0.45); \node[text=white] at (2.825,-1.113) {$1.00$};
+    \path[fill=hustmain!3!white,draw=white] (3.39,-1.33) rectangle +(1.13,0.45); \node[text=black] at (3.955,-1.113) {$-0.04$};
+    \path[fill=hustalert!13!white,draw=white] (4.52,-1.33) rectangle +(1.13,0.45); \node[text=black] at (5.085,-1.113) {$0.15$};
+    \path[fill=hustalert!14!white,draw=white] (5.65,-1.33) rectangle +(1.13,0.45); \node[text=black] at (6.215,-1.113) {$0.17$};
+    \path[fill=hustmain!7!white,draw=white] (6.78,-1.33) rectangle +(1.13,0.45); \node[text=black] at (7.345,-1.113) {$-0.08$};
+    \path[fill=hustmain!7!white,draw=white] (7.91,-1.33) rectangle +(1.13,0.45); \node[text=black] at (8.475,-1.113) {$-0.08$};
+    \path[fill=hustmain!12!white,draw=white] (9.04,-1.33) rectangle +(1.13,0.45); \node[text=black] at (9.605,-1.113) {$-0.14$};
+    \path[fill=white,draw=white] (10.17,-1.33) rectangle +(1.13,0.45); \node[text=black] at (10.735,-1.113) {nan};
+    \path[fill=hustmain!3!white,draw=white] (11.30,-1.33) rectangle +(1.13,0.45); \node[text=black] at (11.865,-1.113) {$-0.04$};
+    \node[anchor=east] at (0,-1.558) {previous};
+    \node[anchor=north,align=center,inner sep=2pt] at (3.955,-4.895) {previous};
+    \path[fill=hustalert!2!white,draw=white] (0.00,-1.78) rectangle +(1.13,0.45); \node[text=black] at (0.565,-1.558) {$0.02$};
+    \path[fill=hustmain!7!white,draw=white] (1.13,-1.78) rectangle +(1.13,0.45); \node[text=black] at (1.695,-1.558) {$-0.08$};
+    \path[fill=hustmain!3!white,draw=white] (2.26,-1.78) rectangle +(1.13,0.45); \node[text=black] at (2.825,-1.558) {$-0.04$};
+    \path[fill=hustalert!85!white,draw=white] (3.39,-1.78) rectangle +(1.13,0.45); \node[text=white] at (3.955,-1.558) {$1.00$};
+    \path[fill=hustmain!36!white,draw=white] (4.52,-1.78) rectangle +(1.13,0.45); \node[text=black] at (5.085,-1.558) {$-0.42$};
+    \path[fill=hustmain!17!white,draw=white] (5.65,-1.78) rectangle +(1.13,0.45); \node[text=black] at (6.215,-1.558) {$-0.20$};
+    \path[fill=hustmain!4!white,draw=white] (6.78,-1.78) rectangle +(1.13,0.45); \node[text=black] at (7.345,-1.558) {$-0.05$};
+    \path[fill=hustmain!38!white,draw=white] (7.91,-1.78) rectangle +(1.13,0.45); \node[text=black] at (8.475,-1.558) {$-0.45$};
+    \path[fill=hustmain!42!white,draw=white] (9.04,-1.78) rectangle +(1.13,0.45); \node[text=black] at (9.605,-1.558) {$-0.50$};
+    \path[fill=hustalert!50!white,draw=white] (10.17,-1.78) rectangle +(1.13,0.45); \node[text=black] at (10.735,-1.558) {$0.59$};
+    \path[fill=hustalert!20!white,draw=white] (11.30,-1.78) rectangle +(1.13,0.45); \node[text=black] at (11.865,-1.558) {$0.23$};
+    \node[anchor=east] at (0,-2.002) {emp.var.rate};
+    \node[anchor=north,align=center,inner sep=2pt] at (5.085,-4.895) {emp.var\\.rate};
+    \path[fill=hustalert!0!white,draw=white] (0.00,-2.23) rectangle +(1.13,0.45); \node[text=black] at (0.565,-2.002) {$-0.00$};
+    \path[fill=hustalert!13!white,draw=white] (1.13,-2.23) rectangle +(1.13,0.45); \node[text=black] at (1.695,-2.002) {$0.15$};
+    \path[fill=hustalert!13!white,draw=white] (2.26,-2.23) rectangle +(1.13,0.45); \node[text=black] at (2.825,-2.002) {$0.15$};
+    \path[fill=hustmain!36!white,draw=white] (3.39,-2.23) rectangle +(1.13,0.45); \node[text=black] at (3.955,-2.002) {$-0.42$};
+    \path[fill=hustalert!85!white,draw=white] (4.52,-2.23) rectangle +(1.13,0.45); \node[text=white] at (5.085,-2.002) {$1.00$};
+    \path[fill=hustalert!66!white,draw=white] (5.65,-2.23) rectangle +(1.13,0.45); \node[text=white] at (6.215,-2.002) {$0.78$};
+    \path[fill=hustalert!17!white,draw=white] (6.78,-2.23) rectangle +(1.13,0.45); \node[text=black] at (7.345,-2.002) {$0.20$};
+    \path[fill=hustalert!82!white,draw=white] (7.91,-2.23) rectangle +(1.13,0.45); \node[text=white] at (8.475,-2.002) {$0.97$};
+    \path[fill=hustalert!77!white,draw=white] (9.04,-2.23) rectangle +(1.13,0.45); \node[text=white] at (9.605,-2.002) {$0.91$};
+    \path[fill=hustmain!23!white,draw=white] (10.17,-2.23) rectangle +(1.13,0.45); \node[text=black] at (10.735,-2.002) {$-0.27$};
+    \path[fill=hustmain!26!white,draw=white] (11.30,-2.23) rectangle +(1.13,0.45); \node[text=black] at (11.865,-2.002) {$-0.30$};
+    \node[anchor=east] at (0,-2.448) {cons.price.idx};
+    \node[anchor=north,align=center,inner sep=2pt] at (6.215,-4.895) {cons.\\price.idx};
+    \path[fill=hustalert!0!white,draw=white] (0.00,-2.67) rectangle +(1.13,0.45); \node[text=black] at (0.565,-2.448) {$0.00$};
+    \path[fill=hustalert!11!white,draw=white] (1.13,-2.67) rectangle +(1.13,0.45); \node[text=black] at (1.695,-2.448) {$0.13$};
+    \path[fill=hustalert!14!white,draw=white] (2.26,-2.67) rectangle +(1.13,0.45); \node[text=black] at (2.825,-2.448) {$0.17$};
+    \path[fill=hustmain!17!white,draw=white] (3.39,-2.67) rectangle +(1.13,0.45); \node[text=black] at (3.955,-2.448) {$-0.20$};
+    \path[fill=hustalert!66!white,draw=white] (4.52,-2.67) rectangle +(1.13,0.45); \node[text=white] at (5.085,-2.448) {$0.78$};
+    \path[fill=hustalert!85!white,draw=white] (5.65,-2.67) rectangle +(1.13,0.45); \node[text=white] at (6.215,-2.448) {$1.00$};
+    \path[fill=hustalert!5!white,draw=white] (6.78,-2.67) rectangle +(1.13,0.45); \node[text=black] at (7.345,-2.448) {$0.06$};
+    \path[fill=hustalert!59!white,draw=white] (7.91,-2.67) rectangle +(1.13,0.45); \node[text=white] at (8.475,-2.448) {$0.69$};
+    \path[fill=hustalert!44!white,draw=white] (9.04,-2.67) rectangle +(1.13,0.45); \node[text=black] at (9.605,-2.448) {$0.52$};
+    \path[fill=hustmain!7!white,draw=white] (10.17,-2.67) rectangle +(1.13,0.45); \node[text=black] at (10.735,-2.448) {$-0.08$};
+    \path[fill=hustmain!12!white,draw=white] (11.30,-2.67) rectangle +(1.13,0.45); \node[text=black] at (11.865,-2.448) {$-0.14$};
+    \node[anchor=east] at (0,-2.893) {cons.conf.idx};
+    \node[anchor=north,align=center,inner sep=2pt] at (7.345,-4.895) {cons.\\conf.idx};
+    \path[fill=hustalert!11!white,draw=white] (0.00,-3.12) rectangle +(1.13,0.45); \node[text=black] at (0.565,-2.893) {$0.13$};
+    \path[fill=hustmain!1!white,draw=white] (1.13,-3.12) rectangle +(1.13,0.45); \node[text=black] at (1.695,-2.893) {$-0.01$};
+    \path[fill=hustmain!7!white,draw=white] (2.26,-3.12) rectangle +(1.13,0.45); \node[text=black] at (2.825,-2.893) {$-0.08$};
+    \path[fill=hustmain!4!white,draw=white] (3.39,-3.12) rectangle +(1.13,0.45); \node[text=black] at (3.955,-2.893) {$-0.05$};
+    \path[fill=hustalert!17!white,draw=white] (4.52,-3.12) rectangle +(1.13,0.45); \node[text=black] at (5.085,-2.893) {$0.20$};
+    \path[fill=hustalert!5!white,draw=white] (5.65,-3.12) rectangle +(1.13,0.45); \node[text=black] at (6.215,-2.893) {$0.06$};
+    \path[fill=hustalert!85!white,draw=white] (6.78,-3.12) rectangle +(1.13,0.45); \node[text=white] at (7.345,-2.893) {$1.00$};
+    \path[fill=hustalert!24!white,draw=white] (7.91,-3.12) rectangle +(1.13,0.45); \node[text=black] at (8.475,-2.893) {$0.28$};
+    \path[fill=hustalert!8!white,draw=white] (9.04,-3.12) rectangle +(1.13,0.45); \node[text=black] at (9.605,-2.893) {$0.10$};
+    \path[fill=hustalert!8!white,draw=white] (10.17,-3.12) rectangle +(1.13,0.45); \node[text=black] at (10.735,-2.893) {$0.09$};
+    \path[fill=hustalert!4!white,draw=white] (11.30,-3.12) rectangle +(1.13,0.45); \node[text=black] at (11.865,-2.893) {$0.05$};
+    \node[anchor=east] at (0,-3.337) {euribor3m};
+    \node[anchor=north,align=center,inner sep=2pt] at (8.475,-4.895) {euribor3m};
+    \path[fill=hustalert!1!white,draw=white] (0.00,-3.56) rectangle +(1.13,0.45); \node[text=black] at (0.565,-3.337) {$0.01$};
+    \path[fill=hustalert!12!white,draw=white] (1.13,-3.56) rectangle +(1.13,0.45); \node[text=black] at (1.695,-3.337) {$0.14$};
+    \path[fill=hustmain!7!white,draw=white] (2.26,-3.56) rectangle +(1.13,0.45); \node[text=black] at (2.825,-3.337) {$-0.08$};
+    \path[fill=hustmain!38!white,draw=white] (3.39,-3.56) rectangle +(1.13,0.45); \node[text=black] at (3.955,-3.337) {$-0.45$};
+    \path[fill=hustalert!82!white,draw=white] (4.52,-3.56) rectangle +(1.13,0.45); \node[text=white] at (5.085,-3.337) {$0.97$};
+    \path[fill=hustalert!59!white,draw=white] (5.65,-3.56) rectangle +(1.13,0.45); \node[text=white] at (6.215,-3.337) {$0.69$};
+    \path[fill=hustalert!24!white,draw=white] (6.78,-3.56) rectangle +(1.13,0.45); \node[text=black] at (7.345,-3.337) {$0.28$};
+    \path[fill=hustalert!85!white,draw=white] (7.91,-3.56) rectangle +(1.13,0.45); \node[text=white] at (8.475,-3.337) {$1.00$};
+    \path[fill=hustalert!81!white,draw=white] (9.04,-3.56) rectangle +(1.13,0.45); \node[text=white] at (9.605,-3.337) {$0.95$};
+    \path[fill=hustmain!26!white,draw=white] (10.17,-3.56) rectangle +(1.13,0.45); \node[text=black] at (10.735,-3.337) {$-0.30$};
+    \path[fill=hustmain!26!white,draw=white] (11.30,-3.56) rectangle +(1.13,0.45); \node[text=black] at (11.865,-3.337) {$-0.31$};
+    \node[anchor=east] at (0,-3.783) {nr.employed};
+    \node[anchor=north,align=center,inner sep=2pt] at (9.605,-4.895) {nr.em-\\ployed};
+    \path[fill=hustmain!2!white,draw=white] (0.00,-4.00) rectangle +(1.13,0.45); \node[text=black] at (0.565,-3.783) {$-0.02$};
+    \path[fill=hustalert!12!white,draw=white] (1.13,-4.00) rectangle +(1.13,0.45); \node[text=black] at (1.695,-3.783) {$0.14$};
+    \path[fill=hustmain!12!white,draw=white] (2.26,-4.00) rectangle +(1.13,0.45); \node[text=black] at (2.825,-3.783) {$-0.14$};
+    \path[fill=hustmain!42!white,draw=white] (3.39,-4.00) rectangle +(1.13,0.45); \node[text=black] at (3.955,-3.783) {$-0.50$};
+    \path[fill=hustalert!77!white,draw=white] (4.52,-4.00) rectangle +(1.13,0.45); \node[text=white] at (5.085,-3.783) {$0.91$};
+    \path[fill=hustalert!44!white,draw=white] (5.65,-4.00) rectangle +(1.13,0.45); \node[text=black] at (6.215,-3.783) {$0.52$};
+    \path[fill=hustalert!8!white,draw=white] (6.78,-4.00) rectangle +(1.13,0.45); \node[text=black] at (7.345,-3.783) {$0.10$};
+    \path[fill=hustalert!81!white,draw=white] (7.91,-4.00) rectangle +(1.13,0.45); \node[text=white] at (8.475,-3.783) {$0.95$};
+    \path[fill=hustalert!85!white,draw=white] (9.04,-4.00) rectangle +(1.13,0.45); \node[text=white] at (9.605,-3.783) {$1.00$};
+    \path[fill=hustmain!31!white,draw=white] (10.17,-4.00) rectangle +(1.13,0.45); \node[text=black] at (10.735,-3.783) {$-0.37$};
+    \path[fill=hustmain!30!white,draw=white] (11.30,-4.00) rectangle +(1.13,0.45); \node[text=black] at (11.865,-3.783) {$-0.35$};
+    \node[anchor=east] at (0,-4.228) {contacted\_before};
+    \node[anchor=north,align=center,inner sep=2pt] at (10.735,-4.895) {contacted\\\_before};
+    \path[fill=hustalert!3!white,draw=white] (0.00,-4.45) rectangle +(1.13,0.45); \node[text=black] at (0.565,-4.228) {$0.03$};
+    \path[fill=hustmain!4!white,draw=white] (1.13,-4.45) rectangle +(1.13,0.45); \node[text=black] at (1.695,-4.228) {$-0.05$};
+    \path[fill=white,draw=white] (2.26,-4.45) rectangle +(1.13,0.45); \node[text=black] at (2.825,-4.228) {nan};
+    \path[fill=hustalert!50!white,draw=white] (3.39,-4.45) rectangle +(1.13,0.45); \node[text=black] at (3.955,-4.228) {$0.59$};
+    \path[fill=hustmain!23!white,draw=white] (4.52,-4.45) rectangle +(1.13,0.45); \node[text=black] at (5.085,-4.228) {$-0.27$};
+    \path[fill=hustmain!7!white,draw=white] (5.65,-4.45) rectangle +(1.13,0.45); \node[text=black] at (6.215,-4.228) {$-0.08$};
+    \path[fill=hustalert!8!white,draw=white] (6.78,-4.45) rectangle +(1.13,0.45); \node[text=black] at (7.345,-4.228) {$0.09$};
+    \path[fill=hustmain!26!white,draw=white] (7.91,-4.45) rectangle +(1.13,0.45); \node[text=black] at (8.475,-4.228) {$-0.30$};
+    \path[fill=hustmain!31!white,draw=white] (9.04,-4.45) rectangle +(1.13,0.45); \node[text=black] at (9.605,-4.228) {$-0.37$};
+    \path[fill=hustalert!85!white,draw=white] (10.17,-4.45) rectangle +(1.13,0.45); \node[text=white] at (10.735,-4.228) {$1.00$};
+    \path[fill=hustalert!27!white,draw=white] (11.30,-4.45) rectangle +(1.13,0.45); \node[text=black] at (11.865,-4.228) {$0.32$};
+    \node[anchor=east] at (0,-4.673) {y};
+    \node[anchor=north,align=center,inner sep=2pt] at (11.865,-4.895) {y};
+    \path[fill=hustalert!3!white,draw=white] (0.00,-4.90) rectangle +(1.13,0.45); \node[text=black] at (0.565,-4.673) {$0.03$};
+    \path[fill=hustmain!6!white,draw=white] (1.13,-4.90) rectangle +(1.13,0.45); \node[text=black] at (1.695,-4.673) {$-0.07$};
+    \path[fill=hustmain!3!white,draw=white] (2.26,-4.90) rectangle +(1.13,0.45); \node[text=black] at (2.825,-4.673) {$-0.04$};
+    \path[fill=hustalert!20!white,draw=white] (3.39,-4.90) rectangle +(1.13,0.45); \node[text=black] at (3.955,-4.673) {$0.23$};
+    \path[fill=hustmain!26!white,draw=white] (4.52,-4.90) rectangle +(1.13,0.45); \node[text=black] at (5.085,-4.673) {$-0.30$};
+    \path[fill=hustmain!12!white,draw=white] (5.65,-4.90) rectangle +(1.13,0.45); \node[text=black] at (6.215,-4.673) {$-0.14$};
+    \path[fill=hustalert!4!white,draw=white] (6.78,-4.90) rectangle +(1.13,0.45); \node[text=black] at (7.345,-4.673) {$0.05$};
+    \path[fill=hustmain!26!white,draw=white] (7.91,-4.90) rectangle +(1.13,0.45); \node[text=black] at (8.475,-4.673) {$-0.31$};
+    \path[fill=hustmain!30!white,draw=white] (9.04,-4.90) rectangle +(1.13,0.45); \node[text=black] at (9.605,-4.673) {$-0.35$};
+    \path[fill=hustalert!27!white,draw=white] (10.17,-4.90) rectangle +(1.13,0.45); \node[text=black] at (10.735,-4.673) {$0.32$};
+    \path[fill=hustalert!85!white,draw=white] (11.30,-4.90) rectangle +(1.13,0.45); \node[text=white] at (11.865,-4.673) {$1.00$};
+  \end{tikzpicture}
+  \hustcaption[Hình]{Ma trận tương quan (đỏ: tương quan dương, xanh: tương quan âm)}
+\end{frame}
+
+\begin{frame}{9.2. Ma trận tương quan}{Nhận xét}
       \begin{block}{Nhận xét}
-        \footnotesize
-        \begin{itemize}\setlength{\itemsep}{3pt}
+        \begin{itemize}\setlength{\itemsep}{8pt}
           \item Ba biến kinh tế vĩ mô tương quan rất mạnh với nhau (đa cộng tuyến): \texttt{emp.var.rate}--\texttt{euribor3m} $0.97$; \texttt{euribor3m}--\texttt{nr.employed} $0.95$; \texttt{emp.var.rate}--\texttt{nr.employed} $0.91$.
           \item Tương quan tuyến tính với \texttt{y} rõ hơn cả: \texttt{nr.employed} ($-0.35$), \texttt{contacted\_before} ($0.32$), \texttt{euribor3m} ($-0.31$), \texttt{emp.var.rate} ($-0.30$).
           \item Ô \texttt{nan}: \texttt{pdays} chỉ có giá trị khi \texttt{contacted\_before = 1}.
         \end{itemize}
       \end{block}
-    \end{column}
-  \end{columns}
 \end{frame}
 
 % ---- Chia dữ liệu Train/Test (đặt TRƯỚC tiền xử lý, đúng thứ tự trong code) ----
 \begin{frame}{9.2. Chia dữ liệu Train/Test}{Chiến lược chia phân tầng tránh rò rỉ dữ liệu}
-  \begin{block}{Tỷ lệ chia dữ liệu}
+  \begin{block}{Tỉ lệ chia dữ liệu}
     Chia 80\% cho tập huấn luyện và 20\% cho tập kiểm thử, có phân tầng theo biến mục tiêu (\texttt{stratify=y}).
   \end{block}
 
@@ -215,7 +372,7 @@
   \small
   \begin{tabular}{lrr}
     \toprule
-    \hdr{Tập dữ liệu} & \hdr{Số mẫu} & \hdr{Tỷ lệ lớp 1} \\
+    \hdr{Tập dữ liệu} & \hdr{Số mẫu} & \hdr{Tỉ lệ lớp 1} \\
     \midrule
     Train set & 32,940 & 11.27\% \\
     Test set  &  8,236 & 11.27\% \\
@@ -224,7 +381,7 @@
 
   \vskip 0.6em
   \begin{exampleblock}{Nhận xét}
-    Nhờ phân tầng, tỷ lệ lớp đăng ký ở hai tập giữ đúng bằng dữ liệu ban đầu. Việc chia được thực hiện trước khi fit pipeline để tránh rò rỉ thông tin từ tập test.
+    Nhờ phân tầng, tỉ lệ lớp đăng ký ở hai tập giữ đúng bằng dữ liệu ban đầu. Việc chia được thực hiện trước khi fit pipeline để tránh rò rỉ thông tin từ tập test.
   \end{exampleblock}
 \end{frame}
 
@@ -311,10 +468,10 @@
       \small
       \begin{tabular}{lrr}
         \toprule
-         & \textbf{Dự đoán 0} & \textbf{Dự đoán 1} \\
+         & \textbf{Dự đoán 1} & \textbf{Dự đoán 0} \\
         \midrule
-        \textbf{Thực tế 0} & 7,206 & 102 \\
-        \textbf{Thực tế 1} &   731 & 197 \\
+        \textbf{Thực tế 1} & 197 & 731 \\
+        \textbf{Thực tế 0} & 102 & 7,206 \\
         \bottomrule
       \end{tabular}
     \end{column}
@@ -324,10 +481,10 @@
       \small
       \begin{tabular}{lrr}
         \toprule
-         & \textbf{Dự đoán 0} & \textbf{Dự đoán 1} \\
+         & \textbf{Dự đoán 1} & \textbf{Dự đoán 0} \\
         \midrule
-        \textbf{Thực tế 0} & 6,246 & 1,062 \\
-        \textbf{Thực tế 1} &   330 &   598 \\
+        \textbf{Thực tế 1} & 598 & 330 \\
+        \textbf{Thực tế 0} & 1,062 & 6,246 \\
         \bottomrule
       \end{tabular}
     \end{column}
@@ -345,7 +502,8 @@
   \begin{columns}[c]
     \begin{column}{0.52\textwidth}
       \centering
-      \fig{0.98}{6.0cm}{04_roc.png}
+      \fig{0.98}{5.1cm}{04_roc.png}
+      \hustcaption[Hình]{Đường cong ROC của hai mô hình}
     \end{column}
     \begin{column}{0.45\textwidth}
       \begin{block}{Kết quả}

@@ -39,48 +39,51 @@ và tổng tỉ lệ phân loại sai:
 \[
     \frac{n_{1M}^{(H)} + n_{2M}^{(H)}}{n_1 + n_2}
 \]
-là ước lượng không chệch của kì vọng tỉ lệ lỗi thực tế $E(AER)$.
+là ước lượng không chệch của kì vọng tỉ lệ lỗi thực tế $E(\mathrm{AER})$.
 
 Kỳ vọng tỉ lệ lỗi thực tế:
 \[
-    \hat{E}(AER) = \frac{n_{1M}^{(H)} + n_{2M}^{(H)}}{n_1 + n_2}
+    \hat{E}(\mathrm{AER}) = \frac{n_{1M}^{(H)} + n_{2M}^{(H)}}{n_1 + n_2}
 \]
 \end{frame}
 
-\subsection{Ví dụ ước lượng tỷ lệ lỗi bằng Holdout}
-\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi}
+\subsection{Ví dụ ước lượng tỉ lệ lỗi bằng Holdout}
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỉ lệ lỗi}{Dữ liệu}
 
-Ví dụ này sẽ cung cấp cho góc nhìn cụ thể hơn về việc đánh giá tỷ lệ lỗi theo hai phương pháp: tỷ lệ lỗi rõ ràng (APER) và phương pháp Holdout. Biết rằng việc tính toán các ước tính tỷ lệ lỗi cho các chi phí bằng nhau và xác suất tiên nghiệm bằng nhau. Chúng ta sẽ giả sử rằng kích thước mẫu dữ liệu ban đầu lần lượt là $n_1 = n_2 = 3$ và đối tượng quan sát là các quan sát hai chiều được chọn ngẫu nhiên từ hai quần thể $\pi_1$ và $\pi_2$. Hãy xem xét các ma trận dữ liệu và thống kê mô tả sau đây.
+Ví dụ này cho góc nhìn cụ thể hơn về việc đánh giá tỉ lệ lỗi theo hai phương pháp: tỉ lệ lỗi biểu kiến (APER) và phương pháp Holdout.
+
+\medskip
+Giả sử chi phí phân loại sai bằng nhau và xác suất tiên nghiệm bằng nhau. Kích thước mẫu là $n_1 = n_2 = 3$, mỗi quan sát gồm hai chiều và được chọn ngẫu nhiên từ hai tổng thể $\pi_1$ và $\pi_2$. Các ma trận dữ liệu và thống kê mô tả:
 
 \begin{align*}
-    X_1 &= \begin{bmatrix} 2 & 12 \\ 4 & 10 \\ 3 & 8 \end{bmatrix} ; \;
-    \overline{x_1} = \begin{bmatrix} 3 \\ 10 \end{bmatrix} ; \;
-    S_1 = \begin{bmatrix} 1 & -1 \\ -1 & 4 \end{bmatrix} \\[6pt]
-    X_2 &= \begin{bmatrix} 5 & 7 \\ 3 & 9 \\ 4 & 5 \end{bmatrix} ; \;
-    \overline{x_2} = \begin{bmatrix} 4 \\ 7 \end{bmatrix} ; \;
-    S_2 = \begin{bmatrix} 1 & -1 \\ -1 & 4 \end{bmatrix}
+    \mathbf{X}_1 &= \begin{bmatrix} 2 & 12 \\ 4 & 10 \\ 3 & 8 \end{bmatrix} ; \;
+    \bar{\mathbf{x}}_1 = \begin{bmatrix} 3 \\ 10 \end{bmatrix} ; \;
+    \mathbf{S}_1 = \begin{bmatrix} 1 & -1 \\ -1 & 4 \end{bmatrix} \\[6pt]
+    \mathbf{X}_2 &= \begin{bmatrix} 5 & 7 \\ 3 & 9 \\ 4 & 5 \end{bmatrix} ; \;
+    \bar{\mathbf{x}}_2 = \begin{bmatrix} 4 \\ 7 \end{bmatrix} ; \;
+    \mathbf{S}_2 = \begin{bmatrix} 1 & -1 \\ -1 & 4 \end{bmatrix}
 \end{align*}
 \end{frame}
 
-\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi}
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỉ lệ lỗi}{Quy tắc phân loại}
 Ta tìm được ma trận hiệp phương sai gộp:
 \[
-    S_p = \frac{1}{4}(2S_1 + 2S_2) = \begin{bmatrix} 1 & -1 \\ -1 & 4 \end{bmatrix}
+    \mathbf{S}_{\text{pooled}} = \frac{1}{4}(2\mathbf{S}_1 + 2\mathbf{S}_2) = \begin{bmatrix} 1 & -1 \\ -1 & 4 \end{bmatrix}
 \]
 
 Nghịch đảo của ma trận hiệp phương sai gộp:
 \[
-    S_p^{-1} = \frac{1}{3} \begin{bmatrix} 4 & 1 \\ 1 & 1 \end{bmatrix}
+    \mathbf{S}_{\text{pooled}}^{-1} = \frac{1}{3} \begin{bmatrix} 4 & 1 \\ 1 & 1 \end{bmatrix}
 \]
 
-Ta có quy tắc ước lượng ECM tối thiểu cho 2 tổng thể có phân phối chuẩn. Xếp $x_0$ vào $\pi_1$ nếu
+Ta có quy tắc ước lượng ECM tối thiểu cho 2 tổng thể có phân phối chuẩn. Xếp $\mathbf{x}_0$ vào $\pi_1$ nếu
 \[
-    \widehat{y}_0 = (\overline{x_1} - \overline{x_2})' S_p^{-1} x_0 \ge \widehat{m} = \frac{1}{2}(\overline{x_1} - \overline{x_2})' S_p^{-1}(\overline{x_1} + \overline{x_2})
+    \widehat{y}_0 = (\bar{\mathbf{x}}_1 - \bar{\mathbf{x}}_2)' \mathbf{S}_{\text{pooled}}^{-1} \mathbf{x}_0 \ge \widehat{m} = \frac{1}{2}(\bar{\mathbf{x}}_1 - \bar{\mathbf{x}}_2)' \mathbf{S}_{\text{pooled}}^{-1}(\bar{\mathbf{x}}_1 + \bar{\mathbf{x}}_2)
 \]
-Xếp $x_0$ vào $\pi_2$ nếu $\widehat{y}_0 < \widehat{m}$.
+Xếp $\mathbf{x}_0$ vào $\pi_2$ nếu $\widehat{y}_0 < \widehat{m}$.
 \end{frame}
 
-\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi} 
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỉ lệ lỗi}{Ma trận nhầm lẫn}
 \small
 Ta tính được
 \[
@@ -89,12 +92,12 @@ Ta tính được
 
 \setlength{\jot}{1pt}%
 \begin{align*}
-    x_0 &= \begin{bmatrix} 2 & 12 \end{bmatrix} &&\Rightarrow y_0 = 7.33 \text{ xếp đúng vào } \pi_1 \\
-    x_0 &= \begin{bmatrix} 4 & 10 \end{bmatrix} &&\Rightarrow y_0 = 5.33 \text{ xếp đúng vào } \pi_1 \\
-    x_0 &= \begin{bmatrix} 3 & 8 \end{bmatrix}  &&\Rightarrow y_0 = 4.33 \text{ xếp sai vào } \pi_2 \\
-    x_0 &= \begin{bmatrix} 5 & 7 \end{bmatrix}  &&\Rightarrow y_0 = 3 \text{ xếp đúng vào } \pi_2 \\
-    x_0 &= \begin{bmatrix} 3 & 9 \end{bmatrix}  &&\Rightarrow y_0 = 5 \text{ xếp sai vào } \pi_1 \\
-    x_0 &= \begin{bmatrix} 4 & 5 \end{bmatrix}  &&\Rightarrow y_0 = 2 \text{ xếp đúng vào } \pi_2
+    \mathbf{x}_0 &= \begin{bmatrix} 2 & 12 \end{bmatrix} &&\Rightarrow y_0 = 7.33 \text{ xếp đúng vào } \pi_1 \\
+    \mathbf{x}_0 &= \begin{bmatrix} 4 & 10 \end{bmatrix} &&\Rightarrow y_0 = 5.33 \text{ xếp đúng vào } \pi_1 \\
+    \mathbf{x}_0 &= \begin{bmatrix} 3 & 8 \end{bmatrix}  &&\Rightarrow y_0 = 4.33 \text{ xếp sai vào } \pi_2 \\
+    \mathbf{x}_0 &= \begin{bmatrix} 5 & 7 \end{bmatrix}  &&\Rightarrow y_0 = 3 \text{ xếp đúng vào } \pi_2 \\
+    \mathbf{x}_0 &= \begin{bmatrix} 3 & 9 \end{bmatrix}  &&\Rightarrow y_0 = 5 \text{ xếp sai vào } \pi_1 \\
+    \mathbf{x}_0 &= \begin{bmatrix} 4 & 5 \end{bmatrix}  &&\Rightarrow y_0 = 2 \text{ xếp đúng vào } \pi_2
 \end{align*}
 
 Ta thu được ma trận nhầm lẫn:
@@ -109,115 +112,115 @@ Ta thu được ma trận nhầm lẫn:
 \end{center}
 \end{frame}
 
-\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi} 
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỉ lệ lỗi}{APER và giữ lại $(2,\,12)$}
 Kết quả là:
 \[
-    APER = \frac{2}{6} = 0.33
+    \mathrm{APER} = \frac{2}{6} = 0.33
 \]
 
-Xét $x'_H = \begin{bmatrix} 2 & 12 \end{bmatrix}$ ta có:
+Xét $\mathbf{x}'_H = \begin{bmatrix} 2 & 12 \end{bmatrix}$ ta có:
 \[
-    X_{1H} = \begin{bmatrix} 4 & 10 \\ 3 & 8 \end{bmatrix} ; \;
-    \bar{x}_{1H} = \begin{bmatrix} 3.5 \\ 9 \end{bmatrix} ; \;
-    1S_{1H} = \begin{bmatrix} 0.5 & 1 \\ 1 & 2 \end{bmatrix}
+    \mathbf{X}_{1H} = \begin{bmatrix} 4 & 10 \\ 3 & 8 \end{bmatrix} ; \;
+    \bar{\mathbf{x}}_{1H} = \begin{bmatrix} 3.5 \\ 9 \end{bmatrix} ; \;
+    1\mathbf{S}_{1H} = \begin{bmatrix} 0.5 & 1 \\ 1 & 2 \end{bmatrix}
 \]
 
 \[
-    S_{H,p} = \frac{1}{3}[1S_{1H} + 2S_2] = \frac{1}{3} \begin{bmatrix} 2.5 & -1 \\ -1 & 10 \end{bmatrix}
+    \mathbf{S}_{H,\text{pooled}} = \frac{1}{3}[1\mathbf{S}_{1H} + 2\mathbf{S}_2] = \frac{1}{3} \begin{bmatrix} 2.5 & -1 \\ -1 & 10 \end{bmatrix}
 \]
 
 và nghịch đảo của nó:
 \[
-    S_{H,p}^{-1} = \frac{1}{8} \begin{bmatrix} 10 & 1 \\ 1 & 2.5 \end{bmatrix}
+    \mathbf{S}_{H,\text{pooled}}^{-1} = \frac{1}{8} \begin{bmatrix} 10 & 1 \\ 1 & 2.5 \end{bmatrix}
 \]
 \end{frame}
 
-\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi} 
-Do đó, với $x'_H = \begin{bmatrix} 2 & 12 \end{bmatrix}$, áp dụng công thức (11-25), ta có:
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỉ lệ lỗi}{Giữ lại $(2,\,12)$ và $(4,\,10)$}
+Do đó, với $\mathbf{x}'_H = \begin{bmatrix} 2 & 12 \end{bmatrix}$, áp dụng công thức (11-25), ta có:
 \begin{align*}
-    \widehat{m}_H &= \frac{1}{2}(\overline{x_{1H}} - \overline{x_2})' S_{H,p}^{-1}(\overline{x_{1H}} + \overline{x_2}) \\
+    \widehat{m}_H &= \frac{1}{2}(\bar{\mathbf{x}}_{1H} - \bar{\mathbf{x}}_2)' \mathbf{S}_{H,\text{pooled}}^{-1}(\bar{\mathbf{x}}_{1H} + \bar{\mathbf{x}}_2) \\
     &= \frac{1}{2} \begin{bmatrix} 3.5 - 4 & 9 - 7 \end{bmatrix} \frac{1}{8} \begin{bmatrix} 10 & 1 \\ 1 & 2.5 \end{bmatrix} \begin{bmatrix} 3.5 + 4 \\ 9 + 7 \end{bmatrix} = 3.09
 \end{align*}
 
 \begin{align*}
-    \widehat{y} &= (\overline{x_{1H}} - \overline{x_2})' S_{H,p}^{-1} x_H \\
+    \widehat{y} &= (\bar{\mathbf{x}}_{1H} - \bar{\mathbf{x}}_2)' \mathbf{S}_{H,\text{pooled}}^{-1} \mathbf{x}_H \\
     &= \begin{bmatrix} 3.5 - 4 & 9 - 7 \end{bmatrix} \frac{1}{8} \begin{bmatrix} 10 & 1 \\ 1 & 2.5 \end{bmatrix} \begin{bmatrix} 2 \\ 12 \end{bmatrix} = 6
 \end{align*}
 
-$\widehat{y} > \widehat{m}_H$, xếp $x'_H$ vào lớp $\pi_1$. Trong trường hợp này, sự phân lớp là hợp lí.
+$\widehat{y} > \widehat{m}_H$, xếp $\mathbf{x}'_H$ vào lớp $\pi_1$. Trong trường hợp này, sự phân lớp là hợp lí.
 
-Xét $x'_H = \begin{bmatrix} 4 & 10 \end{bmatrix}$ thì:
+Xét $\mathbf{x}'_H = \begin{bmatrix} 4 & 10 \end{bmatrix}$ thì:
 \[
-    \overline{x_{1H}} = \begin{bmatrix} 2.5 \\ 10 \end{bmatrix} ; \;
-    S_{H,p}^{-1} = \frac{1}{8} \begin{bmatrix} 16 & 4 \\ 4 & 2.5 \end{bmatrix}
+    \bar{\mathbf{x}}_{1H} = \begin{bmatrix} 2.5 \\ 10 \end{bmatrix} ; \;
+    \mathbf{S}_{H,\text{pooled}}^{-1} = \frac{1}{8} \begin{bmatrix} 16 & 4 \\ 4 & 2.5 \end{bmatrix}
 \]
 \end{frame}
 
-\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi} 
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỉ lệ lỗi}{Hoàn tất nhóm $\pi_1$, chuyển sang nhóm $\pi_2$}
 \small
 Tính được:
 \begin{align*}
-    \widehat{m}_H &= \frac{1}{2}(\overline{x_{1H}} - \overline{x_2})' S_{H,p}^{-1}(\overline{x_{1H}} + \overline{x_2}) \\
+    \widehat{m}_H &= \frac{1}{2}(\bar{\mathbf{x}}_{1H} - \bar{\mathbf{x}}_2)' \mathbf{S}_{H,\text{pooled}}^{-1}(\bar{\mathbf{x}}_{1H} + \bar{\mathbf{x}}_2) \\
     &= \frac{1}{2} \begin{bmatrix} 2.5 - 4 & 10 - 7 \end{bmatrix} \frac{1}{8} \begin{bmatrix} 16 & 4 \\ 4 & 2.5 \end{bmatrix} \begin{bmatrix} 2.5 + 4 \\ 10 + 7 \end{bmatrix} = -3.28 \\[6pt]
-    \widehat{y} &= (\overline{x_{1H}} - \overline{x_2})' S_{H,p}^{-1} x_H \\
+    \widehat{y} &= (\bar{\mathbf{x}}_{1H} - \bar{\mathbf{x}}_2)' \mathbf{S}_{H,\text{pooled}}^{-1} \mathbf{x}_H \\
     &= \begin{bmatrix} 2.5 - 4 & 10 - 7 \end{bmatrix} \frac{1}{8} \begin{bmatrix} 16 & 4 \\ 4 & 2.5 \end{bmatrix} \begin{bmatrix} 4 \\ 10 \end{bmatrix} = -4.12
 \end{align*}
 
-$\widehat{y} < \widehat{m}_H$, xếp sai $x'_H$ vào lớp $\pi_2$.
+$\widehat{y} < \widehat{m}_H$, xếp sai $\mathbf{x}'_H$ vào lớp $\pi_2$.
 
-Tương tự với $x'_H = \begin{bmatrix} 3 & 8 \end{bmatrix}$, xếp sai quan sát này vào $\pi_2$. Do đó, $n_{1M}^{(H)} = 2$.
+Tương tự với $\mathbf{x}'_H = \begin{bmatrix} 3 & 8 \end{bmatrix}$, xếp sai quan sát này vào $\pi_2$. Do đó, $n_{1M}^{(H)} = 2$.
 
-Chuyển sang nhóm thứ hai, $x'_H = \begin{bmatrix} 5 & 7 \end{bmatrix}$ được giữ lại. Ta có:
+Chuyển sang nhóm thứ hai, $\mathbf{x}'_H = \begin{bmatrix} 5 & 7 \end{bmatrix}$ được giữ lại. Ta có:
 \[
-    X_{2H} = \begin{bmatrix} 3 & 9 \\ 4 & 5 \end{bmatrix} ; \;
-    \overline{x_{2H}} = \begin{bmatrix} 3.5 \\ 7 \end{bmatrix} ; \;
-    S_{2H} = \begin{bmatrix} 0.5 & -2 \\ -2 & 8 \end{bmatrix}
+    \mathbf{X}_{2H} = \begin{bmatrix} 3 & 9 \\ 4 & 5 \end{bmatrix} ; \;
+    \bar{\mathbf{x}}_{2H} = \begin{bmatrix} 3.5 \\ 7 \end{bmatrix} ; \;
+    \mathbf{S}_{2H} = \begin{bmatrix} 0.5 & -2 \\ -2 & 8 \end{bmatrix}
 \]
 \end{frame}
 
-\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi} 
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỉ lệ lỗi}{Giữ lại $(5,\,7)$: ma trận hiệp phương sai}
 Ma trận hiệp phương sai mới:
 \[
-    S_{H,p} = \frac{1}{3}[2S_1 + 1S_{2H}] = \frac{1}{3} \begin{bmatrix} 2.5 & -4 \\ -4 & 16 \end{bmatrix}
+    \mathbf{S}_{H,\text{pooled}} = \frac{1}{3}[2\mathbf{S}_1 + 1\mathbf{S}_{2H}] = \frac{1}{3} \begin{bmatrix} 2.5 & -4 \\ -4 & 16 \end{bmatrix}
 \]
 
 và nghịch đảo của nó:
 \[
-    S_{H,p}^{-1} = \frac{3}{24} \begin{bmatrix} 16 & 4 \\ 4 & 2.5 \end{bmatrix}
+    \mathbf{S}_{H,\text{pooled}}^{-1} = \frac{3}{24} \begin{bmatrix} 16 & 4 \\ 4 & 2.5 \end{bmatrix}
 \]
 \end{frame}
 
-\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi} 
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỉ lệ lỗi}{Giữ lại $(5,\,7)$: phân loại}
 Tính được:
 \begin{align*}
-    \widehat{m}_H &= \frac{1}{2}(\overline{x_1} - \overline{x_{2H}})' S_{H,p}^{-1}(\overline{x_1} + \overline{x_{2H}}) \\
+    \widehat{m}_H &= \frac{1}{2}(\bar{\mathbf{x}}_1 - \bar{\mathbf{x}}_{2H})' \mathbf{S}_{H,\text{pooled}}^{-1}(\bar{\mathbf{x}}_1 + \bar{\mathbf{x}}_{2H}) \\
     &= \frac{1}{2} \begin{bmatrix} 3 - 3.5 & 10 - 7 \end{bmatrix} \frac{3}{24} \begin{bmatrix} 16 & 4 \\ 4 & 2.5 \end{bmatrix} \begin{bmatrix} 3 + 3.5 \\ 10 + 7 \end{bmatrix} = 7.47 \\[6pt]
-    \widehat{y} &= (\overline{x_{2H}} - \overline{x_1})' S_{H,p}^{-1} x_H \\
+    \widehat{y} &= (\bar{\mathbf{x}}_{2H} - \bar{\mathbf{x}}_1)' \mathbf{S}_{H,\text{pooled}}^{-1} \mathbf{x}_H \\
     &= \begin{bmatrix} 3 - 3.5 & 10 - 7 \end{bmatrix} \frac{3}{24} \begin{bmatrix} 16 & 4 \\ 4 & 2.5 \end{bmatrix} \begin{bmatrix} 5 \\ 7 \end{bmatrix} = 7.31
 \end{align*}
 
-$\widehat{y} < \widehat{m}_H$, xếp đúng $x'_H$ vào lớp $\pi_2$.
+$\widehat{y} < \widehat{m}_H$, xếp đúng $\mathbf{x}'_H$ vào lớp $\pi_2$.
 \end{frame}
 
-\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỷ lệ lỗi} 
+\begin{frame}{5.2. Ví dụ sử dụng phương pháp Holdout ước lượng tỉ lệ lỗi}{Kết quả}
 
-Tương tự với $x'_H = \begin{bmatrix} 3 & 9 \end{bmatrix}$ được giữ lại, xếp sai quan sát này vào $\pi_1$.
+Tương tự với $\mathbf{x}'_H = \begin{bmatrix} 3 & 9 \end{bmatrix}$ được giữ lại, xếp sai quan sát này vào $\pi_1$.
 
-$x'_H = \begin{bmatrix} 4 & 5 \end{bmatrix}$ được giữ lại, xếp đúng quan sát này vào lớp $\pi_2$. Do đó, $n_{2M}^{(H)} = 1$. Ước lượng kỳ vọng tỉ lệ lỗi tương tự trong ví dụ này là:
+$\mathbf{x}'_H = \begin{bmatrix} 4 & 5 \end{bmatrix}$ được giữ lại, xếp đúng quan sát này vào lớp $\pi_2$. Do đó, $n_{2M}^{(H)} = 1$. Ước lượng kỳ vọng tỉ lệ lỗi tương tự trong ví dụ này là:
 \[
-    \widehat{E}(AER) = \frac{n_{1M}^{(H)} + n_{2M}^{(H)}}{n_1 + n_2} = \frac{2 + 1}{3 + 3} = 0.5
+    \widehat{E}(\mathrm{AER}) = \frac{n_{1M}^{(H)} + n_{2M}^{(H)}}{n_1 + n_2} = \frac{2 + 1}{3 + 3} = 0.5
 \]
 
-Ta thấy $APER = 0.33$ cho ra tỷ lệ lỗi thấp hơn $\widehat{E}(AER)$ trong trường hợp trên ($0.5$). Tuy nhiên trong thực tế, kích thước mẫu lớn hơn rất nhiều so với kích thước trong ví dụ nên sự khác nhau giữa $APER$ và $\widehat{E}(AER)$ thì không chênh lệch nhiều như thế này.
+Ta thấy $\mathrm{APER} = 0.33$ cho ra tỉ lệ lỗi thấp hơn $\widehat{E}(\mathrm{AER})$ trong trường hợp trên ($0.5$). Tuy nhiên trong thực tế, kích thước mẫu lớn hơn rất nhiều so với kích thước trong ví dụ nên sự khác nhau giữa $\mathrm{APER}$ và $\widehat{E}(\mathrm{AER})$ thì không chênh lệch nhiều như thế này.
 \end{frame}
 
 
 \subsection{Mở rộng Holdout cho $g$ tổng thể}
-\begin{frame}{5.3. Mở rộng Holdout cho $g$ tổng thể}{Định nghĩa lại $AER$ cho $g$ tổng thể}
+\begin{frame}{5.3. Mở rộng Holdout cho $g$ tổng thể}{Định nghĩa lại $\mathrm{AER}$ cho $g$ tổng thể}
 \small
-\textbf{Tổng quát hóa tỷ lệ lỗi thực tế ($AER$):} từ công thức (11-32), với các vùng phân loại $\hat{R}_1, \dots, \hat{R}_g$ ước lượng từ mẫu học và xác suất tiên nghiệm $p_1, \dots, p_g$ ($\sum_{i=1}^{g} p_i = 1$):
+\textbf{Tổng quát hóa tỉ lệ lỗi thực tế ($\mathrm{AER}$):} từ công thức (11-32), với các vùng phân loại $\hat{R}_1, \dots, \hat{R}_g$ ước lượng từ mẫu học và xác suất tiên nghiệm $p_1, \dots, p_g$ ($\sum_{i=1}^{g} p_i = 1$):
 \[
-    AER = \sum_{i=1}^{g} p_i \int_{\Omega - \hat{R}_i} f_i(\mathbf{x})\,d\mathbf{x}
+    \mathrm{AER} = \sum_{i=1}^{g} p_i \int_{\Omega - \hat{R}_i} f_i(\mathbf{x})\,d\mathbf{x}
         = \sum_{i=1}^{g} p_i \sum_{\substack{k=1 \\ k \neq i}}^{g} \int_{\hat{R}_k} f_i(\mathbf{x})\,d\mathbf{x}
 \]
 trong đó $\int_{\hat{R}_k} f_i(\mathbf{x})\,d\mathbf{x} = P(\mathbf{X} \in \hat{R}_k \mid \pi_i)$ là xác suất gán nhầm một quan sát thuộc $\pi_i$ vào $\pi_k$ ($k \neq i$).
@@ -225,8 +228,8 @@ trong đó $\int_{\hat{R}_k} f_i(\mathbf{x})\,d\mathbf{x} = P(\mathbf{X} \in \ha
 \vspace{0.5em}
 \textbf{Lý do cần Holdout:}
 \begin{itemize}
-    \item Các hàm mật độ $f_i(\mathbf{x})$ chưa biết nên không thể tính trực tiếp $AER$.
-    \item Tỷ lệ lỗi biểu kiến ($APER$) vẫn bị \textbf{chệch lạc quan} do dùng cùng một tập dữ liệu để vừa xây dựng vừa đánh giá quy tắc.
+    \item Các hàm mật độ $f_i(\mathbf{x})$ chưa biết nên không thể tính trực tiếp $\mathrm{AER}$.
+    \item Tỉ lệ lỗi biểu kiến ($\mathrm{APER}$) vẫn bị \textbf{chệch lạc quan} do dùng cùng một tập dữ liệu để vừa xây dựng vừa đánh giá quy tắc.
 \end{itemize}
 \end{frame}
 
@@ -244,14 +247,14 @@ trong đó $\int_{\hat{R}_k} f_i(\mathbf{x})\,d\mathbf{x} = P(\mathbf{X} \in \ha
 
 \textbf{2.} Xây dựng lại quy tắc phân loại trên $N - 1$ quan sát còn lại (theo 2 trường hợp), rồi phân loại quan sát $\mathbf{x}_{ij}$ vào nhóm $\pi_k$.
  
-\begin{block}{TH1: Hiệp phương sai bằng nhau ($\Sigma_1 = \cdots = \Sigma_g = \Sigma$, quy tắc tuyến tính):}
+\begin{block}{TH1: Hiệp phương sai bằng nhau ($\boldsymbol{\Sigma}_1 = \cdots = \boldsymbol{\Sigma}_g = \boldsymbol{\Sigma}$, quy tắc tuyến tính):}
     Cập nhật $\bar{\mathbf{x}}_{iH}$ và ma trận hiệp phương sai gộp $\mathbf{S}_{H,\text{pooled}}$ (từ công thức (11-50) với mẫu số $N - g - 1$), rồi gán $\mathbf{x}_{ij}$ vào $\pi_k$ đạt giá trị lớn nhất của $\hat{d}_{k,H}(\mathbf{x}_{ij})$ theo (11-51) --- hoặc nhỏ nhất của $D_{k,H}^2(\mathbf{x}_{ij}) - 2\ln p_k$ theo (11-53) (nếu $p_k = 1/g$ thì chỉ cần cực tiểu hóa bình phương khoảng cách Mahalanobis $D_{k,H}^2$).
 \end{block}
 \end{frame}
 
 \begin{frame}{5.3. Mở rộng Holdout cho $g$ tổng thể}{Quy trình LOOCV (4 bước)}
     
-\begin{block}{TH2: Hiệp phương sai khác nhau ($\Sigma_i$ không bằng nhau, quy tắc bậc hai):}
+\begin{block}{TH2: Hiệp phương sai khác nhau ($\boldsymbol{\Sigma}_i$ không bằng nhau, quy tắc bậc hai):}
     Chỉ cập nhật riêng $\bar{\mathbf{x}}_{iH}$ và $\mathbf{S}_{iH}$ cho nhóm $\pi_i$, giữ nguyên $\bar{\mathbf{x}}_k, \mathbf{S}_k$ của các nhóm khác, rồi gán $\mathbf{x}_{ij}$ vào $\pi_k$ có điểm phân biệt bậc hai $\hat{d}_{k,H}^Q(\mathbf{x}_{ij})$ lớn nhất theo (11-47)--(11-48).
 \end{block}
 \vspace{15pt}
@@ -293,14 +296,14 @@ Từ bảng trên, ta thu được các ước lượng không chệch (gần đ
 
 \begin{frame}{5.3. Mở rộng Holdout cho $g$ tổng thể}{Ước lượng kỳ vọng}
 \begin{itemize}
-    \item \textbf{Ước lượng kỳ vọng tỷ lệ lỗi thực tế --- công thức $(11\text{-}57)$:}
+    \item \textbf{Ước lượng kỳ vọng tỉ lệ lỗi thực tế --- công thức $(11\text{-}57)$:}
     \[
-        \widehat{E}(AER) = \frac{\sum_{i=1}^{g} n_{iM}^{(H)}}{\sum_{i=1}^{g} n_i}
+        \widehat{E}(\mathrm{AER}) = \frac{\sum_{i=1}^{g} n_{iM}^{(H)}}{\sum_{i=1}^{g} n_i}
     \]
     \item \textbf{Mở rộng khi $p_i \neq n_i/N$ hoặc có chi phí sai $c(k \mid i)$ không bằng nhau (từ $(11\text{-}37)$):}
     \[
-        \widehat{E}_{\text{prior}}(AER) = \sum_{i=1}^{g} p_i \frac{n_{iM}^{(H)}}{n_i}, \qquad
-        \widehat{E}(ECM) = \sum_{i=1}^{g} p_i \sum_{\substack{k=1 \\ k \neq i}}^{g} \hat{P}(k \mid i)\,c(k \mid i)
+        \widehat{E}_{\text{prior}}(\mathrm{AER}) = \sum_{i=1}^{g} p_i \frac{n_{iM}^{(H)}}{n_i}, \qquad
+        \widehat{E}(\mathrm{ECM}) = \sum_{i=1}^{g} p_i \sum_{\substack{k=1 \\ k \neq i}}^{g} \hat{P}(k \mid i)\,c(k \mid i)
     \]
 \end{itemize}
 \end{frame}

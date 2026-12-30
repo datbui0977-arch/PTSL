@@ -2,16 +2,6 @@
 \section{Phương pháp Fisher cho nhiều tổng thể}
 
 %% ---------------- Mở đầu
-\begin{frame}{7. Nội dung trình bày}
-  \begin{enumerate}[label=7.\arabic*.]
-    \item Bài toán và ý tưởng của Fisher
-    \item Xây dựng tiêu chuẩn và lời giải
-    \item Số hàm phân biệt, ví dụ tính tay
-    \item Phân loại quan sát mới
-    \item Liên hệ với lý thuyết phân phối chuẩn
-    \item Ứng dụng trên dữ liệu thực và kết luận
-  \end{enumerate}
-\end{frame}
 
 %% ---------------- 1. Bài toán
 \subsection{Bài toán và ý tưởng của Fisher}
@@ -70,7 +60,7 @@
   Với dữ liệu mẫu, thay bằng:
   \[
     \mathbf{B}=\sum_{i=1}^{g}(\bar{\mathbf{x}}_i-\bar{\mathbf{x}})(\bar{\mathbf{x}}_i-\bar{\mathbf{x}})',
-    \qquad \mathbf{W}=\sum_{i=1}^{g}(n_i-1)\mathbf{S}_i=(n-g)\,\mathbf{S}_{pooled}
+    \qquad \mathbf{W}=\sum_{i=1}^{g}(n_i-1)\mathbf{S}_i=(n-g)\,\mathbf{S}_{\text{pooled}}
   \]
 \end{frame}
 
@@ -108,7 +98,7 @@
 
   \begin{alertblock}{Chuẩn hóa}
     \[
-      \hat{\mathbf{a}}_i'\,\mathbf{S}_{pooled}\,\hat{\mathbf{a}}_k=
+      \hat{\mathbf{a}}_i'\,\mathbf{S}_{\text{pooled}}\,\hat{\mathbf{a}}_k=
       \begin{cases}1, & i=k\\ 0, & i\neq k\end{cases}
     \]
   \end{alertblock}
@@ -120,11 +110,11 @@
     \item Tính $\bar{\mathbf{x}}_i$, $\mathbf{S}_i$ từng nhóm và $\bar{\mathbf{x}}=\frac1g\sum\bar{\mathbf{x}}_i$.
     \item Tính $\mathbf{B}$ và $\mathbf{W}$.
     \item Giải $|\mathbf{W}^{-1}\mathbf{B}-\lambda\mathbf{I}|=0$.
-    \item Tìm vector riêng, chuẩn hóa $\hat{\mathbf{a}}'\mathbf{S}_{pooled}\hat{\mathbf{a}}=1$.
+    \item Tìm vector riêng, chuẩn hóa $\hat{\mathbf{a}}'\mathbf{S}_{\text{pooled}}\hat{\mathbf{a}}=1$.
     \item Tính điểm phân biệt $\hat y_j=\hat{\mathbf{a}}_j'\mathbf{x}$.
     \item Gán $\mathbf{x}_0$ vào nhóm có trung bình gần nhất trong không gian mới.
   \end{enumerate}
-  Vì $\mathbf{S}_{pooled}=\mathbf{W}/(n-g)$ chỉ khác $\mathbf{W}$ một hằng số nên dùng ma trận nào
+  Vì $\mathbf{S}_{\text{pooled}}=\mathbf{W}/(n-g)$ chỉ khác $\mathbf{W}$ một hằng số nên dùng ma trận nào
   cũng cho cùng \textbf{hướng} $\hat{\mathbf{a}}$.
 \end{frame}
 
@@ -184,14 +174,14 @@
 %% ---------------- Vector riêng
 \begin{frame}{7.3. Ví dụ 11.13: tìm vector riêng}
   \small
-  $\mathbf{S}_{pooled}=\dfrac{\mathbf{W}}{9-3}=\begin{bmatrix}1&-1/3\\-1/3&4\end{bmatrix}$. Gọi $\mathbf{a}=(a_1,a_2)'$.
+  $\mathbf{S}_{\text{pooled}}=\dfrac{\mathbf{W}}{9-3}=\begin{bmatrix}1&-1/3\\-1/3&4\end{bmatrix}$. Gọi $\mathbf{a}=(a_1,a_2)'$.
   \begin{block}{Với $\hat\lambda_1=0.956$}
     $(0.3571-0.956)a_1+0.4667a_2=0\Rightarrow a_2\approx1.283\,a_1$.\\
-    $\mathbf{a}'\mathbf{S}_{pooled}\mathbf{a}\approx6.72\,a_1^2=1\Rightarrow\hat{\mathbf{a}}_1=(0.386,\;0.495)'$
+    $\mathbf{a}'\mathbf{S}_{\text{pooled}}\mathbf{a}\approx6.72\,a_1^2=1\Rightarrow\hat{\mathbf{a}}_1=(0.386,\;0.495)'$
   \end{block}
   \begin{block}{Với $\hat\lambda_2=0.301$}
     $(0.3571-0.3015)a_1+0.4667a_2=0\Rightarrow a_2\approx-0.119\,a_1$.\\
-    $\mathbf{a}'\mathbf{S}_{pooled}\mathbf{a}\approx1.14\,a_1^2=1\Rightarrow\hat{\mathbf{a}}_2=(0.938,\;-0.112)'$
+    $\mathbf{a}'\mathbf{S}_{\text{pooled}}\mathbf{a}\approx1.14\,a_1^2=1\Rightarrow\hat{\mathbf{a}}_2=(0.938,\;-0.112)'$
   \end{block}
   Đổi dấu cả vector riêng cũng được, khoảng cách bình phương không đổi.
 \end{frame}
@@ -257,7 +247,7 @@
         \end{axis}
       \end{tikzpicture}
 
-      \centering\scriptsize Dấu $\times$: trung bình nhóm
+      \hustcaption[Hình]{Điểm phân biệt của ba nhóm (dấu $\times$: trung bình nhóm)}
     \end{column}
   \end{columns}
 \end{frame}
