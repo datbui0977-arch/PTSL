@@ -2,19 +2,19 @@
 
 \subsection{Giới thiệu}
 
-\begin{frame}{6.1. Phân loại nhiều tổng thể}
+\begin{frame}[shrink=10]{5.1. Phân loại nhiều tổng thể}
 \textbf{Giới thiệu}
 \begin{itemize}
     \item Mở rộng bài toán từ 2 tổng thể lên $g \ge 2$ tổng thể $\pi_1,\dots,\pi_g$.
     \item Về lý thuyết, việc khái quát hóa các quy tắc phân loại là đơn giản.
-    \item Tính chất và tỉ lệ sai số của các hàm phân loại này chưa được nghiên cứu đầy đủ như trường hợp hai tổng thể.
+    \item Tính chất và tỷ lệ sai số của các hàm phân loại này chưa được nghiên cứu đầy đủ như trường hợp hai tổng thể.
     \item Hướng làm: xây dựng quy tắc tối ưu về mặt lý thuyết, rồi thay tham số bằng ước lượng từ mẫu.
 \end{itemize}
 \end{frame}
 
 \subsection{Phương pháp tối thiểu ECM}
 
-\begin{frame}{6.2. Phương pháp tối thiểu ECM: ký hiệu}
+\begin{frame}[shrink=10]{5.2. Phương pháp tối thiểu ECM: ký hiệu}
 
 \begin{block}{Ký hiệu}
 \begin{itemize}
@@ -26,7 +26,7 @@
 \end{block}
 \end{frame}
 
-\begin{frame}{6.2. Xác suất phân loại}
+\begin{frame}[shrink=10]{5.3. Xác suất phân loại}
 
 \begin{block}{Xác suất phân một cá thể của $\pi_i$ vào $\pi_k$}
 \[
@@ -40,7 +40,7 @@ P(i\mid i)=1-\sum_{\substack{k=1\\ k\neq i}}^{g}P(k\mid i).
 \end{block}
 \end{frame}
 
-\begin{frame}{6.2. Chi phí kỳ vọng của từng tổng thể}
+\begin{frame}[shrink=10]{5.4. Chi phí kỳ vọng của từng tổng thể}
 
 Chi phí kỳ vọng khi phân sai một cá thể của $\pi_1$ vào $\pi_2,\pi_3,\dots,\pi_g$:
 \[
@@ -53,7 +53,7 @@ Chi phí này xảy ra với xác suất $p_1$. Tương tự với $\pi_2,\dots,
 \end{frame}
 
 % --- GỘP SLIDE 6 + 7 (PDF) ---
-\begin{frame}{6.2. ECM tổng thể và quy tắc ECM tối thiểu}
+\begin{frame}[shrink=10]{5.5. ECM tổng thể và quy tắc ECM tối thiểu}
 
 \begin{block}{ECM tổng thể}
 \[
@@ -72,20 +72,10 @@ Phân bổ $\mathbf{x}$ vào $\pi_k$ sao cho
 Nếu có nhiều tổng thể cùng cho giá trị nhỏ nhất thì $\mathbf{x}$ có thể phân vào bất kỳ tổng thể nào trong số đó.
 \end{frame}
 
-\begin{frame}{6.2. Ý chứng minh (11-38)}
-
-Thay $P(k\mid i)=\int_{R_k}f_i$ vào (11-37) và hoán đổi thứ tự tổng:
-\[
-\mathrm{ECM}=\sum_{k=1}^{g}\int_{R_k}\Big[\sum_{i\neq k}p_i f_i(\mathbf{x})c(k\mid i)\Big]d\mathbf{x}.
-\]
-Mỗi $\mathbf{x}$ chỉ thuộc đúng một vùng $R_k$, nên ECM nhỏ nhất khi $\mathbf{x}$ được đưa vào $R_k$ có biểu thức trong ngoặc nhỏ nhất.
-\end{frame}
 
 % --- GỘP SLIDE 9 + 10 (PDF) ---
-\begin{frame}{6.2. Chi phí sai lầm bằng nhau và xác suất hậu nghiệm}
+\begin{frame}[shrink=10]{5.7. Chi phí sai lầm bằng nhau và xác suất hậu nghiệm}
 
-\small
-\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 Đặt mọi chi phí sai lầm bằng 1: phân $\mathbf{x}$ vào $\pi_k$ sao cho
 \[
 \sum_{i\neq k}p_if_i(\mathbf{x})=\sum_{i=1}^{g}p_if_i(\mathbf{x})-p_kf_k(\mathbf{x})\quad\text{nhỏ nhất.}
@@ -110,11 +100,11 @@ Mẫu số giống nhau với mọi $k$, nên chọn $\pi_k$ có $P(\pi_k\mid\ma
 
 \subsection{Ví dụ 11.9}
 
-\begin{frame}{6.3. Ví dụ 11.9: đề bài}
+\begin{frame}[shrink=10]{5.8. Ví dụ 11.9: đề bài}
 \par\smallskip
 Phân loại $\mathbf{x}_0$ vào một trong ba tổng thể $\pi_1,\pi_2,\pi_3$ với:
 \begin{center}
-\renewcommand{\arraystretch}{1.3}
+\small
 \begin{tabular}{c|ccc}
 \hline
  & $\pi_1$ & $\pi_2$ & $\pi_3$ \\ \hline
@@ -128,7 +118,7 @@ $f_i(\mathbf{x}_0)$ & 0.01 & 0.85 & 2 \\ \hline
 Cột là tổng thể thực, hàng là tổng thể được phân vào.
 \end{frame}
 
-\begin{frame}{6.3. Ví dụ 11.9: lời giải}
+\begin{frame}[shrink=10]{5.9. Ví dụ 11.9: lời giải}
 \par\smallskip
 Tính $\sum_{i\neq k}p_if_i(\mathbf{x}_0)c(k\mid i)$ theo (11-38):
 \begin{align*}
@@ -139,7 +129,7 @@ k=3&:\ 0.05\cdot0.01\cdot50+0.6\cdot0.85\cdot200=102.025
 Nhỏ nhất ở $k=2\Rightarrow$ phân $\mathbf{x}_0$ vào $\pi_2$.
 \end{frame}
 
-\begin{frame}{6.3. Ví dụ 11.9: khi bỏ chi phí}
+\begin{frame}[shrink=10]{5.10. Ví dụ 11.9: khi bỏ chi phí}
 \par\smallskip
 Nếu mọi chi phí bằng nhau, so sánh $p_if_i(\mathbf{x}_0)$:
 \[
@@ -151,21 +141,21 @@ Cùng dữ liệu nhưng kết quả khác ($\pi_2$ so với $\pi_3$): chi phí 
 \end{block}
 \end{frame}
 
-\subsection{Tổng thể chuẩn, $\boldsymbol{\Sigma}_i$ không bằng nhau}
+\subsection{Tổng thể chuẩn, $\Sigma_i$ không bằng nhau}
 
 % --- GỘP SLIDE 14 + 15 (PDF) ---
-\begin{frame}{6.4. Tổng thể chuẩn: mật độ và lấy logarit}
+\begin{frame}[shrink=10]{5.11. Tổng thể chuẩn: mật độ và lấy logarit}
 
-Giả sử $\pi_i: N_p(\boldsymbol\mu_i,\boldsymbol{\Sigma}_i)$, $i=1,\dots,g$, với mật độ
+Giả sử $\pi_i: N_p(\boldsymbol\mu_i,\Sigma_i)$, $i=1,\dots,g$, với mật độ
 \[
-f_i(\mathbf{x})=\frac{1}{(2\pi)^{p/2}|\boldsymbol{\Sigma}_i|^{1/2}}\exp\Big[-\tfrac12(\mathbf{x}-\boldsymbol\mu_i)'\boldsymbol{\Sigma}_i^{-1}(\mathbf{x}-\boldsymbol\mu_i)\Big].
+f_i(\mathbf{x})=\frac{1}{(2\pi)^{p/2}|\Sigma_i|^{1/2}}\exp\Big[-\tfrac12(\mathbf{x}-\boldsymbol\mu_i)^\top\Sigma_i^{-1}(\mathbf{x}-\boldsymbol\mu_i)\Big].
 \tag{11-43}
 \]
 Xét trường hợp chi phí bằng nhau: $c(i\mid i)=0$, $c(k\mid i)=1$ $(k\neq i)$.
 
 Quy tắc (11-41) trở thành: phân $\mathbf{x}$ vào $\pi_k$ nếu
 \[
-\ln p_kf_k(\mathbf{x})=\ln p_k-\tfrac p2\ln(2\pi)-\tfrac12\ln|\boldsymbol{\Sigma}_k|-\tfrac12(\mathbf{x}-\boldsymbol\mu_k)'\boldsymbol{\Sigma}_k^{-1}(\mathbf{x}-\boldsymbol\mu_k)
+\ln p_kf_k(\mathbf{x})=\ln p_k-\tfrac p2\ln(2\pi)-\tfrac12\ln|\Sigma_k|-\tfrac12(\mathbf{x}-\boldsymbol\mu_k)^\top\Sigma_k^{-1}(\mathbf{x}-\boldsymbol\mu_k)
 \]
 là lớn nhất trong các $\ln p_if_i(\mathbf{x})$ (11-44).
 \begin{block}{Nhận xét}
@@ -174,19 +164,19 @@ Hằng số $\tfrac p2\ln(2\pi)$ giống nhau với mọi tổng thể nên có 
 \end{frame}
 
 % --- GỘP SLIDE 16 + 17 (PDF) ---
-\begin{frame}{6.4. $\boldsymbol{\Sigma}_i$ không bằng nhau: điểm bậc hai (lý thuyết \& mẫu)}
+\begin{frame}[shrink=10]{5.12. $\Sigma_i$ không bằng nhau: điểm bậc hai (lý thuyết \& mẫu)}
 
 \begin{block}{Điểm phân biệt bậc hai (lý thuyết)}
 \[
-d_i^{Q}(\mathbf{x})=-\tfrac12\ln|\boldsymbol{\Sigma}_i|-\tfrac12(\mathbf{x}-\boldsymbol\mu_i)'\boldsymbol{\Sigma}_i^{-1}(\mathbf{x}-\boldsymbol\mu_i)+\ln p_i
+d_i^{Q}(\mathbf{x})=-\tfrac12\ln|\Sigma_i|-\tfrac12(\mathbf{x}-\boldsymbol\mu_i)^\top\Sigma_i^{-1}(\mathbf{x}-\boldsymbol\mu_i)+\ln p_i
 \tag{11-45}
 \]
 Phân $\mathbf{x}$ vào $\pi_k$ nếu $d_k^Q(\mathbf{x})=\max\{d_1^Q(\mathbf{x}),\dots,d_g^Q(\mathbf{x})\}$ (11-46). Biên giữa hai tổng thể là một \textbf{mặt bậc hai}.
 \end{block}
 \begin{block}{Quy tắc ước lượng (mẫu)}
-Trên thực tế $\boldsymbol\mu_i,\boldsymbol{\Sigma}_i$ chưa biết, dùng mẫu huấn luyện: $\bar{\mathbf{x}}_i$, $\mathbf{S}_i$, $n_i$ của $\pi_i$:
+Trên thực tế $\boldsymbol\mu_i,\Sigma_i$ chưa biết, dùng mẫu huấn luyện: $\bar{\mathbf{x}}_i$, $S_i$, $n_i$ của $\pi_i$:
 \[
-\hat d_i^{Q}(\mathbf{x})=-\tfrac12\ln|\mathbf{S}_i|-\tfrac12(\mathbf{x}-\bar{\mathbf{x}}_i)' \mathbf{S}_i^{-1}(\mathbf{x}-\bar{\mathbf{x}}_i)+\ln p_i
+\hat d_i^{Q}(\mathbf{x})=-\tfrac12\ln|S_i|-\tfrac12(\mathbf{x}-\bar{\mathbf{x}}_i)^\top S_i^{-1}(\mathbf{x}-\bar{\mathbf{x}}_i)+\ln p_i
 \tag{11-47}
 \]
 Phân $\mathbf{x}$ vào $\pi_k$ nếu $\hat d_k^Q(\mathbf{x})$ lớn nhất (11-48).
@@ -194,24 +184,24 @@ Phân $\mathbf{x}$ vào $\pi_k$ nếu $\hat d_k^Q(\mathbf{x})$ lớn nhất (11-
 \end{frame}
 
 % --- GỘP SLIDE 18 + 19 (PDF) ---
-\begin{frame}{6.4. Ví dụ $\boldsymbol{\Sigma}_i$ không bằng nhau: đề bài, định thức và nghịch đảo}
+\begin{frame}[shrink=10]{5.13. Ví dụ $\Sigma_i$ không bằng nhau: đề bài, định thức và nghịch đảo}
 \par\smallskip
-Dùng dữ liệu của Ví dụ 11.10, nhưng \textbf{không gộp} các ma trận hiệp phương sai: $g=3$, $p_1=p_2=0.25$, $p_3=0.50$, $\mathbf{x}_0=(-2,-1)'$.
+Dùng dữ liệu của Ví dụ 11.10, nhưng \textbf{không gộp} các ma trận hiệp phương sai: $g=3$, $p_1=p_2=0.25$, $p_3=0.50$, $\mathbf{x}_0=(-2,-1)^\top$.
 \[
 \bar{\mathbf{x}}_1=\begin{pmatrix}-1\\3\end{pmatrix},\
 \bar{\mathbf{x}}_2=\begin{pmatrix}1\\4\end{pmatrix},\
 \bar{\mathbf{x}}_3=\begin{pmatrix}0\\-2\end{pmatrix},\quad
-\mathbf{S}_1=\mathbf{S}_2=\begin{pmatrix}1&-1\\-1&4\end{pmatrix},\
-\mathbf{S}_3=\begin{pmatrix}1&1\\1&4\end{pmatrix}.
+S_1=S_2=\begin{pmatrix}1&-1\\-1&4\end{pmatrix},\
+S_3=\begin{pmatrix}1&1\\1&4\end{pmatrix}.
 \]
 \par\smallskip
 \textbf{Ma trận nghịch đảo và định thức:}
 \[
-|\mathbf{S}_1|=|\mathbf{S}_2|=|\mathbf{S}_3|=3\ \Rightarrow\ -\tfrac12\ln|\mathbf{S}_i|=-0.549\ \text{(chung cho cả ba)},
+|S_1|=|S_2|=|S_3|=3\ \Rightarrow\ -\tfrac12\ln|S_i|=-0.549\ \text{(chung cho cả ba)},
 \]
 \[
-\mathbf{S}_1^{-1}=\mathbf{S}_2^{-1}=\tfrac13\begin{pmatrix}4&1\\1&1\end{pmatrix},\qquad
-\mathbf{S}_3^{-1}=\tfrac13\begin{pmatrix}4&-1\\-1&1\end{pmatrix}.
+S_1^{-1}=S_2^{-1}=\tfrac13\begin{pmatrix}4&1\\1&1\end{pmatrix},\qquad
+S_3^{-1}=\tfrac13\begin{pmatrix}4&-1\\-1&1\end{pmatrix}.
 \]
 Các vector lệch $\mathbf{x}_0-\bar{\mathbf{x}}_i$:
 \[
@@ -221,7 +211,7 @@ Các vector lệch $\mathbf{x}_0-\bar{\mathbf{x}}_i$:
 \]
 \end{frame}
 
-\begin{frame}{6.4. Tính điểm bậc hai}
+\begin{frame}[shrink=10]{5.14. Tính điểm bậc hai}
 \par\smallskip
 \[
 \begin{aligned}
@@ -232,44 +222,44 @@ Các vector lệch $\mathbf{x}_0-\bar{\mathbf{x}}_i$:
 \]
 $\hat d_3^Q$ lớn nhất $\Rightarrow$ phân $\mathbf{x}_0$ vào $\pi_3$.
 \begin{block}{Nhận xét}
-Kết quả trùng với Ví dụ 11.10 (dùng $\mathbf{S}_{\text{pooled}}$), vì các $\mathbf{S}_i$ khác nhau không nhiều.
+Kết quả trùng với Ví dụ 11.10 (dùng $S_{\text{pooled}}$), vì các $S_i$ khác nhau không nhiều.
 \end{block}
 \end{frame}
 
-\subsection{Tổng thể chuẩn, $\boldsymbol{\Sigma}_i = \boldsymbol{\Sigma}$ bằng nhau}
+\subsection{Tổng thể chuẩn, $\Sigma_i = \Sigma$ bằng nhau}
 
 % --- GỘP SLIDE 21 + 22 (PDF) ---
-\begin{frame}{6.5. $\boldsymbol{\Sigma}_i=\boldsymbol{\Sigma}$ bằng nhau: rút gọn và điểm tuyến tính}
+\begin{frame}[shrink=10]{5.15. $\Sigma_i=\Sigma$ bằng nhau: rút gọn và điểm tuyến tính}
 
-Khi $\boldsymbol{\Sigma}_1=\dots=\boldsymbol{\Sigma}_g=\boldsymbol{\Sigma}$, khai triển dạng toàn phương:
+Khi $\Sigma_1=\dots=\Sigma_g=\Sigma$, khai triển dạng toàn phương:
 \[
--\tfrac12(\mathbf{x}-\boldsymbol\mu_i)'\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol\mu_i)
-=\boldsymbol\mu_i'\boldsymbol{\Sigma}^{-1}\mathbf{x}-\tfrac12\boldsymbol\mu_i'\boldsymbol{\Sigma}^{-1}\boldsymbol\mu_i-\tfrac12\mathbf{x}'\boldsymbol{\Sigma}^{-1}\mathbf{x}.
+-\tfrac12(\mathbf{x}-\boldsymbol\mu_i)^\top\Sigma^{-1}(\mathbf{x}-\boldsymbol\mu_i)
+=\boldsymbol\mu_i^\top\Sigma^{-1}\mathbf{x}-\tfrac12\boldsymbol\mu_i^\top\Sigma^{-1}\boldsymbol\mu_i-\tfrac12\mathbf{x}^\top\Sigma^{-1}\mathbf{x}.
 \]
-Các số hạng $-\tfrac12\ln|\boldsymbol{\Sigma}|$ và $-\tfrac12\mathbf{x}'\boldsymbol{\Sigma}^{-1}\mathbf{x}$ giống nhau với mọi $i$ nên bỏ được. Còn lại hằng số $\ln p_i-\tfrac12\boldsymbol\mu_i'\boldsymbol{\Sigma}^{-1}\boldsymbol\mu_i$ và một tổ hợp tuyến tính của $\mathbf{x}$.
+Các số hạng $-\tfrac12\ln|\Sigma|$ và $-\tfrac12\mathbf{x}^\top\Sigma^{-1}\mathbf{x}$ giống nhau với mọi $i$ nên bỏ được. Còn lại hằng số $\ln p_i-\tfrac12\boldsymbol\mu_i^\top\Sigma^{-1}\boldsymbol\mu_i$ và một tổ hợp tuyến tính của $\mathbf{x}$.
 \begin{block}{Điểm tuyến tính}
 \[
-d_i(\mathbf{x})=\boldsymbol\mu_i'\boldsymbol{\Sigma}^{-1}\mathbf{x}-\tfrac12\boldsymbol\mu_i'\boldsymbol{\Sigma}^{-1}\boldsymbol\mu_i+\ln p_i
+d_i(\mathbf{x})=\boldsymbol\mu_i^\top\Sigma^{-1}\mathbf{x}-\tfrac12\boldsymbol\mu_i^\top\Sigma^{-1}\boldsymbol\mu_i+\ln p_i
 \tag{11-49}
 \]
 \end{block}
 \begin{block}{Dạng mẫu}
 \[
-\mathbf{S}_{\text{pooled}}=\frac{(n_1-1)\mathbf{S}_1+\dots+(n_g-1)\mathbf{S}_g}{n_1+\dots+n_g-g}
+S_{\text{pooled}}=\frac{(n_1-1)S_1+\dots+(n_g-1)S_g}{n_1+\dots+n_g-g}
 \tag{11-50}
 \]
 \[
-\hat d_i(\mathbf{x})=\bar{\mathbf{x}}_i' \mathbf{S}_{\text{pooled}}^{-1}\mathbf{x}-\tfrac12\bar{\mathbf{x}}_i' \mathbf{S}_{\text{pooled}}^{-1}\bar{\mathbf{x}}_i+\ln p_i
+\hat d_i(\mathbf{x})=\bar{\mathbf{x}}_i^\top S_{\text{pooled}}^{-1}\mathbf{x}-\tfrac12\bar{\mathbf{x}}_i^\top S_{\text{pooled}}^{-1}\bar{\mathbf{x}}_i+\ln p_i
 \tag{11-51}
 \]
 \end{block}
 \end{frame}
 
-\begin{frame}{6.5. Quy tắc và dạng khoảng cách}
+\begin{frame}[shrink=10]{5.16. Quy tắc và dạng khoảng cách}
 
 Phân $\mathbf{x}$ vào $\pi_k$ nếu $\hat d_k(\mathbf{x})=\max\{\hat d_1(\mathbf{x}),\dots,\hat d_g(\mathbf{x})\}$ (11-52).
 
-Đặt $D_i^2(\mathbf{x})=(\mathbf{x}-\bar{\mathbf{x}}_i)' \mathbf{S}_{\text{pooled}}^{-1}(\mathbf{x}-\bar{\mathbf{x}}_i)$ (11-53). Quy tắc tương đương:
+Đặt $D_i^2(\mathbf{x})=(\mathbf{x}-\bar{\mathbf{x}}_i)^\top S_{\text{pooled}}^{-1}(\mathbf{x}-\bar{\mathbf{x}}_i)$ (11-53). Quy tắc tương đương:
 \[
 \text{phân } \mathbf{x}\to\pi_i \text{ có } -\tfrac12D_i^2(\mathbf{x})+\ln p_i \text{ lớn nhất.}
 \tag{11-54}
@@ -279,11 +269,11 @@ Phân $\mathbf{x}$ vào $\pi_k$ nếu $\hat d_k(\mathbf{x})=\max\{\hat d_1(\math
 \end{block}
 \end{frame}
 
-\begin{frame}{6.5. Biên phân loại giữa hai tổng thể}
+\begin{frame}[shrink=10]{5.17. Biên phân loại giữa hai tổng thể}
 
 Biên giữa $\pi_i$ và $\pi_k$ là tập $\{\mathbf{x}:\ d_i(\mathbf{x})=d_k(\mathbf{x})\}$:
 \[
-(\boldsymbol\mu_i-\boldsymbol\mu_k)'\boldsymbol{\Sigma}^{-1}\mathbf{x}-\tfrac12(\boldsymbol\mu_i-\boldsymbol\mu_k)'\boldsymbol{\Sigma}^{-1}(\boldsymbol\mu_i+\boldsymbol\mu_k)+\ln\frac{p_i}{p_k}=0 .
+(\boldsymbol\mu_i-\boldsymbol\mu_k)^\top\Sigma^{-1}\mathbf{x}-\tfrac12(\boldsymbol\mu_i-\boldsymbol\mu_k)^\top\Sigma^{-1}(\boldsymbol\mu_i+\boldsymbol\mu_k)+\ln\frac{p_i}{p_k}=0 .
 \]
 \begin{block}{Nhận xét}
 \begin{itemize}
@@ -294,38 +284,38 @@ Biên giữa $\pi_i$ và $\pi_k$ là tập $\{\mathbf{x}:\ d_i(\mathbf{x})=d_k(\
 \end{block}
 \end{frame}
 
-\begin{frame}{6.5. Chọn quy tắc bậc hai hay tuyến tính?}
+\begin{frame}[shrink=10]{5.18. Chọn quy tắc bậc hai hay tuyến tính?}
 
 \begin{block}{Dùng quy tắc tuyến tính khi}
-$\boldsymbol{\Sigma}_i$ xấp xỉ bằng nhau (có thể kiểm tra bằng kiểm định Box's $M$): ít tham số cần ước lượng, ổn định hơn khi mẫu nhỏ.
+$\Sigma_i$ xấp xỉ bằng nhau (có thể kiểm tra bằng kiểm định Box's $M$): ít tham số cần ước lượng, ổn định hơn khi mẫu nhỏ.
 \end{block}
 \begin{block}{Dùng quy tắc bậc hai khi}
-$\boldsymbol{\Sigma}_i$ khác nhau rõ rệt và mẫu đủ lớn: phải ước lượng thêm $g\cdot\frac{p(p+1)}{2}$ phương sai-hiệp phương sai, và nhạy hơn khi dữ liệu lệch khỏi phân phối chuẩn.
+$\Sigma_i$ khác nhau rõ rệt và mẫu đủ lớn: phải ước lượng thêm $g\cdot\frac{p(p+1)}{2}$ phương sai-hiệp phương sai, và nhạy hơn khi dữ liệu lệch khỏi phân phối chuẩn.
 \end{block}
 \end{frame}
 
 \subsection{Ví dụ 11.10 và Ví dụ 11.11}
 
-\begin{frame}{6.6. Ví dụ 11.10: đề bài ($\boldsymbol{\Sigma}_i$ bằng nhau)}
+\begin{frame}[shrink=10]{5.19. Ví dụ 11.10: đề bài ($\Sigma_i$ bằng nhau)}
 \par\smallskip
 \[
-\pi_1: \mathbf{X}_1=\begin{pmatrix}-2&5\\0&3\\-1&1\end{pmatrix},\ \bar{\mathbf{x}}_1=\begin{pmatrix}-1\\3\end{pmatrix},\
-\pi_2: \mathbf{X}_2=\begin{pmatrix}0&6\\2&4\\1&2\end{pmatrix},\ \bar{\mathbf{x}}_2=\begin{pmatrix}1\\4\end{pmatrix},
+\pi_1: X_1=\begin{pmatrix}-2&5\\0&3\\-1&1\end{pmatrix},\ \bar{\mathbf{x}}_1=\begin{pmatrix}-1\\3\end{pmatrix},\
+\pi_2: X_2=\begin{pmatrix}0&6\\2&4\\1&2\end{pmatrix},\ \bar{\mathbf{x}}_2=\begin{pmatrix}1\\4\end{pmatrix},
 \]
 \[
-\pi_3: \mathbf{X}_3=\begin{pmatrix}1&-2\\0&0\\-1&-4\end{pmatrix},\ \bar{\mathbf{x}}_3=\begin{pmatrix}0\\-2\end{pmatrix},\quad n_i=3.
+\pi_3: X_3=\begin{pmatrix}1&-2\\0&0\\-1&-4\end{pmatrix},\ \bar{\mathbf{x}}_3=\begin{pmatrix}0\\-2\end{pmatrix},\quad n_i=3.
 \]
-Cho $p_1=p_2=0.25$, $p_3=0.50$. Phân loại $\mathbf{x}_0=(-2,-1)'$.
+Cho $p_1=p_2=0.25$, $p_3=0.50$. Phân loại $\mathbf{x}_0=(-2,-1)^\top$.
 \end{frame}
 
-\begin{frame}{6.6. Ví dụ 11.10: ma trận hiệp phương sai gộp}
+\begin{frame}[shrink=10]{5.20. Ví dụ 11.10: ma trận hiệp phương sai gộp}
 \par\smallskip
-Với $\mathbf{S}_1=\mathbf{S}_2=\begin{pmatrix}1&-1\\-1&4\end{pmatrix}$, $\mathbf{S}_3=\begin{pmatrix}1&1\\1&4\end{pmatrix}$, theo (11-50):
+Với $S_1=S_2=\begin{pmatrix}1&-1\\-1&4\end{pmatrix}$, $S_3=\begin{pmatrix}1&1\\1&4\end{pmatrix}$, theo (11-50):
 \[
-\mathbf{S}_{\text{pooled}}=\tfrac{2}{6}\big(\mathbf{S}_1+\mathbf{S}_2+\mathbf{S}_3\big)=\begin{pmatrix}1&-\tfrac13\\-\tfrac13&4\end{pmatrix},\qquad
-\mathbf{S}_{\text{pooled}}^{-1}=\tfrac1{35}\begin{pmatrix}36&3\\3&9\end{pmatrix}.
+S_{\text{pooled}}=\tfrac{2}{6}\big(S_1+S_2+S_3\big)=\begin{pmatrix}1&-\tfrac13\\-\tfrac13&4\end{pmatrix},\qquad
+S_{\text{pooled}}^{-1}=\tfrac1{35}\begin{pmatrix}36&3\\3&9\end{pmatrix}.
 \]
-Các vector $\bar{\mathbf{x}}_i' \mathbf{S}_{\text{pooled}}^{-1}$ và $\bar{\mathbf{x}}_i' \mathbf{S}_{\text{pooled}}^{-1}\bar{\mathbf{x}}_i$:
+Các vector $\bar{\mathbf{x}}_i^\top S_{\text{pooled}}^{-1}$ và $\bar{\mathbf{x}}_i^\top S_{\text{pooled}}^{-1}\bar{\mathbf{x}}_i$:
 \[
 \tfrac1{35}(-27,\,24),\ \tfrac{99}{35};\qquad
 \tfrac1{35}(48,\,39),\ \tfrac{204}{35};\qquad
@@ -333,7 +323,7 @@ Các vector $\bar{\mathbf{x}}_i' \mathbf{S}_{\text{pooled}}^{-1}$ và $\bar{\mat
 \]
 \end{frame}
 
-\begin{frame}{6.6. Ví dụ 11.10: điểm phân biệt và kết luận}
+\begin{frame}[shrink=10]{5.21. Ví dụ 11.10: điểm phân biệt và kết luận}
 \par\smallskip
 \[
 \begin{aligned}
@@ -345,44 +335,3 @@ Các vector $\bar{\mathbf{x}}_i' \mathbf{S}_{\text{pooled}}^{-1}$ và $\bar{\mat
 $\hat d_3(\mathbf{x}_0)=-0.350$ lớn nhất $\Rightarrow$ phân $\mathbf{x}_0$ vào $\pi_3$.
 \end{frame}
 
-\begin{frame}{6.6. Ví dụ 11.11: phân loại ứng viên MBA}
-\par\smallskip
-Bộ phận tuyển sinh dựa vào (GPA, GMAT) để phân thành ba nhóm: $\pi_1$ (được nhận), $\pi_2$ (không được nhận), $\pi_3$ (biên giữa hai nhóm). Cỡ mẫu $n_1=31$, $n_2=28$, $n_3=26$:
-\[
-\bar{\mathbf{x}}_1=\begin{pmatrix}3.40\\561.23\end{pmatrix},\
-\bar{\mathbf{x}}_2=\begin{pmatrix}2.48\\447.70\end{pmatrix},\
-\bar{\mathbf{x}}_3=\begin{pmatrix}2.99\\446.23\end{pmatrix},\
-\mathbf{S}_{\text{pooled}}=\begin{pmatrix}0.0361&-2.0188\\-2.0188&3655.9011\end{pmatrix}.
-\]
-\end{frame}
-
-\begin{frame}{6.6. Ví dụ 11.11: phân loại và kết luận}
-\par\smallskip
-Ứng viên $\mathbf{x}_0=(3.21,\,497)'$, xác suất tiên nghiệm bằng nhau, dùng (11-54). Bình phương khoảng cách mẫu:
-\[
-D_1^2(\mathbf{x}_0)=2.58,\qquad D_2^2(\mathbf{x}_0)=17.10,\qquad D_3^2(\mathbf{x}_0)=2.47 .
-\]
-$D_3^2$ nhỏ nhất $\Rightarrow$ phân ứng viên vào $\pi_3$ (nhóm biên).
-\end{frame}
-
-\subsection{Tóm tắt}
-
-\begin{frame}{6.7. Tóm tắt}
-
-\begin{block}{Phân loại $g$ tổng thể chuẩn}
-\begin{center}
-\small
-\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{l|l}
-\hline
-\textbf{Trường hợp} & \textbf{Hàm điểm / biên} \\ \hline
-Tổng quát, có chi phí & Tối thiểu $\sum_{i\neq k}p_if_i(\mathbf{x})c(k\mid i)$ \\
-Chi phí bằng nhau & Cực đại $p_kf_k(\mathbf{x})$ \\
-$\boldsymbol{\Sigma}_i$ khác nhau & $\hat d_i^Q$ bậc hai; biên là mặt bậc hai \\
-$\boldsymbol{\Sigma}_i=\boldsymbol{\Sigma}$ & $\hat d_i$ tuyến tính; biên là siêu phẳng \\
-$\boldsymbol{\Sigma}_i=\boldsymbol{\Sigma}$, $p_i=1/g$ & Gán vào tổng thể gần nhất theo $D_i^2$ \\ \hline
-\end{tabular}
-\end{center}
-\end{block}
-\textbf{Tài liệu tham khảo:} R. A. Johnson, D. W. Wichern, \textit{Applied Multivariate Statistical Analysis}, Chương 11, mục 11.5.
-\end{frame}
